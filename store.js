@@ -8,7 +8,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.kids)&&o
 export const MOST=5,SWAP=5;
 export const capSet=()=>{S.set.hearts=Math.min(MOST,S.set.hearts)};capSet();
 export const save=()=>{if(keep.on)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-export const reset=()=>{Object.assign(S,{pin:'',set:Object.assign(S.set,{hearts:5,wait:10,lang:'id',menu:'id',looks:true,local:false})});S.kids.length=0;save()};
+export const reset=()=>{Object.assign(S,{pin:'',set:Object.assign(S.set,{hearts:5,wait:10,lang:'id',menu:'id',looks:true,moves:true,local:false})});S.kids.length=0;save()};
 // The language of the menus. A child's phone follows the family's choice (S.set.menu). A grown-up's phone keeps its own choice.
 const TONGUE='kapten-menu';export const kidPhone={is:()=>false};
 export const ID=()=>kidPhone.is()?S.set.menu!=='en':localStorage.getItem(TONGUE)!=='en';

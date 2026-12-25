@@ -70,6 +70,8 @@ benda:[['Buku, bola, sepatu','Book, ball, shoe',deck('buku/book:closedBook,bola/
 alat:[['Komputer, telepon, televisi','Computer, telephone, television',deck('komputer/computer:computer,telepon/telephone:telephone,televisi/television:television')]],
 arah:[['Atas dan bawah','Up and down',ways([[0,'atas','up'],[180,'bawah','down']])],['Kiri dan kanan','Left and right',ways([[270,'kiri','left'],[90,'kanan','right']])]],
 negeri:[['Bendera merah putih','The red and white flag',flag]],
+kapten:[['Ketuk yang disebut kapten','Tap what the captain says',deck('bola:ball,kucing:cat,topi:hat',x=>`Kapten berkata: ketuk ${x}!`)],['Atas dan bawah','Up and down',ways([[0,'atas','up'],[180,'bawah','down']])]],
+rasa:[['Senang, sedih, marah','Happy, sad, angry',deck('senang:happy,sedih:sad,marah:angry',x=>`Mana wajah yang ${x}?`)]],
 sila:[['Bintang, pohon beringin, padi dan kapas','Star, banyan tree, rice and cotton',deck('bintang:sila1,pohon beringin:sila3,padi dan kapas:sila5')],['Rantai dan kepala banteng','Chain and bull\'s head',deck('rantai:sila2,kepala banteng:sila4,bintang:sila1')]],
 aturan:[['Kebiasaan baik di rumah','Good habits at home',deck('sikat gigi:toothbrush,mandi:shower,tidur:sleep',x=>`Mana gambar ${x}?`)]],
 warna:[['Merah, kuning, biru','Red, yellow, blue',deck('merah:red_shirt,kuning:yellow_shirt,biru:blue_shirt',x=>`Mana warna ${x}?`)],['Hijau, hitam, putih','Green, black, white',deck('hijau:green_cup,hitam:black_cup,putih:white_cup',x=>`Mana warna ${x}?`)]],

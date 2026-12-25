@@ -1,7 +1,7 @@
 // Indonesian names of the topics and levels of the English subject, for the menus. The other subjects carry both names themselves.
 // A name that is not here is shown as it is, such as letters and the words that are being taught.
 import{ID}from'./store.js';
-const TOPIC={first:'Bahasa Inggris pertamaku|Salam, namaku, angka, warna, keluargaku',letters:'Bunyi huruf|A sampai Z, sh, ch, ee',read:'Belajar membaca|Membaca kata, kalimat, dan cerita',small:'Huruf kecil|a, b, c dan huruf besarnya',words:'Kosakata|Dengar, baca, lalu temukan',colour:'Warna|Menyebut, mencari, dan mencampur warna',
+const TOPIC={paint:'Dengar dan warnai|Dengar kalimatnya, lalu warnai',first:'Bahasa Inggris pertamaku|Salam, namaku, angka, warna, keluargaku',letters:'Bunyi huruf|A sampai Z, sh, ch, ee',read:'Belajar membaca|Membaca kata, kalimat, dan cerita',small:'Huruf kecil|a, b, c dan huruf besarnya',words:'Kosakata|Dengar, baca, lalu temukan',colour:'Warna|Menyebut, mencari, dan mencampur warna',
 sight:'Kata yang sering muncul|Kata kecil yang paling sering dibaca',adj:'Kata sifat|Besar, kecil, senang',verb:'Kata kerja|Sehari-hari: lari, makan, baca',say:'Berbicara|Ucapkan dengan suara keras',talk:'Percakapan|Apa jawabanmu?',story:'Cerita|Dengar, baca, lalu jawab',
 gram:'Tata bahasa|Pilih kata yang tepat',listen:'Menyimak|Bunyi, rima, dan petunjuk',write:'Menulis|Huruf, angka, dan kata',spell:'Mengeja|Susun katanya',numw:'Kata bilangan|Urutkan hurufnya',ecount:'Berhitung dalam bahasa Inggris|One, two, three…',emath:'Matematika dalam bahasa Inggris|Tambah, kurang, dan soal cerita',
 shop:'Daftar belanja|Baca dan cocokkan',sent:'Kalimat|Urutkan kata-katanya',match:'Kartu ingatan|Cari pasangannya',jumble:'Kata acak|Susun hurufnya',join:'Cari pasangan|Hubungkan yang cocok',fill:'Isi yang kosong|Cari huruf dan kata yang hilang',xword:'Teka-teki silang|Gambar adalah petunjuknya',
@@ -10,6 +10,16 @@ tower:'Menara|Susun berurutan',pop:'Pecahkan balon|Pecahkan yang benar',home:'Mi
 const GROUP={'Learn to read':'Belajar membaca','Sounds and letters':'Bunyi dan huruf',Words:'Kata','Stories and sentences':'Cerita dan kalimat','Numbers in English':'Angka dalam bahasa Inggris',Games:'Permainan','Reading in Indonesian':'Membaca bahasa Indonesia',Numbers:'Bilangan','Plus, minus, times, divide':'Tambah, kurang, kali, bagi','Shapes, time and measuring':'Bangun, waktu, dan ukuran','Number games':'Permainan angka'};
 // English = Indonesian, one level name on each line.
 const LEVEL=new Map(`
+The bag is red=Tasnya merah
+Colour three things=Warnai tiga benda
+My hat is blue=Topiku biru
+Big and small things=Benda besar dan kecil
+Colour the house=Warnai rumahnya
+On, under, next to=Di atas, di bawah, di samping
+Two apples are green=Dua apel berwarna hijau
+It is not red=Bukan merah
+The tallest tree=Pohon paling tinggi
+What is it? Colour it=Apa ini? Warnai
 Hello! How are you?=Halo! Apa kabar?
 My name is …=Namaku …
 My number is ten=Nomorku sepuluh
