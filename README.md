@@ -13,6 +13,7 @@ English and maths games for young children. It runs in the browser on an Android
 - **Hearts:** a wrong answer costs a heart, and hearts come back after a wait. Nobody has more than 9 (`MOST` in `store.js`); a heart won above that becomes 5 stars (`SWAP`).
 - **Star shop:** children spend stars on things to wear, pets, boat flags and things for their island, and can save up for a favourite. Spending never moves a boat back.
 - **Parent and child phones:** the parent signs in with Google. Each child's phone joins with a code that works for 15 minutes.
+- **List of phones:** the grown-ups page lists the children's connected phones with model, child and last use, and removes one with two taps. Each phone writes this about itself into the child's progress (`hp`, see `phonesOf` in `cloud.js`).
 - **Second parent:** the first parent makes an invitation code. The other parent signs in with their own Google account and types it. They can do everything except remove a child or invite another parent. This needs the current `firestore.rules`; with older rules the invite button stays hidden and the rest works.
 
 ## Accounts
@@ -24,7 +25,7 @@ Accounts are switched on in `config.js`. With `CONFIG` set to `null`, the game k
 3. Firestore Database: create a database in production mode, then replace its rules with `firestore.rules` and publish them.
 4. Project settings, Your apps: add a web app and copy its settings into `config.js` in place of the current ones. These settings are not secret. The rules protect the data.
 
-With accounts on, a child's name, results, play time and the parent's recorded letter sounds are stored in that Firebase project.
+With accounts on, a child's name, results, play time, the model and last use of the child's phone, and the parent's recorded letter sounds are stored in that Firebase project.
 
 ## Speaking
 
