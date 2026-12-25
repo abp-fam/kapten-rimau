@@ -2,7 +2,7 @@
 import{AVS,TINT,cub,whole,star}from'./art.js';
 import*as D from'./store.js';
 import{$,$$,esc,draw}from'./app.js';
-import{wearOf}from'./loot.js';
+import{wearOf,purse}from'./loot.js';
 import{guide as U,speakEn}from'./quiz.js';
 import{em}from'./signs.js';
 import{medals}from'./board.js';
@@ -18,6 +18,6 @@ const bind=()=>{$$('[data-f]').forEach(b=>b.onclick=()=>{f=+b.dataset.f;paint()}
 export const mayLook=()=>D.S.set.looks!==false;
 // The child's own page. done(saved) goes back to the map.
 export const ownPage=(k,arrow,done)=>{const show=n=>{if($('#mebig'))$('#mebig').innerHTML=whole(n,wearOf(k),1)},p=picker(k.fur,U,show),say=()=>{speakEn(false);play(U('id:','')+U('Pilih gambar dan warna yang kamu suka. Lalu ketuk tombol centang.','Choose the picture and the colour you like. Then tap the tick.'))};
-draw(`<div class="top"><button class="ib" id="back" aria-label="${U('Kembali','Back')}">${arrow}</button><h2 style="flex:1">${U('Ini aku','This is me')}</h2><button class="ib red" id="help" aria-label="${U('Dengar','Listen')}">${SPK}</button></div><div class="big" id="mebig"></div><div class="mymed"><span class="med">${star}<b>${k.stars}</b></span>${medals(k.medal,U)}</div><form class="box" id="lf">${p.html}<label for="nm">✏️ ${U('Namaku','My name')}<input id="nm" maxlength="14" autocomplete="off" required value="${esc(k.name)}"></label><button class="go mesave">${em('✅',U('Simpan','Save'))}</button></form>`);
+draw(`<div class="top"><button class="ib" id="back" aria-label="${U('Kembali','Back')}">${arrow}</button><h2 style="flex:1">${U('Ini aku','This is me')}</h2><button class="ib red" id="help" aria-label="${U('Dengar','Listen')}">${SPK}</button></div><div class="big" id="mebig"></div><div class="mymed"><span class="med">${star}<b>${purse(k)}</b></span>${medals(k.medal,U)}</div><form class="box" id="lf">${p.html}<label for="nm">✏️ ${U('Namaku','My name')}<input id="nm" maxlength="14" autocomplete="off" required value="${esc(k.name)}"></label><button class="go mesave">${em('✅',U('Simpan','Save'))}</button></form>`);
 p.bind();$('#back').onclick=()=>done(false);$('#help').onclick=say;say();
 $('#lf').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return;D.setLook(k,n,p.now());beep(523,659,784);done(true)}};

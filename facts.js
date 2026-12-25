@@ -111,5 +111,46 @@ igloo|Igloo|It is a house made of blocks of snow.|Iglo|Iglo adalah rumah dari ba
 snow|Snowflake|Most snowflakes have six sides or six arms.|Kepingan salju|Kebanyakan kepingan salju punya enam sisi atau enam lengan.
 ice|Ice|It is water that is frozen hard.|Es|Es adalah air yang membeku.
 treasure|Gold coin|Long ago, people paid with coins like this.|Koin emas|Dulu orang membayar dengan koin seperti ini.
-flag|Flag|Every country has its own flag.|Bendera|Setiap negara punya bendera sendiri.`;
+flag|Flag|Every country has its own flag.|Bendera|Setiap negara punya bendera sendiri.
+snail|Snail|It carries its house on its back and moves very slowly.|Siput|Siput membawa rumahnya di punggung dan berjalan sangat pelan.
+cactus|Cactus|It keeps water inside and can live in dry places.|Kaktus|Kaktus menyimpan air dan bisa hidup di tempat kering.
+umbrella|Umbrella|It keeps you dry in the rain.|Payung|Payung melindungimu dari hujan.
+fishingPole|Fishing rod|People use it to catch fish.|Alat pancing|Orang memakainya untuk menangkap ikan.
+bed|Bed|Sleep helps your body grow.|Tempat tidur|Tidur membantu tubuhmu tumbuh.
+swing|Wheel|It is round, so it can roll.|Roda|Roda berbentuk bulat, jadi bisa menggelinding.
+bicycle|Bicycle|It has two wheels and you push the pedals.|Sepeda|Sepeda punya dua roda dan kamu mengayuh pedalnya.
+crocodile|Crocodile|It lives in water and on land and lays eggs.|Buaya|Buaya hidup di air dan di darat, dan bertelur.
+kangaroo|Kangaroo|The mother carries her baby in a pouch.|Kanguru|Induk kanguru membawa anaknya di dalam kantong.
+television|Television|It shows pictures and plays sound.|Televisi|Televisi menampilkan gambar dan suara.
+car|Car|Always wear your seat belt in it.|Mobil|Selalu pakai sabuk pengaman di dalam mobil.
+farm|Tractor|It pulls heavy things on a farm.|Traktor|Traktor menarik benda berat di ladang.
+playground|Playground|Children play here together.|Taman bermain|Anak-anak bermain bersama di sini.
+bus|Bus|It carries many people at the same time.|Bus|Bus membawa banyak orang sekaligus.
+shop|Shop|You can buy things here.|Toko|Kamu bisa membeli barang di sini.
+school|School|Children learn new things here.|Sekolah|Anak-anak belajar hal baru di sini.
+mosque|Mosque|Muslims pray here.|Masjid|Umat Islam salat di sini.
+astronaut|Astronaut|An astronaut travels into space.|Astronaut|Astronaut pergi ke luar angkasa.
+mountain|Mountain|It is much higher than a hill.|Gunung|Gunung jauh lebih tinggi daripada bukit.
+nest|Nest|Birds lay their eggs in it.|Sarang|Burung bertelur di dalam sarang.
+teapot|Teapot|It keeps the tea warm.|Teko|Teko menjaga teh tetap hangat.
+loudspeaker|Megaphone|It makes your voice louder.|Pengeras suara|Pengeras suara membuat suaramu lebih keras.
+clock|Clock|It shows what time it is.|Jam|Jam menunjukkan waktu.
+telephone|Telephone|You can talk to someone far away.|Telepon|Kamu bisa berbicara dengan orang yang jauh.
+lamp|Sofa and lamp|A cosy place to read a book.|Sofa dan lampu|Tempat yang nyaman untuk membaca buku.
+beach|Beach umbrella|It gives shade when the sun is hot.|Payung pantai|Payung pantai memberi keteduhan saat matahari terik.
+motorcycle|Motorcycle|Always wear a helmet when you ride on it.|Sepeda motor|Selalu pakai helm saat naik sepeda motor.
+computer|Computer|It follows instructions very fast.|Komputer|Komputer mengikuti perintah dengan sangat cepat.
+taxi|Taxi|The driver takes you where you want to go.|Taksi|Sopir taksi mengantarmu ke tempat tujuan.
+farmer|Farmer|A farmer grows the food we eat.|Petani|Petani menanam makanan yang kita makan.
+lorry|Lorry|It carries heavy things on the road.|Truk|Truk mengangkut barang berat di jalan.
+policeCar|Police car|Its lights and siren tell others to make way.|Mobil polisi|Lampu dan sirenenya meminta orang lain memberi jalan.
+ambulance|Ambulance|It takes sick people to the hospital quickly.|Ambulans|Ambulans membawa orang sakit ke rumah sakit dengan cepat.
+chef|Chef|A chef cooks food for many people.|Koki|Koki memasak makanan untuk banyak orang.
+firefighter|Firefighter|Firefighters put out fires and rescue people.|Pemadam kebakaran|Pemadam kebakaran memadamkan api dan menolong orang.
+artist|Artist|An artist makes pictures and other art.|Pelukis|Pelukis membuat gambar yang indah.
+singer|Singer|A singer makes music with their voice.|Penyanyi|Penyanyi membuat musik dengan suaranya.
+hospital|Hospital|Doctors and nurses help sick people here.|Rumah sakit|Dokter dan perawat menolong orang sakit di sini.
+factory|Factory|Many things are made here with machines.|Pabrik|Banyak barang dibuat di sini dengan mesin.
+pilot|Pilot|A pilot flies a plane.|Pilot|Pilot menerbangkan pesawat.
+bank|Bank|People keep their money safely here.|Bank|Orang menyimpan uang dengan aman di sini.`;
 export const FACT=Object.fromEntries(TEXT.split('\n').map(l=>{const[p,...x]=l.split('|');return[p,x]}));

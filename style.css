@@ -65,7 +65,7 @@ summary{min-height:28px;cursor:pointer}details p{text-align:left;margin-top:8px}
 .pics svg{display:block;width:100%;height:100%}.pics .ok{background:var(--sun)}.pics .no{animation:shake .35s;opacity:.45}.pics .hint{outline:6px solid var(--sun);animation:pulse .7s infinite alternate}
 .huge{font-size:clamp(76px,24vw,120px);line-height:1.1;font-weight:700;text-align:center}
 .pad{background:var(--card);border-radius:28px;box-shadow:0 7px 0 var(--deep);width:min(100%,50vh);aspect-ratio:100/124;margin:0 auto;touch-action:none;display:block}
-.stat{display:flex;gap:10px;align-items:center;justify-content:space-between}.stat>span{background:var(--card);border-radius:20px;padding:6px 12px;white-space:nowrap;font-weight:700}.stat .st{width:20px;height:20px}
+.stat{display:flex;gap:10px;align-items:center;justify-content:space-between}.stat>*{background:var(--card);border-radius:20px;padding:6px 12px;white-space:nowrap;font-weight:700}.stat .st{width:20px;height:20px}
 .box{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}.box p,.box h2{text-align:left}
 .sm{background:#d5eef2;border-radius:14px;padding:8px 14px;min-height:46px;font-weight:700}.sm.bad{background:#ffdcd3}.sm:active{filter:brightness(.92)}
 input{font:inherit;font-size:18px;color:inherit;background:#fff;border:2px solid #7fae9b;border-radius:12px;padding:8px 12px;min-height:46px;width:100%}label{display:block;font-weight:700}
@@ -346,3 +346,14 @@ h1{font:400 clamp(32px,9.500vw,46px)/1.05 Lilita,"Baloo 2",sans-serif}.go,.next0
 .mykids{margin-top:-46px}.mykids .acts{margin-top:10px}
 #weak0 .chips+.note{margin-top:12px}.fixb{display:flex;align-items:center;gap:12px;text-align:left;background:#fff3d6;color:var(--ink);border:3px solid #a5602c;border-radius:28px;padding:8px 14px 8px 10px;box-shadow:0 6px 0 #7a431b;width:100%}.fixb>svg{width:92px;flex:none}.fixb span{flex:1;min-width:0}.fixb b{font:400 22px/1.15 Lilita,"Baloo 2",sans-serif;display:block}.fixb small{font-size:16px}.fixb:active{transform:translateY(4px);box-shadow:0 2px 0 #7a431b}
 .fixbar{justify-content:center}.fixbar svg{width:150px}.fixbar b{font-size:24px}.chips small{display:block;font-size:13px;font-weight:400;line-height:1.3}
+
+/* The star shop. */
+.stat #purse{min-height:0;color:inherit;font-size:inherit}.stat #purse i{font-style:normal;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif}.shopb{align-self:center}.shopb .st,.price .st{width:18px;height:18px;vertical-align:-3px}
+.pocket{display:flex;gap:8px;align-items:center;justify-content:center;font:400 38px/1 Lilita,"Baloo 2",sans-serif;margin:0}.pocket .st{width:40px;height:40px}
+.goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.goods button{background:var(--card);border-radius:20px;padding:10px 6px 8px;display:grid;gap:6px;justify-items:center;align-content:space-between;font-weight:700;font-size:15px;line-height:1.15;box-shadow:0 5px 0 var(--deep);border:4px solid transparent}.goods svg:not(.st){width:100%;height:clamp(56px,10vh,76px)}.goods .can{border-color:var(--sun)}.goods .got{background:#bfe8c6}
+.price{display:block;border-radius:14px;padding:3px 10px;background:#e3eeee;font-variant-numeric:tabular-nums}.can .price{background:var(--sun)}.got .price{background:none}
+.buyc .track{display:block;width:100%}.buyc .track i{background:var(--sun)}.buyc .go{width:100%}.buyc .cost{font-size:30px;font-weight:700}.buyc .cost .st{width:30px;height:30px;vertical-align:-4px}.buyc .tpic .st{width:auto}
+.pet{position:absolute;left:66%;top:64%;width:15%;transform:translate(-50%,-86%);background:none;padding:0;z-index:63;min-height:0}.pet svg{display:block;width:100%}.pet.hop{animation:hop .5s 2}@keyframes hop{50%{translate:0 -28px}}
+.withpet{display:flex;align-items:flex-end;justify-content:center;width:min(76vw,34vh,300px)}.withpet svg{height:auto}.withpet svg:first-child{width:66%}.withpet svg+svg{width:42%;margin-left:-8%}
+.wishb{width:100%;text-align:left;color:inherit;font-size:inherit}.wishb.can{background:var(--sun)}.wpic{width:56px;flex:none}.wpic svg{display:block;width:56px;height:56px}.wtxt{flex:1;display:grid;gap:4px}.wishb small{font-weight:400}
+@media (prefers-reduced-motion:reduce){.pet.hop{animation:none}}
