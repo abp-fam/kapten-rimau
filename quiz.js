@@ -28,18 +28,29 @@ export const big=t=>`<span class="sum">${t}</span>`;
 const THINGS=['cat','fish','ball','egg','star','hat'];
 const things=(n,w=THINGS[R(0,5)])=>`<span class="many" style="--n:${n<5?n:n<11?5:7}">${svg(P[w]).repeat(n)}</span>`;
 const plus=(a,b)=>T(`${a} tambah ${b}`,`${a} plus ${b}`),minus=(a,b)=>T(`${a} kurang ${b}`,`${a} minus ${b}`),mul=(a,b)=>T(`${a} kali ${b}`,`${a} times ${b}`),div=(a,b)=>T(`${a} dibagi ${b}`,`${a} divided by ${b}`),is=T2=>T(` sama dengan ${T2}`,` equals ${T2}`);
-const add=(lo,hi,step=1,unit=1)=>{const c=R(lo,hi),a=R(1,c-1);return Q(big(`${f(a*unit)} + ${f((c-a)*unit)}`),plus(a*unit,(c-a)*unit),c*unit,near(c*unit,step))};
-const sub=(lo,hi,step=1,unit=1)=>{const a=R(lo,hi),b=R(1,a);return Q(big(`${f(a*unit)} − ${f(b*unit)}`),minus(a*unit,b*unit),(a-b)*unit,near((a-b)*unit,step))};
+const add=(lo,hi,step=1,unit=1)=>{const c=R(lo,hi),a=R(1,c-1);return aided(Q(big(`${f(a*unit)} + ${f((c-a)*unit)}`),plus(a*unit,(c-a)*unit),c*unit,near(c*unit,step)),'+',a*unit,(c-a)*unit)};
+const sub=(lo,hi,step=1,unit=1)=>{const a=R(lo,hi),b=R(1,a);return aided(Q(big(`${f(a*unit)} − ${f(b*unit)}`),minus(a*unit,b*unit),(a-b)*unit,near((a-b)*unit,step)),'−',a*unit,b*unit)};
 const row=h=>`<span class="sumrow">${h}</span>`;
 const grp=(n,w)=>`<span class="grp">${things(n,w)}</span>`;
-// Picture versions show what the sign means before the sign is used alone.
-const addPic=max=>{const c=R(2,max),a=R(1,c-1),b=c-a,w=THINGS[R(0,5)];return Q(row(grp(a,w)+'<b>+</b>'+grp(b,w)),plus(a,b),c,near(c,1,1),plus(a,b)+is(c))};
-const subPic=max=>{const a=R(2,max),b=R(1,a-1),w=THINGS[R(0,5)];return Q(`<span class="many" style="--n:${a<5?a:5}">${svg(P[w]).repeat(a-b)}${`<span class="off">${svg(P[w])}</span>`.repeat(b)}</span><small>${a} − ${b}</small>`,minus(a,b),a-b,near(a-b),minus(a,b)+is(a-b))};
-const mulPic=()=>{const a=R(2,4),b=R(1,a===4?3:4),w=THINGS[R(0,5)];return Q(`<span class="sumrow wrap">${grp(b,w).repeat(a)}</span><small>${a} × ${b}</small>`,T(`${a} kelompok, isinya ${b}. ${a} kali ${b}`,`${a} groups of ${b}. ${a} times ${b}`),a*b,near(a*b,1,1),mul(a,b)+is(a*b))};
-// Sharing n things onto plates (boards7.js). With guide the next step lights up and a mistake costs nothing.
-const SNACK=['apple','egg','fish','cake','banana','orange'];
-export const plates=(n,by,guide)=>{const a=Math.floor(n/by),r=n-a*by,sum=`${n} ÷ ${by}`,say=T(`Bagi ${n} ke ${by} piring. Isinya harus sama banyak.`,`Share ${n} on ${by} plates. Put the same on each.`);return{t:'share',L:lang(),n,by,a,p:SNACK[R(0,5)],sum,ask:sum,rule:`<span class="sum">${sum}</span>`,say,o:near(a,1,1),after:`${sum} = ${a}${r?T(' sisa ',' left over ')+r:''}`,spoken:div(n,by)+is(a)+(r?T(`, sisa ${r}`,`, and ${r} left over`):''),miss:sum,...(guide?{guide:1}:{})}};
-const sharing=()=>mix([[2,1],[2,2],[2,3],[2,4],[2,5],[3,1],[3,2],[3,3],[3,4],[4,2],[4,3]]).slice(0,6).sort((x,y)=>x[0]*x[1]-y[0]*y[1]).map(([by,a])=>plates(by*a,by));
+// What a sum means, in pictures. It stands under a sum with numbers after a mistake (aid, see answer in app.js), as long as the numbers are small.
+const shown=(op,x,y,w=THINGS[R(0,5)])=>op==='+'?row(grp(x,w)+'<b>+</b>'+grp(y,w)):op==='−'?`<span class="many" style="--n:5">${svg(P[w]).repeat(x-y)}${`<span class="off">${svg(P[w])}</span>`.repeat(y)}</span>`:`<span class="sumrow wrap">${(op==='×'?grp(y,w):grp(x/y,w)).repeat(op==='×'?x:y)}</span>`;
+const aided=(q,op,x,y)=>Math.max(x,y,op==='×'?x*y:op==='+'?x+y:0)<=30?{...q,aid:shown(op,x,y)}:q;
+// ---- Sums the child does by moving things (boards7.js) ----
+// + puts two groups in one basket, − feeds things to the tiger, × puts the same number on every plate, ÷ shares things onto plates.
+// With guide the next step lights up and a mistake costs nothing. few is how many answers to choose from. flat is the same sum as an ordinary question, for places without boards (quick in app.js).
+const SNACK=['apple','egg','fish','cake','banana','orange'],MOVE={'+':'gather','−':'feed','×':'fill','÷':'share'};
+export const HANDS=/^(gather|feed|fill|share)$/;
+const hands=(op,x,y,{guide,few=4}={})=>{const n=op==='×'?x*y:op==='+'?x+y:x,by=op==='×'?x:op==='÷'?y:1,a=op==='+'?n:op==='−'?x-y:op==='×'?n:Math.floor(x/y),r=op==='÷'?x-a*y:0,p=SNACK[R(0,5)],sum=`${x} ${op} ${y}`,w={'+':plus,'−':minus,'×':mul,'÷':div}[op](x,y);
+const say={'+':T(`${w}. Masukkan semuanya ke keranjang.`,`${w}. Put them all in the basket.`),'−':T(`${w}. Beri harimau makan ${y}.`,`${w}. Feed ${y} to the tiger.`),'×':T(`${w}. Taruh ${y} di setiap piring.`,`${w}. Put ${y} on every plate.`),'÷':T(`Bagi ${x} ke ${y} piring. Isinya harus sama banyak.`,`Share ${x} on ${y} plates. Put the same on each.`)}[op];
+const o=mix([a,...near(a,1,1).filter(v=>v!==a).slice(0,few-1)]),spoken=w+is(a)+(r?T(`, sisa ${r}`,`, and ${r} left over`):'');
+return{t:MOVE[op],op,L:lang(),n,by,a,cap:op==='×'||op==='−'?y:n,piles:op==='+'?[x,y]:[n],p,sum,ask:sum,rule:`<span class="sum">${sum}</span>`,say,o,after:`${sum} = ${a}${r?T(' sisa ',' left over ')+r:''}`,spoken,miss:sum,flat:{t:'num',...Q(shown(op,x,y,p)+`<small>${sum}</small>`,w,a,o,spoken)},...(guide?{guide:1}:{})}};
+export const plates=(n,by,guide,few)=>hands('÷',n,by,{guide,few}),tryIt=(op,x,y,few)=>hands(op,x,y,{guide:1,few});
+// One round: k different sums from the list l of [x, y], the small ones first. For ÷ a pair is [plates, things on each].
+export const handsOf=(op,l,k=6,more)=>mix(l).slice(0,k).sort((p,q)=>op==='×'||op==='÷'?p[0]*p[1]-q[0]*q[1]:p[0]+p[1]-q[0]-q[1]).map(([x,y])=>op==='÷'?hands(op,x*y,x,more):hands(op,x,y,more));
+const upto=(lo,hi,f)=>{const l=[];for(let c=lo;c<=hi;c++)for(let b=1;b<c;b++)l.push(f(c,b));return l};
+const adding=(lo,hi)=>()=>handsOf('+',upto(lo,hi,(c,b)=>[c-b,b])),taking=(lo,hi)=>()=>handsOf('−',upto(lo,hi,(c,b)=>[c,b]));
+const grouping=()=>handsOf('×',[[2,1],[2,2],[2,3],[2,4],[2,5],[3,1],[3,2],[3,3],[3,4],[4,1],[4,2],[4,3]]);
+const sharing=()=>handsOf('÷',[[2,1],[2,2],[2,3],[2,4],[2,5],[3,1],[3,2],[3,3],[3,4],[4,2],[4,3]]);
 const more=(lo,hi)=>{const s=new Set;while(s.size<3)s.add(R(lo,hi));const o=[...s],w=Math.random()<.5;return Q(big(w?T('Paling besar?','Biggest?'):T('Paling kecil?','Smallest?')),w?T('Mana yang paling besar?','Which number is the biggest?'):T('Mana yang paling kecil?','Which number is the smallest?'),w?Math.max(...o):Math.min(...o),o)};
 const count=(lo,hi)=>{const n=R(lo,hi);return Q(things(n),T('Ada berapa?','How many?'),n,near(n,1,1),`${n}`)};
 const after=(lo,hi)=>{const n=R(lo,hi),b=Math.random()<.3;return Q(big(b?`?, ${n}, ${n+1}`:`${n-1}, ${n}, ?`),T('Angka berapa yang hilang?','Which number is missing?'),b?n-1:n+1,near(b?n-1:n+1))};
@@ -54,8 +65,8 @@ const frac=ns=>{const n=ns[R(0,ns.length-1)],k=ns.length>2?R(1,n-1):1,a=`${k}/${
 const hole=(lo,hi)=>{const c=R(lo,hi),a=R(1,c-1);return Q(big(Math.random()<.5?`${a} + ? = ${c}`:`? + ${a} = ${c}`),T('Angka berapa yang hilang?','Which number is missing?'),c-a,near(c-a))};
 const holeM=(lo,hi)=>{const a=R(lo,hi),b=R(1,a-1);return Q(big(`${a} − ? = ${a-b}`),T('Angka berapa yang hilang?','Which number is missing?'),b,near(b))};
 const seq=()=>{const d=[2,3,5,10,-2,-5][R(0,5)],s=d>0?R(1,30):R(40,90);return Q(big(`${[0,1,2,3].map(i=>s+d*i).join(', ')}, ?`),T('Angka berapa berikutnya?','What comes next?'),s+4*d,near(s+4*d))};
-const times=(...by)=>{const a=by[R(0,by.length-1)],b=R(1,10);return Q(big(`${a} × ${b}`),mul(a,b),a*b,near(a*b,a))};
-const share=(...by)=>{const a=by[R(0,by.length-1)],b=R(1,10);return Q(big(`${a*b} ÷ ${a}`),div(a*b,a),b,near(b,1,1))};
+const times=(...by)=>{const a=by[R(0,by.length-1)],b=R(1,10);return aided(Q(big(`${a} × ${b}`),mul(a,b),a*b,near(a*b,a)),'×',a,b)};
+const share=(...by)=>{const a=by[R(0,by.length-1)],b=R(1,10);return aided(Q(big(`${a*b} ÷ ${a}`),div(a*b,a),b,near(b,1,1)),'÷',a*b,a)};
 // ---- More question makers, by topic ----
 export const txt=(t,a,o,h='')=>Q(`${h}<p class="read">${t}</p>`,t,a,o);
 export const any=a=>a[R(0,a.length-1)];
@@ -85,12 +96,12 @@ const digitVal=k=>{const d=digits(k),i=R(0,k-2),n=+d.join(''),v=d[i]*10**(k-1-i)
 const expand=k=>{const d=digits(k),n=+d.join(''),p=d.map((x,i)=>x*10**(k-1-i));const s=+[...d].reverse().join('');return Q(`<span class="sum sm2">${p.map(f).join(' + ')}</span>`,T('Berapa jumlahnya?','What number is it?'),n,opts(n,s!==n?s:n+1,n+10,n+100))};
 const moveTen=()=>{const a=R(12,980),m=any([10,100]);return Math.random()<.5?Q(big(`${f(a)} × ${m}`),mul(a,m),a*m,opts(a*m,a*m*10,a*m/10,a*m+m)):Q(big(`${f(a*m)} ÷ ${m}`),div(a*m,m),a,opts(a,a*10,a+1,a+10))};
 // Plus and minus
-const ten=()=>{const a=R(1,9);return Q(big(`${a} + ? = 10`),T(`${a} tambah berapa sama dengan 10?`,`${a} plus what makes 10?`),10-a,near(10-a,1,1),T(`${a} tambah ${10-a} sama dengan 10`,`${a} plus ${10-a} makes 10`))};
+const ten=()=>{const a=R(1,9);return aided(Q(big(`${a} + ? = 10`),T(`${a} tambah berapa sama dengan 10?`,`${a} plus what makes 10?`),10-a,near(10-a,1,1),T(`${a} tambah ${10-a} sama dengan 10`,`${a} plus ${10-a} makes 10`)),'+',a,10-a)};
 const add3=(lo,hi)=>{const a=R(lo,hi),b=R(lo,hi),c=R(lo,hi);return Q(big(`${a} + ${b} + ${c}`),`${a}, ${b}, ${c}`,a+b+c,near(a+b+c))};
 const addDec=()=>{const a=R(5,95),b=R(5,95);return Q(big(`${dec(a/10)} + ${dec(b/10)}`),T('Berapa jumlahnya?','What is the total?'),dec((a+b)/10),opts(...[0,1,-1,10].map(d=>dec((a+b+d)/10))))};
 const subDec=()=>{const a=R(30,99),b=R(5,a-12);return Q(big(`${dec(a/10)} − ${dec(b/10)}`),T('Berapa selisihnya?','What is the difference?'),dec((a-b)/10),opts(...[0,1,-1,10].map(d=>dec((a-b+d)/10))))};
 // Times and divide
-const rep=()=>{const a=R(2,5),b=any([2,5,10,3]);return Q(big(Array(a).fill(b).join(' + ')),T(`${a} kali ${b}. Berapa?`,`${a} times ${b}. How many?`),a*b,near(a*b,b),mul(a,b)+is(a*b))};
+const rep=()=>{const a=R(2,5),b=any([2,5,10,3]);return aided(Q(big(Array(a).fill(b).join(' + ')),T(`${a} kali ${b}. Berapa?`,`${a} times ${b}. How many?`),a*b,near(a*b,b),mul(a,b)+is(a*b)),'×',a,b)};
 const holeT=()=>{const a=R(2,9),b=R(2,9);return Q(big(Math.random()<.5?`${a} × ? = ${a*b}`:`? × ${a} = ${a*b}`),T('Angka berapa yang hilang?','Which number is missing?'),b,near(b,1,1))};
 const holeD=()=>{const a=R(2,9),b=R(2,9);return Q(big(`${a*b} ÷ ? = ${a}`),T('Angka berapa yang hilang?','Which number is missing?'),b,near(b,1,1))};
 const mulBig=(l1,h1,l2,h2,u=1)=>{const a=R(l1,h1)*u,b=R(l2,h2);return Q(big(`${f(a)} × ${b}`),mul(a,b),a*b,opts(a*b,a*b+a,a*b>10*u?a*b-10*u:a*b+2*a,a*b+10*u))};
@@ -234,13 +245,13 @@ L(0,'Hitung buah','Count the fruit',fruit,'count_fruit')],
 value:[L(0,'Manik-manik sampai 20','Beads to 20',()=>beads(1,20),'value_b20'),L(0,'Manik-manik sampai 50','Beads to 50',()=>beads(10,50),'value_b50'),L(0,'Puluhan dan satuan','Tens and ones',tens,'count5'),
 L(1,'Manik-manik sampai 100','Beads to 100',()=>beads(20,99),'value_b100'),L(1,'Manik-manik ratusan','Beads in hundreds',()=>beads(101,555),'value_b500'),L(1,'Angka di tempatnya','Digits in their place',()=>digitAt(3),'value_at3'),L(1,'Nilai angka','What a digit is worth',()=>digitVal(3),'value_v3'),
 L(2,'Manik-manik ribuan','Beads in thousands',()=>beads(1001,3555),'value_b3000'),L(2,'Nilai angka sampai 100.000','Digits to 100,000',()=>R(0,1)?digitVal(5):digitAt(5),'value_v5'),L(2,'Gabungkan angka','Put numbers together',()=>expand(R(4,5)),'value_exp'),L(2,'Kali dan bagi 10, 100','Times and divide 10, 100',moveTen,'value_ten')],
-plus:[L(0,'Tambah gambar sampai 5','Add pictures to 5',()=>addPic(5),'plus0'),L(0,'Tambah gambar sampai 10','Add pictures to 10',()=>addPic(10),'plus1'),L(0,'Sampai 10','To 10',()=>add(2,10),'plus2'),L(0,'Jadikan 10','Make 10',ten,'plus_ten'),L(0,'Sampai 20','To 20',()=>add(8,20),'plus3'),
+plus:[{...L(0,'Tambah gambar sampai 5','Add pictures to 5',0,'plus0'),make:adding(2,5)},{...L(0,'Tambah gambar sampai 10','Add pictures to 10',0,'plus1'),make:adding(6,10)},L(0,'Sampai 10','To 10',()=>add(2,10),'plus2'),L(0,'Jadikan 10','Make 10',ten,'plus_ten'),L(0,'Sampai 20','To 20',()=>add(8,20),'plus3'),
 L(1,'Angka yang hilang','Missing number',()=>hole(5,20),'plus4'),L(1,'Puluhan','Tens',()=>add(2,10,10,10),'plus5'),L(1,'Sampai 100','To 100',()=>add(21,100),'plus6'),L(1,'Tiga angka','Three numbers',()=>add3(2,20),'plus_three'),L(1,'Sampai 1.000','To 1,000',()=>add(101,1000,10),'plus7'),
 L(2,'Sampai 10.000','To 10,000',()=>add(1001,9999,100),'plus_10k'),L(2,'Hilang sampai 100','Missing, to 100',()=>hole(30,100),'plus_hole'),L(2,'Sampai 100.000','To 100,000',()=>add(10001,99999,1000),'plus_100k'),L(2,'Desimal','Decimals',addDec,'plus_dec')],
-minus:[L(0,'Kurang gambar sampai 5','Take away to 5',()=>subPic(5),'minus0'),L(0,'Kurang gambar sampai 10','Take away to 10',()=>subPic(10),'minus1'),L(0,'Sampai 10','To 10',()=>sub(2,10),'minus2'),L(0,'Sampai 20','To 20',()=>sub(8,20),'minus3'),
+minus:[{...L(0,'Kurang gambar sampai 5','Take away to 5',0,'minus0'),make:taking(2,5)},{...L(0,'Kurang gambar sampai 10','Take away to 10',0,'minus1'),make:taking(6,10)},L(0,'Sampai 10','To 10',()=>sub(2,10),'minus2'),L(0,'Sampai 20','To 20',()=>sub(8,20),'minus3'),
 L(1,'Angka yang hilang','Missing number',()=>holeM(5,20),'minus4'),L(1,'Puluhan','Tens',()=>sub(2,10,10,10),'minus5'),L(1,'Sampai 100','To 100',()=>sub(21,100),'minus6'),L(1,'Sampai 1.000','To 1,000',()=>sub(101,1000,10),'minus7'),
 L(2,'Sampai 10.000','To 10,000',()=>sub(1001,9999,100),'minus_10k'),L(2,'Hilang sampai 100','Missing, to 100',()=>holeM(30,100),'minus_hole'),L(2,'Sampai 100.000','To 100,000',()=>sub(10001,99999,1000),'minus_100k'),L(2,'Desimal','Decimals',subDec,'minus_dec')],
-times:[L(0,'Kelompok sama banyak','Equal groups',mulPic,'times0'),L(0,'Tambah berulang','Add again and again',rep,'times_rep'),L(0,'Kali 1 dan 2','Times 1 and 2',()=>times(1,2),'times1'),L(0,'Kali 5 dan 10','Times 5 and 10',()=>times(5,10),'times2'),
+times:[{...L(0,'Kelompok sama banyak','Equal groups',0,'times0'),make:grouping},L(0,'Tambah berulang','Add again and again',rep,'times_rep'),L(0,'Kali 1 dan 2','Times 1 and 2',()=>times(1,2),'times1'),L(0,'Kali 5 dan 10','Times 5 and 10',()=>times(5,10),'times2'),
 L(1,'Kali 3 dan 4','Times 3 and 4',()=>times(3,4),'times3'),L(1,'Kali 6 dan 7','Times 6 and 7',()=>times(6,7),'times4'),L(1,'Kali 8 dan 9','Times 8 and 9',()=>times(8,9),'times5'),L(1,'Campuran','Mixed',()=>times(2,3,4,5,6,7,8,9,10),'times6'),L(1,'Angka yang hilang','Missing number',holeT,'times_hole'),
 L(2,'Puluhan dan ratusan','Tens and hundreds',()=>mulBig(2,9,2,9,any([10,100])),'times_tens'),L(2,'Dua angka × satu angka','Two digits × one digit',()=>mulBig(12,99,2,9),'times_2x1'),L(2,'Tiga angka × satu angka','Three digits × one digit',()=>mulBig(101,999,2,9),'times_3x1'),L(2,'Dua angka × dua angka','Two digits × two digits',()=>mulBig(11,40,11,25),'times_2x2'),L(2,'Dua langkah','Two steps',steps,'times_steps')],
 divide:[{...L(0,'Bagi rata','Share equally',0,'divide0'),make:sharing},L(0,'Bagi 2','Divide by 2',()=>share(2),'divide1'),L(0,'Bagi 5 dan 10','Divide by 5 and 10',()=>share(5,10),'divide2'),
