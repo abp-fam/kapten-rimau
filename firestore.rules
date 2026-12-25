@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function google() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    // The main admin. The document admins/{user id} is made by hand in the Firebase console; no one can write it from the game.
+    function chief() {
+      return google() && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    // What the main admin decided about an account: access/{user id} holds ok = true or false.
+    function decided(u) {
+      return exists(/databases/$(db)/documents/access/$(u));
+    }
+    function allowed(u) {
+      return get(/databases/$(db)/documents/access/$(u)).data.ok == true;
+    }
+    // A family may use the game when the main admin let it in. A family from before this rule stays in until it is stopped.
+    function active(f) {
+      return decided(f) ? allowed(f)
+        : (exists(/databases/$(db)/documents/families/$(f)) || exists(/databases/$(db)/documents/admins/$(f)));
+    }
+    // The family carries the user id of the parent who made it: the owner of the family.
+    function owns(f) {
+      return google() && request.auth.uid == f;
+    }
+    function owner(f) {
+      return owns(f) && active(f);
+    }
+    // A parent is the owner, or someone who joined with an invitation from the owner and was not stopped.
+    function parent(f) {
+      return google() && active(f) && (request.auth.uid == f
+        || (exists(/databases/$(db)/documents/families/$(f)/parents/$(request.auth.uid))
+          && (!decided(request.auth.uid) || allowed(request.auth.uid))));
+    }
+    // A child's phone may use a child only after joining with that child's code.
+    function linked(f, k) {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/families/$(f)/links/$(request.auth.uid + '_' + k))
+        && active(f);
+    }
+    // Only the main admin decides. A parent can see the decision about their own account.
+    match /admins/{u} {
+      allow get: if owns(u);
+    }
+    match /access/{u} {
+      allow read: if chief() || owns(u);
+      allow create, update: if chief()
+        && request.resource.data.keys().hasOnly(['ok', 'at'])
+        && request.resource.data.ok is bool;
+    }
+    // Every parent account: its email address, the last visit, and when the note about what the main admin sees was accepted.
+    match /people/{u} {
+      allow read: if chief() || owns(u);
+      allow create, update: if owns(u)
+        && request.resource.data.keys().hasOnly(['email', 'at', 'told'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.at is number
+        && request.resource.data.told is number;
+    }
+    match /families/{f} {
+      // The main admin sees the children and their results, not the recordings, and may change only the subjects and unlocks of a child.
+      allow read: if chief() || parent(f);
+      allow create, update: if parent(f);
+      allow delete: if owner(f);
+      // Only the owner removes a child.
+      match /kids/{k} {
+        allow read: if chief() || parent(f) || linked(f, k);
+        allow create: if parent(f);
+        allow update: if parent(f)
+          || (chief() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open']));
+        allow delete: if owner(f);
+        match /voice/{c} {
+          allow read: if parent(f) || linked(f, k);
+          allow write: if parent(f);
+        }
+      }
+      match /progress/{k} {
+        allow read: if chief() || parent(f) || linked(f, k);
+        allow create, update: if parent(f) || linked(f, k);
+        allow delete: if owner(f);
+      }
+      match /links/{id} {
+        // A phone can see its own link, also when the family is stopped. So it knows that it should wait and not forget the child.
+        allow get: if request.auth != null && id.matches(request.auth.uid + '_.*');
+        allow read: if chief() || parent(f);
+        allow delete: if parent(f);
+        allow create, update: if request.auth != null && active(f)
+          && id == request.auth.uid + '_' + request.resource.data.kid
+          && request.resource.data.keys().hasOnly(['kid', 'code', 'at'])
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.fam == f
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.kid == request.resource.data.kid
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.exp > request.time;
+      }
+      // Playing together. A child's phone first says which child it is; that counts only while the phone is linked to the child.
+      function member() {
+        return request.auth != null
+          && exists(/databases/$(db)/documents/families/$(f)/members/$(request.auth.uid))
+          && linked(f, get(/databases/$(db)/documents/families/$(f)/members/$(request.auth.uid)).data.kid);
+      }
+      match /members/{u} {
+        allow read, delete: if parent(f) || (request.auth != null && request.auth.uid == u);
+        allow create, update: if request.auth != null && request.auth.uid == u
+          && request.resource.data.keys().hasOnly(['kid'])
+          && linked(f, request.resource.data.kid);
+      }
+      // One game at a time for each family. Only the family's own phones can see it or play.
+      match /room/now {
+        allow get: if parent(f) || member();
+        allow create, update: if (parent(f) || member())
+          && request.resource.data.keys().hasOnly(['id', 'g', 'by', 'who', 'fur', 'at', 'state', 'p'])
+          && request.resource.data.g in ['race', 'team']
+          && request.resource.data.state in ['open', 'go', 'done']
+          && request.resource.data.at is timestamp
+          && request.resource.data.p is map && request.resource.data.p.size() <= 8;
+        allow delete: if owner(f);
+      }
+      // The other parents. Joining needs a parent code that the owner made. The owner can remove a parent, and a parent can leave.
+      match /parents/{p} {
+        allow get: if owns(p);
+        allow read: if chief() || parent(f);
+        allow create, update: if google() && p == request.auth.uid && p != f && active(f)
+          && (!decided(p) || allowed(p))
+          && request.resource.data.keys().hasOnly(['email', 'code', 'at'])
+          && request.resource.data.email == request.auth.token.email
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.fam == f
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.parent == true
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.exp > request.time;
+        allow delete: if owner(f) || owns(p);
+      }
+    }
+    // Which family a parent joined. Only that parent can see it.
+    match /homes/{p} {
+      allow read, write: if owns(p);
+    }
+    // Codes last 15 minutes. A phone can look one up, but nobody can list them. Only the owner can make a code for another parent.
+    match /codes/{c} {
+      allow get: if request.auth != null;
+      allow create, update: if parent(request.resource.data.fam)
+        && (!('parent' in request.resource.data) || owner(request.resource.data.fam))
+        && (resource == null || parent(resource.data.fam) || resource.data.exp < request.time)
+        && request.resource.data.exp < request.time + duration.value(20, 'm');
+      allow delete: if resource != null && parent(resource.data.fam);
+    }
+  }
+}

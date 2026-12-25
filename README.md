@@ -1,0 +1,78 @@
+# Kapten Rimau
+
+English and maths games for young children. It runs in the browser on an Android phone, can be installed to the home screen, and works offline after the first visit.
+
+- **125 topics, 55 levels each, three of them bosses:** 50 levels that go from Basic to Medium to Hard, then a hard and a super hard challenge. Basic is for kindergarten to Standard 2, Medium is for Standard 3 and 4, and Hard is for Standard 5 and 6.
+- **Early, a stage before Basic, for children of about 4 and 5** (`early.js`): 114 short levels in 30 topics, with pictures and sounds and only 2 or 3 answers. A grown-up switches it on under "Where to start". For a child who starts there, a level counts only when 80% is right alone, in Early and later in the other difficulties too.
+- **Learning to read:** English in the English subject, Indonesian in the Maths subject: words in parts, sentences, texts with questions, and games with the same words.
+- **English:** letter sounds, words, common words, describing and action words, speaking, stories that light up each word, grammar, listening, writing, spelling, number words, counting and maths in English, sentences, jumbled words, mix and match, fill in the words, crosswords and more.
+- **Maths:** numbers, place value with beads, plus, minus, times, divide, word problems, fractions, shapes, patterns, time, money, measuring, graphs, sorting, whack the mole, catch the ball, magic piano, cooking, rockets, towers, puzzles, number crosswords and mazes. Spoken in Indonesian or English. Topics draw on the Malaysian KSSR, the Indonesian Kurikulum Merdeka and Montessori bead work.
+- **The game picks the topic:** the child taps English or Maths, and the topic changes every three levels. A parent can let a child choose, and can set where each child starts.
+- **Two players:** two children sit face to face with one phone, against each other or as a team.
+- **Playing together:** up to six phones of one family race for 1st, 2nd and 3rd place, or bring one boat to the island as a team. Everyone gets questions at their own level. A parent can start a game, and play too.
+- **Hearts:** a wrong answer costs a heart, and hearts come back after a wait.
+- **Parent and child phones:** the parent signs in with Google. Each child's phone joins with a code that works for 15 minutes.
+- **Second parent:** the first parent makes an invitation code. The other parent signs in with their own Google account and types it. They can do everything except remove a child or invite another parent. This needs the current `firestore.rules`; with older rules the invite button stays hidden and the rest works.
+
+## Accounts
+
+Accounts are switched on in `config.js`. With `CONFIG` set to `null`, the game keeps everything on one phone, behind a PIN. To use another Firebase project:
+
+1. Create a project at https://console.firebase.google.com (the free Spark plan is enough).
+2. Authentication: turn on the Google and Anonymous sign-in methods. Under Settings, Authorized domains, add `abp-fam.github.io`.
+3. Firestore Database: create a database in production mode, then replace its rules with `firestore.rules` and publish them.
+4. Project settings, Your apps: add a web app and copy its settings into `config.js` in place of the current ones. These settings are not secret. The rules protect the data.
+
+With accounts on, a child's name, results, play time and the parent's recorded letter sounds are stored in that Firebase project.
+
+## Speaking
+
+The speaking game uses the browser's speech recognition (`speak.js`). Chrome sends the sound to Google to turn it into words. The game keeps no recording. In the grown-ups page, under "Rules for all children", a parent can switch this off. The child then records and hears their own voice after the right words, and nothing leaves the phone. The same happens on a phone without speech recognition or internet.
+
+## Change it
+
+- English: `lessons.js` and `english.js`. Maths: `quiz.js`. How-to-play text: `how.js`. Learning to read and the moving games: `reading.js` (content) and `play.js` (boards). Puzzles, crosswords and mazes: `games.js`. Pictures: `art.js` and `pics.js`.
+- `steady.js` fills the screen on Android while a child plays and makes Back do nothing.
+- `together.js` is playing together from several phones: the invitation that rings, the waiting page, the race, the team boat and the panel on the grown-ups page. `race.js` holds its rules (distance, order, prizes). The game is one document, `families/{family}/room/now`, and needs the current `firestore.rules`; with older rules the buttons stay hidden. It loads the full Firestore library (`vendor/firebase-firestore.js`), because the lite one has no live updates. `quick` in `app.js` picks the questions.
+- `bands.js` says which level each skill belongs to. `upper.js` (maths) and `upperen.js` (English) hold the skills for Standard 5 and 6.
+- `effort.js` counts answers that were right alone and answers that needed help. A level below 25% alone comes back with new questions until it reaches 80%.
+- `jawa.js` is the subject Bahasa Jawa. `J()` puts invisible marks around Javanese text, so that `sound.js` reads it with a Javanese voice, or with the Indonesian voice and Javanese vowel spelling when the phone has none.
+- `year2.js` is the English topic "My week and my home": days, rooms, clothes, there is / are, this / these; `boards6.js` is its word search.
+- `newmath.js` makes the questions for number gates, number line, number pairs, balance scale and shape pictures; `boards5.js` holds their boards.
+- `english2.js` holds "My first English" and "Can you? Let’s go!". Themes and grammar steps follow the public Cambridge lists for Starters, Movers and Flyers; the sentences are our own.
+- `kata.js` holds the games about Indonesian syllables, words and sentences.
+- `islam.js` holds Fikih and PAI, always in Indonesian. Both have `wait:1` in `SUBS` (`lessons.js`), so children do not get them until a grown-up shows them. Arabic prayers stand between U+2061 and U+2062 and are never read by the computer voice.
+- `mean.js` holds what the English means in Indonesian: words, whole sentences and rules for sentences the game makes itself. Arabic meanings come from the word lists in `arab.js`. A new English text without a meaning simply shows no flag button.
+- `signs.js` holds the sign and the spoken instruction for each kind of question, for children who cannot read yet.
+- `facts.js` holds the name and one sentence about each treasure, in English and Indonesian. The timed boards in `play.js` give a minute to think (`THINK`).
+- Each topic is a list of skills. `build` in `app.js` spreads them over 50 levels. Results are saved by skill, so add new skills to the end of a list and never rename a saved name.
+- After any change, raise the version (`V`) in `sw.js` so installed phones fetch it.
+- To run it on a computer: `python3 -m http.server` in this folder.
+
+## Credits
+
+Many pictures are from Fluent Emoji by Microsoft (MIT). Fonts: Andika, Baloo 2 and Lilita One, licences in `fonts/`. Arabic letters use Noto Naskh Arabic and Javanese letters use Noto Sans Javanese. Built-in letter sounds were generated with eSpeak NG. Sign-in uses the Firebase JavaScript SDK in `vendor/` (Apache 2.0).
+
+## Subjects and the timetable
+
+- English, Maths (with sempoa), Informatics, Pancasila (`civic.js`, `CIVIC`) seni budaya (`seni.js`, `ARTS`) and Bahasa Arab (`arab.js`, `ARAB`). `SUBS`, `TECH` and `MATHS` in `lessons.js` list them; the questions for sempoa and informatics are in `skills2.js`, their boards in `lab.js`.
+- `teach.js` puts a short lesson before every new skill. `SAY` holds the lessons written by hand; the rest are made from the skill's own questions.
+- `turn.js` decides which subject a child gets now: one picked for today, then the timetable, then taking turns by day or by hour. The grown-ups page writes this into `kid.open`.
+- Avatars are in `FUR` in `art.js`. Add new ones at the end, because a child's choice is saved by its number.
+- The saved-data names still start with `tiger-cub`, the first name of the game. Do not rename them: progress hangs on them.
+
+`review.js` is the grown-ups' page to read all lessons and answers.
+
+## Rewards
+
+`families.js` holds the pages of the main admin (who is playing, all families, letting parents in, stopping access, subjects of a child) and the pages a parent sees while waiting. `firestore.rules` decides who may do what: `admins/{user id}` marks the main admin and is made by hand in the Firebase console, `access/{user id}` holds the main admin's decision, `people/{user id}` holds the parent's email address. A new parent waits until the main admin lets them in; a family from before these rules stays in.
+
+`loot.js` holds the rules (a chest after every 3 new levels, things to wear, the treasure book, the island, boats and trophies) and `isle.js` the pages. Every boat in `BOATS` has its own island in `ISLES` at the same place in the list; the last number of a thing in `ISLE` says which island it is for. Things to wear are in `WEAR` in `art.js`. Add new ones at the end and never rename an id, because children own them by id.
+
+## Languages
+
+The menus are in Indonesian unless a grown-up changes it. `ID()` and `g(id, en)` in `store.js` are for the grown-ups' pages: the button at the top changes them for that phone. `guide(id, en)` in `quiz.js` is for the child's pages and follows `S.set.menu`, which the grown-up sets under "Rules for all children". `S.set.lang` is only the language of the Maths and Informatics questions. Indonesian names of the English topics and levels are in `names.js`; add a line there for every new English level.
+
+Avatars are in `FUR` in `art.js`; add new ones at the end. A child can change their own name and avatar (`look.js`). The change is kept in the child's progress as `look`, and the newest change, by the child or by a grown-up (`lookAt`), counts.
+
+What a child may choose is set for each child under "Who chooses?": the subject, the topic and the difficulty (`free()` in `turn.js`). Without any of them the game decides.
