@@ -15,7 +15,7 @@ import{openChest,treasures,island,sea,arrive,isleName,boatGoal,confetti,fanfare,
 import{shop as starShop}from'./shop.js';
 import{shown,nowSubs,nextChange,free}from'./turn.js';
 import{duo}from'./duo.js';
-import{steady}from'./steady.js';
+import{steady,easyTap}from'./steady.js';
 import*as Cloud from'./cloud.js';
 import*as Fam from'./together.js';
 import*as D from'./store.js';
@@ -242,7 +242,7 @@ const talk=q=>play(...(Array.isArray(q.say)?q.say:[lang()+q.say]));
 // The line under a new word, and what the voice adds after it.
 const line=m=>m?`<p class="mean">${em('🇮🇩',m)}</p>`:'',note=x=>line(x&&means(say2(x))),voice=x=>{const m=x&&means(say2(x));return m?[aloud(m)]:[]};
 const card=(inner,small)=>`<button class="pic" id="hear" aria-label="${U('Dengar lagi','Hear it again')}" ${small?'style="width:min(46vw,20vh,200px)"':''}><span id="art" class="in">${inner}</span><span class="sp">${spk}</span></button>`;
-const show=()=>{stop();if(!allowed())return;const q=G.q[G.n],t=q.t,r=run,again=f=>{$('#hear').onclick=f;f()},o=order(q);let h=top();
+const ask1=()=>{stop();if(!allowed())return;const q=G.q[G.n],t=q.t,r=run,again=f=>{$('#hear').onclick=f;f()},o=order(q);let h=top();
 // The voice says what to do the first time each kind of question comes in a level. A tap on the sign says it again.
 if(o&&!G.told.has(o)){G.told.add(o);first(o)}
 if(t==='boss'){const b=BOSS[q.d],s=U(`${b[1]} menghadang! Jawab dengan benar supaya dia menyerah.`,`The ${b[2]} is in your way! Answer well and it gives up.`);draw(h+`<div class="bossp">${svg(P[b[0]])}</div><h1>${U(b[1],b[2])}</h1><p class="big1">${s}</p><div class="row"><button class="ib red" id="hear" aria-label="${U('Dengar lagi','Hear it again')}">${spk}</button><button class="go" id="next">${em('⚔️',U('Lawan!','Go!'))}</button></div>`);beep(196,185,175,165);again(()=>play(uiLang()+s))}
@@ -269,7 +269,17 @@ if($('#askb'))$('#askb').onclick=()=>o?play(o):$('#hear')&&$('#hear').click();$(
 $$('[data-t]').forEach(b=>b.onclick=()=>answer(b))};
 const tiles=(o,cls)=>`<p id="msg" aria-live="polite"></p><div class="row ${cls||(o.length>4?'five':'')}">${o.map((x,i)=>`<button class="tile" id="t${i}" data-t="${x}">${x}</button>`).join('')}</div>`;
 const pics=o=>`<p id="msg" aria-live="polite"></p><div class="pics">${o.map(([v,p],i)=>`<button id="t${i}" data-t="${v}" aria-label="${U('Gambar','Picture')} ${i+1}">${svg(P[p])}</button>`).join('')}</div>`;
-const step=()=>{G.n++;G.n<G.q.length?show():finish()};
+const step=()=>{if(!G)return;G.n++;G.n<G.q.length?show():safely(finish,map)};
+// ---- Never stuck ----
+// A question that cannot be shown is left out, and the level goes on. Without this the old screen stays, with buttons that do nothing.
+const safely=(f,other)=>{try{f()}catch(e){console.error(e);other()}};
+const show=()=>safely(ask1,()=>{if(!G)return map();const[q]=G.q.splice(G.n,1),n=q.guide||q.demo||/meet|teach|trace|learn|match|page|how|boss|leak|blend|passage/.test(q.t)?0:1;G.of-=n;if(G.hp&&n)G.hp=Math.max(1,G.hp-(BOARD.test(q.t)?parts(q):1));G.n<G.q.length?show():G.ask?safely(finish,map):map()});
+// The arrow that goes on: after a right answer with a long text, and as a way out of a question that takes too long or has an error.
+const arrowOn=skip=>{if(!G||$('#go1')||$('#next'))return;app.insertAdjacentHTML('beforeend',`<button class="go onward ${skip?'alt':''}" id="go1" aria-label="${skip?U('Lewati','Skip'):U('Lanjut','Next')}">${skip?'⏭️':'➡️'}</button>`);$('#go1').onclick=step};
+const goOn=ms=>{const r=run;setTimeout(()=>{if(r===run)step()},ms);if(ms>2600)setTimeout(()=>{if(r===run)arrowOn()},1500)};
+addEventListener('error',()=>arrowOn(1));addEventListener('unhandledrejection',()=>arrowOn(1));
+// Looks once a second: a level that has been waiting for 12 seconds goes on by itself, and a question that takes 2 minutes can be skipped.
+let sat={};setInterval(()=>{if(document.hidden||!G)return;if(sat.run!==run)sat={run,busy:0,all:0};sat.all++;sat.busy=busy?sat.busy+1:0;if(sat.busy>12){sat={};if(D.hearts(kid)<=0)empty();else step()}else if(sat.all===120)arrowOn(1)},1000);
 // A mistake counts for the skill of the question. One question with one answer counts once, however often the child taps; a board counts at most once for each of its steps.
 const missed=()=>{const q=G.q[G.n],v=G.c.levels[G.i],k=q.sk||(v.x?'':base(v.k));q.miss0=(q.miss0||0)+1;if(k&&q.miss0<=(BOARD.test(q.t)?parts(q):1))mistake(kid,k)};
 // The mistakes from before revise.js, counted by label: look at the questions of the skills this child has played, the weakest first, then at the other skills of the same topics.
@@ -284,7 +294,7 @@ Board[q.t](q,h,{draw,say,T:U,fur:kid.fur,lang:uiLang(),busy:()=>busy,
 got:(v,quiet)=>{const w=typeof v==='string'&&v.replace(/pic$/,''),m=w&&means(w);if(!m)return false;G.last=pair(w,m);const el=$('#msg')||$('#mean');if(el)el.innerHTML=arabic('<i></i>'+G.last);else $('h2').insertAdjacentHTML('afterend',`<p class="mean" id="mean">${G.last}</p>`);if(!quiet)play(w,aloud(m));return true},
 means:v=>{const m=means(v);return m?[aloud(m)]:[]},
 wrong:(b,what)=>{beep(220,180);b.classList.remove('no');void b.offsetWidth;b.classList.add('no');missed();q.bad++;const lost=q.bad%4===1;if(lost)D.loseHeart(kid);save();oops(lost);$('.top b').innerHTML=`${heart(true)} ${kid.hearts}`;say(words().again);if(kid.hearts<=0){busy=true;setTimeout(()=>{if(r===run)empty()},2500)}},
-done:n=>{if(!q.guide&&!/page|passage|blend|teach|how/.test(q.t))tally(q,parts(q));busy=true;if(q.bad<2&&!q.guide)G.win++;if(!q.guide)kid.stars+=n;save();say(arabic(star.repeat(n)+(G.last?` <span>${G.last}</span>`:'')));beep(523,659,784);const slow=G.last?1400:0;G.last='';setTimeout(()=>{if(r===run)step()},1800+slow)}})};
+done:n=>{if(!q.guide&&!/page|passage|blend|teach|how/.test(q.t))tally(q,parts(q));busy=true;if(q.bad<2&&!q.guide)G.win++;if(!q.guide)kid.stars+=n;save();say(arabic(star.repeat(n)+(G.last?` <span>${G.last}</span>`:'')));beep(523,659,784);const slow=G.last?1400:0;G.last='';goOn(1800+slow)}})};
 const answer=b=>{if(busy)return;const q=G.q[G.n],v=q.t==='num'?q.o[+b.id.slice(1)]:b.dataset.t.replace(/[<>]/g,x=>x==='<'?'&lt;':'&gt;').replace(/&amp;/g,'&'),many=q.t==='spell'||q.t==='sent',want=many?q.seq[q.at]:q.t==='find'?q.w:q.t==='num'?q.a:q.c;
 if(v!==want){beep(220,180);b.classList.remove('no');void b.offsetWidth;b.classList.add('no');missed();
 const lost=!q.bad++;if(lost)D.loseHeart(kid);save();oops(lost);b.disabled=true;$('.top b').innerHTML=`${heart(true)} ${kid.hearts}`;$('#msg').textContent=words().again;
@@ -298,7 +308,7 @@ const spoken=w=>{const T=(id,en)=>lang()?id:en;return String(w).replace(/[.,](?=
 const tally=(q,n)=>{G.ask+=n;G.own+=n>1?Math.max(0,n-q.bad):q.bad?0:1};
 const parts=q=>q.need||(/whack|grab/.test(q.t)?6:(q.list||q.seq||q.hid||q.set||q.items||q.pairs||q.path||q.words||q.steps||[]).length||1);
 const good=(q,b)=>{if(q.t!=='trace')tally(q,1);busy=true;if(b)b.classList.add('ok');if(!q.bad)G.win++;kid.stars++;save();beep(523,659,784);const w=q.t==='num'?q.after||q.a:q.t==='sent'?q.seq.join(' '):q.t==='trace'?(q.word?(q.i===q.word.length-1?q.word:''):NUM[+q.c]||(/\d/.test(q.c)?'zero':say2(WORD[q.c.toLowerCase()]))):say2(q.w||WORD[q.c]||q.c);const m=means(w);if($('#msg'))$('#msg').innerHTML=arabic(`<i>${star}</i> <span>${m?pair(w,m):w}</span>`);
-const r=run;setTimeout(()=>{if(r===run)play(...(q.t==='spell'&&!q.num&&!q.whole?[...q.w].map(x=>'/'+x):[]),q.t==='num'?lang()+spoken(w):q.t==='pop'?q.say:w,...(m?[aloud(m)]:[]))},350);setTimeout(()=>{if(r===run)step()},(m?Math.min(4500,900+m.length*65):0)+(q.t==='spell'&&!q.num&&!q.whole?3200:q.t==='num'?Math.min(4200,1700+String(w).length*55):q.t==='trace'&&q.word&&!w?700:2000))};
+const r=run;setTimeout(()=>{if(r===run)play(...(q.t==='spell'&&!q.num&&!q.whole?[...q.w].map(x=>'/'+x):[]),q.t==='num'?lang()+spoken(w):q.t==='pop'?q.say:w,...(m?[aloud(m)]:[]))},350);goOn((m?Math.min(4500,900+m.length*65):0)+(q.t==='spell'&&!q.num&&!q.whole?3200:q.t==='num'?Math.min(4200,1700+String(w).length*55):q.t==='trace'&&q.word&&!w?700:2000))};
 // ---- Speaking: tap the microphone and say it. A miss never costs a heart, and after three tries the child can move on ----
 const speak=(q,h)=>{const r=run,model=()=>q.ask&&!q.bad?play(q.ask):play(q.w),here=()=>r===run&&!!$('#mic'),say=t=>{$('#msg').textContent=t};let stopRec=null,state='ready';
 draw(h+`${card(pic(q.p),1)}${q.ask?`<h2>${q.ask}</h2>`:''}<p class="line said" id="line" ${q.ask?'hidden':''}>${q.w.split(' ').map(x=>`<span>${say2(x)}</span>`).join('')}</p><p id="msg" aria-live="polite">${U('Ketuk mikrofon, lalu ucapkan','Tap the microphone and speak')}</p><button class="mic" id="mic" aria-label="${U('Bicara','Speak')}">${svg(MIC)}</button><div class="row"><button class="sm" id="next">${em('⏭️',U('Lewati','Skip'))}</button></div>`);
@@ -346,16 +356,17 @@ const trace=(q,h)=>{const ss=STROKES[q.c],NS='http://www.w3.org/2000/svg';
 const lo=q.c.toLowerCase(),voice=q.word?[q.word]:/\d/.test(q.c)?[NUM[+q.c]||'zero']:['/'+lo,say2(WORD[lo])];
 draw(h+`${q.word?`<p class="wline">${[...q.word].map((x,i)=>`<span class="${i===q.i?'on':i<q.i?'was':''}">${x}</span>`).join('')}</p>`:''}<svg class="pad ${q.word?'less':''}" id="pad" viewBox="0 0 100 124" role="img" aria-label="${U('Tulis huruf','Trace the letter')} ${q.c}"><path d="M6 90H94" stroke="#e8452c" stroke-width="1"/><path d="M6 42H94" stroke="#2f9be0" stroke-width="1" stroke-dasharray="3 3"/>${ss.map(d=>`<path d="${d}" fill="none" stroke="#dfe8e2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}<g id="ink"></g><path id="dash" fill="none" stroke="#7fae9b" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle id="dot" r="6.500" fill="#e8452c" stroke="#fff" stroke-width="2"/></svg><p id="msg" aria-live="polite">${U('Mulai dari titik merah','Start at the red dot')}</p><div class="row"><button class="sm" id="hear">${em('👂',U('Dengar','Hear it'))}</button><button class="sm" id="redo">${em('🔁',U('Ulangi','Start again'))}</button></div>`);
 $('#hear').onclick=()=>play(...voice);if(!q.i)$('#hear').click();$('#redo').onclick=()=>show();
-const pad=$('#pad'),dot=$('#dot'),dash=$('#dash');let s=0,pts=[],k=0,ink,down=false;
+const pad=$('#pad'),dot=$('#dot'),dash=$('#dash');let s=0,pts=[],k=0,ink,down=false,tries=0;
 const next=()=>{if(s>=ss.length){busy=true;dot.remove();dash.remove();return good(q)}
 dash.setAttribute('d',ss[s]);const n=dash.getTotalLength(),m=Math.max(1,Math.round(n/2.5));pts=Array.from({length:m+1},(_,i)=>dash.getPointAtLength(n*i/m));k=0;ink=document.createElementNS(NS,'polyline');for(const[a,v]of Object.entries({fill:'none',stroke:'#0f7a55','stroke-width':11,'stroke-linecap':'round','stroke-linejoin':'round'}))ink.setAttribute(a,v);$('#ink').append(ink);place()};
 const place=()=>{const p=pts[Math.min(k,pts.length-1)];dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);if(k)ink.setAttribute('points',pts.slice(0,k+1).map(p=>`${p.x},${p.y}`).join(' '))};
 // The ink moves only when the finger is close to the next point, so strokes go the right way and in order.
 const at=e=>{const b=pad.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*100,y:(e.clientY-b.top)/b.height*124}};
-const move=p=>{let c=0;while(k<pts.length&&c++<8&&Math.hypot(p.x-pts[k].x,p.y-pts[k].y)<12)k++;place();if(k>=pts.length){down=false;s++;beep(500+s*90);next()}};
+const move=p=>{let c=0;while(k<pts.length&&c++<8&&Math.hypot(p.x-pts[k].x,p.y-pts[k].y)<12+Math.min(12,tries*3))k++;place();if(k>=pts.length){down=false;tries=0;s++;beep(500+s*90);next()}};
 pad.onpointerdown=e=>{if(busy)return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}down=true;move(at(e))};
 pad.onpointermove=e=>{if(!down||busy)return;for(const x of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){if(!down)break;move(at(x))}};
-pad.onpointerup=pad.onpointercancel=()=>{down=false};next()};
+// Every time the finger is lifted before the end, it may be a little further from the line.
+pad.onpointerup=pad.onpointercancel=()=>{if(down)tries++;down=false};next()};
 // ---- End of a level ----
 // A heart is won with every 3rd level passed for the first time, together with the chest, and by beating a boss for the first time. Never more than one for one level.
 const finish=()=>{const{c,i,fix}=G,all=G.of,r=all?G.win/all:1,boss=G.boss,v0=c.levels[i],shut=!v0.x&&settle(kid,base(v0.k),G.own,Math.max(G.ask,all),!!fix),left=fix?holes(kid,fix.k):0,good=fix?shut:!(little(kid)||c.early)||!G.ask||G.own/G.ask>=GOOD,won=boss===undefined?good:G.own>=G.hp*.8,s=boss!==undefined?won?3:1:r>=.9?3:r>=.6?2:1,kk=key(c,i),was=boatNo({stars:G.from});stop();
@@ -373,7 +384,7 @@ setInterval(()=>{if(!document.hidden)swap()},3e4);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();if(Cloud.role==='child')Cloud.push()}else swap()});
 D.loadVoices();
 draw(`<h1>Kapten Rimau</h1><div class="big">${captain()}</div><p id="load">${U('Sebentar, ya…','Loading…')}</p>`);
-steady(()=>kid);
+steady(()=>kid);easyTap(()=>kid&&!document.body.classList.contains('grown'));
 // Which release this phone runs: the name of its saved files (V in sw.js). The grown-ups page shows it.
 if(window.caches)caches.keys().then(k=>{Cloud.release(Math.min(...k.map(x=>+(/^tiger-(\d+)$/.exec(x)||[])[1]).filter(Boolean)))}).catch(()=>{});
 // A new release: the phone or computer fetches it by itself, and the page opens again as soon as nobody is in a level or typing.
