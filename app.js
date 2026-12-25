@@ -36,7 +36,7 @@ import{topicName,groupName,levelName}from'./names.js';
 import{MEAN}from'./arab.js';
 import{checks,listen,record,match,quiet}from'./speak.js';
 import{mayLook,ownPage}from'./look.js';
-import{admin,setup,gate,parentHome}from'./admin.js';
+import{admin,setup,gate,parentHome,gamesHome}from'./admin.js';
 const Board={...Board1,...Board2,...Board3,...Board5,...Board6,...Board7,...Board10,...Board11,bundle,column,teach:Board4.teach};
 D.kidPhone.is=()=>Cloud.role==='child';
 const{S,save}=D,app=document.getElementById('app');
@@ -165,7 +165,7 @@ const homeKey=()=>JSON.stringify([Fam.ready(),kid.id,kid.name,kid.fur,S.set.look
 const keepUp=()=>{if(!kid)return;if(kid.open.pause){if(!$('#pausedp'))paused()}else if($('#pausedp')||!G&&($('.next0,.tabs')&&app.dataset.home!==homeKey()))map()};
 setInterval(()=>{if(!document.hidden)keepUp()},1e4);
 // Playing together from several phones: together.js asks here for the child, a question at the child's level, and the way back.
-const famHost={kid:()=>kid||(Cloud.role==='child'&&S.kids.length===1?S.kids[0]:null),level:()=>!!G,quiet:()=>!!mate,resting:()=>!!mate||!!(famHost.kid()||S.kids[0])?.open.pause||Cloud.role==='child'&&!famHost.kid(),leaveLevel:()=>{const k=famHost.kid();stop();G=null;if(Cloud.role==='child')kid=k},map:()=>Cloud.role==='parent'?parentHome():kid?map():who(),changed:()=>{if(kid&&!G&&$('.next0'))map();else if($('#tog'))admin()}};
+const famHost={kid:()=>kid||(Cloud.role==='child'&&S.kids.length===1?S.kids[0]:null),level:()=>!!G,quiet:()=>!!mate,resting:()=>!!mate||!!(famHost.kid()||S.kids[0])?.open.pause||Cloud.role==='child'&&!famHost.kid(),leaveLevel:()=>{const k=famHost.kid();stop();G=null;if(Cloud.role==='child')kid=k},map:()=>Cloud.role==='parent'?gamesHome():kid?map():who(),changed:()=>{if(kid&&!G&&$('.next0'))map();else if($('#tog'))admin()}};
 const famOn=()=>{if(Cloud.role==='child'||Cloud.role==='parent'&&Cloud.state==='ok'&&S.kids.length)Fam.listen(famHost);else Fam.stopListen()};
 setInterval(()=>{if(!document.hidden)famOn()},5e3);
 // One question with a few answers to choose from. It comes from what the child has already learned; a new child gets the first skills of the level where they start.
