@@ -109,7 +109,7 @@ value:[['Satu manik berarti satu. Satu batang berarti sepuluh.','Satu kotak bera
 plus:[['Tambah artinya digabung jadi lebih banyak.','Hitung semuanya, lalu ketuk jawabannya.'],['Plus means put together. We get more.','Count them all, then tap the answer.']],
 minus:[['Kurang artinya diambil. Jadi lebih sedikit.','Hitung sisanya, lalu ketuk jawabannya.'],['Minus means take away. We get less.','Count what is left, then tap the answer.']],
 times:[['Kali artinya beberapa kelompok yang sama banyak.','Hitung semuanya, lalu ketuk jawabannya.'],['Times means groups of the same size.','Count them all, then tap the answer.']],
-divide:[['Bagi artinya membagi sama rata.','Hitung bagian untuk setiap piring.'],['Divide means share equally.','Count how many each one gets.']],
+divide:[['Bagi artinya membagi sama rata.','Taruh bendanya satu per satu di piring.','Hitung isi satu piring.'],['Divide means share equally.','Put the things on the plates one by one.','Count what is on one plate.']],
 word:[['Dengarkan ceritanya.','Tambah kalau dapat lagi. Kurang kalau diberikan.','Lalu ketuk jawabannya.'],['Listen to the story.','Plus if we get more. Minus if we give away.','Then tap the answer.']],
 frac:[['Pecahan adalah bagian dari sesuatu yang utuh.','Setengah artinya satu dari dua bagian yang sama.'],['A fraction is a part of a whole.','A half is one of two equal parts.']],
 shape:[['Bentuk ada di mana-mana.','Lihat sisi dan sudutnya, lalu pilih.'],['Shapes are all around us.','Look at the sides and corners, then choose.']],

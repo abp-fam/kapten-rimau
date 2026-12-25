@@ -46,6 +46,7 @@ The speaking game uses the browser's speech recognition (`speak.js`). Chrome sen
 - `english2.js` holds "My first English" and "Can you? Let’s go!". Themes and grammar steps follow the public Cambridge lists for Starters, Movers and Flyers; the sentences are our own.
 - `kata.js` holds the games about Indonesian syllables, words and sentences.
 - `islam.js` holds Fikih and PAI, always in Indonesian. Both have `wait:1` in `SUBS` (`lessons.js`), so children do not get them until a grown-up shows them. Arabic prayers stand between U+2061 and U+2062 and are never read by the computer voice.
+- `boards7.js` is sharing onto plates, the first skill of Divide: the child puts things on plates one by one and then says how many are on one plate. `plates(n, by, guide)` in `quiz.js` makes a question; with `guide` it is a lesson where the next step lights up and nothing costs a heart. The first lessons of Divide by 2, 5 and 10, 3 and 4, and With a remainder start with one.
 - `mean.js` holds what the English means in Indonesian: words, whole sentences and rules for sentences the game makes itself. Arabic meanings come from the word lists in `arab.js`. A new English text without a meaning simply shows no flag button.
 - `signs.js` holds the sign and the spoken instruction for each kind of question, for children who cannot read yet.
 - `facts.js` holds the name and one sentence about each treasure, in English and Indonesian. The timed boards in `play.js` give a minute to think (`THINK`).
