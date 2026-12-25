@@ -362,4 +362,3 @@ h1{font:400 clamp(32px,9.500vw,46px)/1.05 Lilita,"Baloo 2",sans-serif}.go,.next0
 @media (prefers-reduced-motion:reduce){.newit{animation:none}}
 .tiers.shelves button{padding:6px 2px;font-size:15px;line-height:1.2}.tiers.shelves{grid-template-columns:repeat(3,minmax(0,1fr))}#moreav{align-self:center}.tav svg{height:64px;width:auto}
 #tprize:has(.tav){flex-wrap:wrap}#tprize .tav+b{font-size:20px}
-.half svg:not(.st){width:46px;height:44px;display:block}.half .wait{opacity:.35}
