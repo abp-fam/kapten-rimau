@@ -9,6 +9,7 @@ import{lang,guide as U,plates,tryIt}from'./quiz.js';
 import{em}from'./signs.js';
 import{lessons5}from'./newmath.js';
 import{bundle}from'./tens.js';
+import{column}from'./columns.js';
 const T=(id,en)=>lang()==='id:'?id:en;
 const plain=x=>String(x).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]*>/g,' ').replace(/&\w+;/g,' ').replace(/\s+/g,' ').trim();
 const esc=x=>String(x).replace(/"/g,'&quot;');
@@ -23,8 +24,8 @@ const then=(text,id,en,goal)=>({text,say:T(id,en),goal,tip:''});
 const guide=(rods,...steps)=>({t:'beads',L:lang(),rods,start:0,steps,guide:1,live:1,miss:'Sempoa'});
 const pairs=k=>`<div class="pairs">${Array.from({length:k/2|0},(_,i)=>`<b>${i+1} + ${k-i-1}</b>`).join('')}</div>`;
 const SAY={
-plus_t1:()=>[bundle('+',27,5,1)],plus6:()=>[bundle('+',38,4,1)],minus_t1:()=>[bundle('−',32,5,1)],minus6:()=>[bundle('−',41,3,1)],
-times_t1:()=>[bundle('×',3,14,1)],times_2x1:()=>[bundle('×',2,16,1)],divide_t1:()=>[bundle('÷',42,3,1)],divide_2:()=>[bundle('÷',52,4,1)],
+plus_t1:()=>[bundle('+',27,5,1)],plus_c1:()=>[column('+',27,5,1)],plus6:()=>[column('+',38,24,1)],plus7:()=>[column('+',256,178,1)],minus_t1:()=>[bundle('−',32,5,1)],minus_c1:()=>[column('−',32,5,1)],minus6:()=>[column('−',53,27,1)],
+times_t1:()=>[bundle('×',3,14,1)],times_2x1:()=>[column('×',14,3,1)],times_3x1:()=>[column('×',126,3,1)],divide_t1:()=>[bundle('÷',42,3,1)],divide_2:()=>[column('÷',42,3,1)],divide_3:()=>[column('÷',435,3,1)],
 plus0:()=>[tryIt('+',2,2)],plus1:()=>[tryIt('+',4,3)],plus2:()=>[tryIt('+',5,3)],plus_ten:()=>[tryIt('+',7,3)],plus3:()=>[tryIt('+',9,3)],
 minus0:()=>[tryIt('−',4,1)],minus1:()=>[tryIt('−',7,3)],minus2:()=>[tryIt('−',8,3)],minus3:()=>[tryIt('−',12,4)],
 times0:()=>[tryIt('×',3,2)],times_rep:()=>[tryIt('×',3,4)],times1:()=>[tryIt('×',2,5)],times2:()=>[tryIt('×',5,2)],

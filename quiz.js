@@ -39,7 +39,7 @@ const aided=(q,op,x,y)=>Math.max(x,y,op==='×'?x*y:op==='+'?x+y:0)<=30?{...q,aid
 // + puts two groups in one basket, − feeds things to the tiger, × puts the same number on every plate, ÷ shares things onto plates.
 // With guide the next step lights up and a mistake costs nothing. few is how many answers to choose from. flat is the same sum as an ordinary question, for places without boards (quick in app.js).
 const SNACK=['apple','egg','fish','cake','banana','orange'],MOVE={'+':'gather','−':'feed','×':'fill','÷':'share'};
-export const HANDS=/^(gather|feed|fill|share|bundle)$/;
+export const HANDS=/^(gather|feed|fill|share|bundle|column)$/;
 const hands=(op,x,y,{guide,few=4}={})=>{const n=op==='×'?x*y:op==='+'?x+y:x,by=op==='×'?x:op==='÷'?y:1,a=op==='+'?n:op==='−'?x-y:op==='×'?n:Math.floor(x/y),r=op==='÷'?x-a*y:0,p=SNACK[R(0,5)],sum=`${x} ${op} ${y}`,w={'+':plus,'−':minus,'×':mul,'÷':div}[op](x,y);
 const say={'+':T(`${w}. Masukkan semuanya ke keranjang.`,`${w}. Put them all in the basket.`),'−':T(`${w}. Beri harimau makan ${y}.`,`${w}. Feed ${y} to the tiger.`),'×':T(`${w}. Taruh ${y} di setiap piring.`,`${w}. Put ${y} on every plate.`),'÷':T(`Bagi ${x} ke ${y} piring. Isinya harus sama banyak.`,`Share ${x} on ${y} plates. Put the same on each.`)}[op];
 const o=mix([a,...near(a,1,1).filter(v=>v!==a).slice(0,few-1)]),spoken=w+is(a)+(r?T(`, sisa ${r}`,`, and ${r} left over`):'');

@@ -5,7 +5,7 @@ import{spk,cub}from'./art.js';
 import{play,beep}from'./sound.js';
 import{$,$$}from'./app.js';
 import{T as M}from'./quiz.js';
-const bars=n=>'<i class="tb"></i>'.repeat(n),dots=n=>'<i class="ob"></i>'.repeat(n),ten=n=>n/10|0;
+export const bars=n=>'<i class="tb"></i>'.repeat(n),dots=n=>'<i class="ob"></i>'.repeat(n);const ten=n=>n/10|0;
 export const bundle=(q,h,t)=>{const{op,x,y}=q,by=op==='÷'?y:0,has0=op==='×'?[0,0]:[ten(x),x%10];let[tens,ones]=has0,src=op==='+'?y:op==='×'?x:0,need=op==='−'?y:0,took=0,gave=[0,0],done=false,told='',goal='',end=0;
 t.draw(h+`<div class="rulebar"><b id="rl">${q.rule}</b><button class="ib red" id="hear" aria-label="${t.T('Dengar lagi','Hear it again')}">${spk}</button></div>
 ${op==='÷'?'':`<div class="src8" id="src"></div>`}<div class="mat8"><button id="tn"><small>${M('Puluhan','Tens')}<b></b></small><span class="ts"></span></button><button id="on"><small>${M('Satuan','Ones')}<b></b></small><span class="os"></span></button></div>${op==='÷'?`<div class="share8" style="--c:${by}">${'<div class="p8b"><span class="ts"></span><span class="os"></span><small></small></div>'.repeat(by)}</div>`:''}<p id="msg" class="msg8" aria-live="polite"></p><div class="opts" id="op7">${q.o.map((v,i)=>`<button class="tile" data-n8="${v}" id="n${i}">${v}</button>`).join('')}</div>`);
