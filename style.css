@@ -499,3 +499,5 @@ main:has(.room11) .msg8,main:has(.draw11) .msg8,main:has(.dots11) .msg8,main:has
 /* The board next to the question on a laptop or tablet, instead of it on a phone */
 .side6{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}.side6>.tq{flex:none}.side6.asking>#bd{display:none}.side6.asking>.tq{flex:1}
 @media(min-width:900px){#app.tgame:has(.side6){max-width:1180px}.side6,.side6.asking{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:28px}.side6.asking>#bd{display:block}.side6 .snl{width:min(100%,calc((100dvh - 150px)*.89))}.side6>.tq{max-height:100%}#app.tgame:has(.side6) .purse{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+/* Longer questions in the family games keep clear of the speaker */
+.tgame button.ask .read,.tgame button.ask .qask{padding:0 54px}
