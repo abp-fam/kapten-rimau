@@ -14,7 +14,7 @@ import*as C from'./cloud.js';
 import{families,standing,kidRow}from'./families.js';
 import{forget,playable}from'./together.js';
 import{medals}from'./board.js';
-import{awards,awardsBox,inBook,ALL}from'./awards.js';
+import{awards,awardsBox,gamesTile,inBook,ALL}from'./awards.js';
 const online=()=>C.role==='parent';
 // Show a plain message if the internet drops while something is being saved.
 export const net=async f=>{try{return await f()}catch(e){const n=$('#net');if(n)n.textContent=g('Belum tersimpan. Periksa internet, lalu coba lagi.','That was not saved. Check the internet and try again.');return false}};
@@ -145,7 +145,7 @@ export const gamesHome=()=>{sel='@';scrollTo(0,0);return parentHome()};
 const toList=()=>{const was=sel;sel='';admin();scrollTo(0,0);const b=$(`[data-kid="${was}"]`);if(b)b.focus({preventScroll:true})};
 const toKid=id=>{sel=id;admin();scrollTo(0,0);$('#kids').focus({preventScroll:true})};
 const keepSet=()=>{save();if(online()){clearTimeout(keepSet.t);keepSet.t=setTimeout(()=>net(C.saveSet),700)}};
-const list=()=>{draw(`<div class="ghead"><div><h1>${g('Orang tua','Grown-ups')}</h1>${online()?`<p>${esc(C.email())}</p>`:''}</div>${flip()}<div class="gbtn">${online()?(C.chief?`<button class="sm" id="allf">${g('Semua keluarga','All families')}</button>`:'')+`<button class="sm" id="ref">${g('Perbarui','Refresh')}</button><button class="sm" id="lock"><span aria-hidden="true">🔒</span> ${g('Kunci','Lock')}</button>`:`<button class="sm" id="play">${g('Main','Play')}</button>`}</div></div>
+const list=()=>{draw(`<div class="ghead"><div><h1>${g('Orang tua','Grown-ups')}</h1>${online()?`<p>${esc(C.email())}</p>`:''}</div>${flip()}<div class="gbtn">${gamesTile()}${online()?(C.chief?`<button class="sm" id="allf">${g('Semua keluarga','All families')}</button>`:'')+`<button class="sm" id="ref">${g('Perbarui','Refresh')}</button><button class="sm" id="lock"><span aria-hidden="true">🔒</span> ${g('Kunci','Lock')}</button>`:`<button class="sm" id="play">${g('Main','Play')}</button>`}</div></div>
 <section class="panel mykids"><h3>${g('Anak-anak','Children')}</h3>${S.kids.map(k=>kidRow({id:''},k,[k.open.pause?g('Permainan dijeda','Game paused'):'',online()&&!k.phones?g('Belum ada HP terhubung','No phone connected yet'):''].filter(Boolean).join(' · '))).join('')}<div class="acts"><button class="sm" id="add">+ ${g('Tambah anak','Add a child')}</button></div></section><p id="net" aria-live="polite"></p>
 ${awardsBox()}
 ${online()?phoneList():''}
