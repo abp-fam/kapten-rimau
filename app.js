@@ -2,7 +2,7 @@ import{P,svg,star,spk,heart,ear,cub,captain,whole}from'./art.js';
 import{WORD,NUM,FOOD,CATS as TOPICS,MATHS,TECH,CIVIC,ARTS,ARAB,JAWA,FIKIH,PAI,SUBS,STROKES,GROUPS,MATHGROUPS}from'./lessons.js';
 import{BAND}from'./bands.js';
 import'./upper.js';
-import'./columns.js';
+import'./methods.js';
 import{guide as U,MATH,mname,lang,words,round,PACKS,speakEn,PAIR}from'./quiz.js';
 import{HOW}from'./how.js';
 import*as Board1 from'./games.js';
@@ -14,6 +14,7 @@ import*as Board6 from'./boards6.js';
 import*as Board7 from'./boards7.js';
 import{bundle}from'./boards8.js';
 import{column}from'./boards9.js';
+import*as Board10 from'./boards10.js';
 import{ISLES,isNew,wearOf,chests,toChest,boat,boatNo,BOATS,PER,levelsDone,cupOf,purse,wishOf,keepAvatar}from'./loot.js';
 import{openChest,treasures,island,sea,arrive,isleName,boatGoal,confetti,fanfare,newCup,smallChest,wonHeart,wishBar}from'./isle.js';
 import{shop as starShop}from'./shop.js';
@@ -34,7 +35,7 @@ import{MEAN}from'./arab.js';
 import{checks,listen,record,match,quiet}from'./speak.js';
 import{mayLook,ownPage}from'./look.js';
 import{admin,setup,gate,parentHome}from'./admin.js';
-const Board={...Board1,...Board2,...Board3,...Board5,...Board6,...Board7,bundle,column,teach:Board4.teach};
+const Board={...Board1,...Board2,...Board3,...Board5,...Board6,...Board7,...Board10,bundle,column,teach:Board4.teach};
 D.kidPhone.is=()=>Cloud.role==='child';
 const{S,save}=D,app=document.getElementById('app');
 export const $=q=>app.querySelector(q),$$=q=>[...app.querySelectorAll(q)];
@@ -233,8 +234,8 @@ const open0=()=>Math.max(0,holes(kid,G.fix.k)-G.own);
 const fixBar=()=>`<div class="bossb fixbar">${leaky(boatNo(kid),open0(),holes(kid,G.fix.k))}<b role="img" aria-label="${open0()} ${U('lubang di kapal','holes in the boat')}">${em('🕳️',open0())}</b></div>`;
 const order=q=>{const s=U(...signOf(q).slice(1));return s&&uiLang()+s};
 const uiLang=()=>U('id:','');
-const NAMES={search:['Cari kata','Word search'],share:['Bagi ke piring','Share on the plates'],bundle:['Puluhan dan satuan','Tens and ones'],column:['Cara bersusun','Sums in columns'],gather:['Gabungkan','Put them together'],feed:['Beri makan harimau','Feed the tiger'],fill:['Isi setiap piring','Fill every plate'],blend:['Baca bersama','Read it in parts'],passage:['Baca sendiri','Read it yourself'],whack:['Pukul tikus','Whack the mole'],sort:['Kelompokkan','Sort them'],piano:['Piano ajaib','Magic piano'],join:['Cari pasangannya','Mix and match'],cook:['Dapur','Kitchen'],rocket:['Roket','Rocket'],tower:['Menara','Tower'],tune:['Tirukan nadanya','Copy the notes'],phrase:['Susun kalimatnya','Build the sentence'],beads:['Sempoa','Sempoa'],flash:['Sempoa kilat','Flash sempoa'],coder:['Beri arah','Give directions'],gate:['Gerbang angka','Number gates'],hop:['Garis bilangan','Number line'],pairs:['Pasangan angka','Number pairs'],scale:['Timbangan','Balance scale'],house:['Rangkai bangun','Build with shapes']};
-const head=q=>!q.guide&&q.t==='column'&&q.op==='÷'?U('Bagi kurung','Long division'):q.guide?U('Coba bersama','Try it together'):q.demo?U('Lihat dulu caranya','Watch how it works'):q.t==='teach'?U('Belajar dulu','Learn first'):NAMES[q.t]?U(...NAMES[q.t]):q.t==='grab'?(q.ball?U('Tangkap bola','Catch the ball'):U('Keranjang kata','Word basket')):TEACH[q.t]?U(...TEACH[q.t]):(q.t==='learn'?words().learn:q.t==='how'?U('Cara bermain','How to play'):q.t==='boss'?U('Bos!','Boss!'):q.t==='leak'?U('Tambal kapal','Fix the boat'):q.t==='jig'?U('Susun gambarnya','Build the picture'):q.t==='cross'?U('Teka-teki silang angka','Number crossword'):q.t==='maze'?U('Bantu harimau keluar','Help the tiger get out'):words().q);
+const NAMES={search:['Cari kata','Word search'],share:['Bagi ke piring','Share on the plates'],bundle:['Puluhan dan satuan','Tens and ones'],column:['Cara bersusun','Sums in columns'],ten:['Kotak sepuluh','Box of ten'],grow:['Pola kali','Times pattern'],card:['Kartu kali','Times cards'],recard:['Latih lagi','Practise again'],story:['Soal cerita','Story sum'],gather:['Gabungkan','Put them together'],feed:['Beri makan harimau','Feed the tiger'],fill:['Isi setiap piring','Fill every plate'],blend:['Baca bersama','Read it in parts'],passage:['Baca sendiri','Read it yourself'],whack:['Pukul tikus','Whack the mole'],sort:['Kelompokkan','Sort them'],piano:['Piano ajaib','Magic piano'],join:['Cari pasangannya','Mix and match'],cook:['Dapur','Kitchen'],rocket:['Roket','Rocket'],tower:['Menara','Tower'],tune:['Tirukan nadanya','Copy the notes'],phrase:['Susun kalimatnya','Build the sentence'],beads:['Sempoa','Sempoa'],flash:['Sempoa kilat','Flash sempoa'],coder:['Beri arah','Give directions'],gate:['Gerbang angka','Number gates'],hop:['Garis bilangan','Number line'],pairs:['Pasangan angka','Number pairs'],scale:['Timbangan','Balance scale'],house:['Rangkai bangun','Build with shapes']};
+const head=q=>q.t==='recard'?U(...NAMES.recard):!q.guide&&q.claim?U('Periksa','Check it'):!q.guide&&q.t==='column'&&q.op==='÷'?U('Bagi kurung','Long division'):q.guide?U('Coba bersama','Try it together'):q.demo?U('Lihat dulu caranya','Watch how it works'):q.t==='teach'?U('Belajar dulu','Learn first'):NAMES[q.t]?U(...NAMES[q.t]):q.t==='grab'?(q.ball?U('Tangkap bola','Catch the ball'):U('Keranjang kata','Word basket')):TEACH[q.t]?U(...TEACH[q.t]):(q.t==='learn'?words().learn:q.t==='how'?U('Cara bermain','How to play'):q.t==='boss'?U('Bos!','Boss!'):q.t==='leak'?U('Tambal kapal','Fix the boat'):q.t==='jig'?U('Susun gambarnya','Build the picture'):q.t==='cross'?U('Teka-teki silang angka','Number crossword'):q.t==='maze'?U('Bantu harimau keluar','Help the tiger get out'):words().q);
 // What a word or sentence means in Indonesian: in the English subject and in Bahasa Arab, when the instructions are in Indonesian too.
 const means=x=>{if(!G||!x||uiLang()!=='id:')return;const m=voiceOf(G.c)===true?mean(x,G.c.id):/arab|jawa/.test(G.c.sub)?MEAN.get(String(x).replace(/\.$/,'')):0;return m&&m.toLowerCase()!==String(x).toLowerCase()?m:undefined};
 const pair=(w,m)=>`<b class="mw">${w}</b> = ${m}`;
@@ -293,7 +294,9 @@ const labels=x=>()=>{const o=new Set;speakEn(voiceOf(x.c));o.add(title(x.c,x.i))
 convert(kid,[...l.sort((a,b)=>low(a.k)-low(b.k)),...rest].map(x=>({k:x.k,labels:labels(x)})));save()};
 // ---- Boards from games.js: puzzle, crosswords, maze, joining, story pages, how to play ----
 const board=(q,h)=>{const r=run,say=t=>{if($('#msg'))$('#msg').innerHTML=t};
-Board[q.t](q,h,{draw,say,T:U,fur:kid.fur,lang:uiLang(),busy:()=>busy,
+Board[q.t](q,h,{draw,say,T:U,fur:kid.fur,kid,
+// The other cards of the same deck in this level (boards10.js).
+deck:d=>G.q.filter(x=>x.deck===d&&x.t==='card'),lang:uiLang(),busy:()=>busy,
 // A right step on a board: show and say what the word means.
 got:(v,quiet)=>{const w=typeof v==='string'&&v.replace(/pic$/,''),m=w&&means(w);if(!m)return false;G.last=pair(w,m);const el=$('#msg')||$('#mean');if(el)el.innerHTML=arabic('<i></i>'+G.last);else $('h2').insertAdjacentHTML('afterend',`<p class="mean" id="mean">${G.last}</p>`);if(!quiet)play(w,aloud(m));return true},
 means:v=>{const m=means(v);return m?[aloud(m)]:[]},
