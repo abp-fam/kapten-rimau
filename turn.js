@@ -3,6 +3,8 @@
 import{SUBS}from'./lessons.js';
 import{today}from'./store.js';
 export const shown=k=>{const h=k.open.hide||[],l=SUBS.filter(s=>!h.includes(s.id)&&(!s.wait||(k.open.ok||[]).includes(s.id)));return l.length?l:SUBS.slice(0,1)};
+// The same for one topic of a subject that is shown already.
+export const seen=(k,c)=>!c.wait||(k.open.ok||[]).includes(c.id);
 const has=(k,id)=>shown(k).some(s=>s.id===id);
 // The timetable entry that counts at this time: the latest one that has started today.
 const planned=(k,d)=>{const day=(k.open.table||{})[d.getDay()]||{},hs=Object.keys(day).map(Number).filter(h=>h<=d.getHours()).sort((a,b)=>b-a);const id=hs.length?day[hs[0]]:'';return has(k,id)?id:''};
