@@ -24,6 +24,9 @@ const jawa=s=>tongue(s,J);
 const letters=s=>(k,first)=>{const l=[...s];return[...(first?l.map(c=>({t:'meet',c})):[]),...each(l,(c,i)=>({t:first||i%2?'pick':'hear',c,o:mix([c,...but(l,c,k-1)])}))]};
 const VOWEL={a:['apel','apple'],i:['ikan','fish'],u:['ular','snake'],e:['ember','bucket'],o:['orang','person']};
 const vowels=s=>(k,first)=>{const l=[...s];return[...(first?l.map(c=>learn(svg(P[VOWEL[c][1]]),c,`${c}. ${c}. ${VOWEL[c][0]}.`)):[]),...each(l,c=>num(first?svg(P[VOWEL[c][1]]):EAR,`${c}. Mana huruf ${c}?`,c,but(l,c,k-1),{after:c}))]};
+// Letters at the start of a word.
+const START={b:['bola','ball'],m:['mobil','car'],s:['sapi','cow']};
+const begin=s=>(k,first)=>{const l=[...s];return[...(first?l.map(c=>learn(svg(P[START[c][1]]),c,`Huruf ${c}. ${START[c][0]}.`)):[]),...each(l,c=>num(first?svg(P[START[c][1]]):EAR,`Huruf ${c}, seperti ${START[c][0]}. Mana huruf ${c}?`,c,but(l,c,k-1),{after:c}))]};
 // ---- Numbers ----
 const THING=['cat','fish','ball','egg','star','hat','apple','flower'],thing=()=>THING[R(0,THING.length-1)],from=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const many=(n,p=thing())=>`<span class="many" style="--n:${n<5?n:3}">${svg(P[p]).repeat(n)}</span>`;
@@ -57,6 +60,9 @@ ecount:[['Satu sampai tiga','One to three',digits(1,3)],['Ada berapa? 1 sampai 3
 verb:[['Lari, renang, tidur','Run, swim, sleep',english('run,swim,sleep')],['Duduk, menulis, menari','Sit, write, dance',english('sit,write,dance')]],
 count:[['Hitung 1 sampai 3','Count 1 to 3',count(1,3)],['Angka 1, 2, 3','Numbers 1, 2, 3',digits(1,3)],['Hitung 1 sampai 5','Count 1 to 5',count(1,5)],['Angka 3, 4, 5','Numbers 3, 4, 5',digits(3,5)]],
 baca:[['Huruf a dan i','Letters a and i',vowels('ai')],['Huruf a, i, u','Letters a, i, u',vowels('aiu')],['Huruf u, e, o','Letters u, e, o',vowels('ueo')]],
+ihr:[['Huruf b dan m','Letters b and m',begin('bm')],['Huruf b, m, s','Letters b, m, s',begin('bms')]],
+iko:[['Sapi, kambing, bebek','Cow, goat, duck',deck('sapi:cow,kambing:goat,bebek:duck')],['Nasi, telur, susu','Rice, egg, milk',deck('nasi:rice,telur:egg,susu:milk')]],
+ika:[['Makan, tidur, mandi','Eat, sleep, wash',deck('makan:yum,tidur:sleep,mandi:shower',x=>`Mana yang sedang ${x}?`)]],
 plus:[['Tambah satu','One more',moving('+',[2,1],[[1,1],[2,1],[3,1],[4,1]])],['Gabungkan ke keranjang','Put them together',moving('+',[2,2],[[1,2],[2,2],[1,3],[2,3],[3,2],[1,4]])]],
 minus:[['Harimau makan satu','The tiger eats one',moving('−',[3,1],[[2,1],[3,1],[4,1],[5,1]])],['Harimau makan lagi','The tiger eats more',moving('−',[4,2],[[3,2],[4,2],[5,2],[4,3],[5,3],[3,1]])]],
 times:[['Isi setiap piring','Fill every plate',moving('×',[2,2],[[2,1],[2,2],[3,1],[2,3],[3,2]])]],

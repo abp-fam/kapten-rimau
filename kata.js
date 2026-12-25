@@ -1,5 +1,5 @@
 // Kata dan kalimat: games about Indonesian words, syllables and sentences, after the children's Bahasa Indonesia book for Kelas 1, and on to Standard 6.
-// The topic sits in the maths subject next to `baca`, because Indonesian reading sits there. Add skills at the END.
+// The topic is part of the subject Bahasa Indonesia (INDO in lessons.js). Add skills at the END.
 import{P,svg}from'./art.js';
 import{mix}from'./quiz.js';
 import{texts}from'./reading.js';

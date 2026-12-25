@@ -1,5 +1,5 @@
 // Learning to read in English (read) and in Indonesian (baca), with questions about what was read, and the games that test it.
-// The Indonesian part sits in the maths subject, because maths is the subject in Indonesian. Add skills at the END of a list and never rename k.
+// The Indonesian part (baca) is a topic of the subject Bahasa Indonesia. Add skills at the END of a list and never rename k.
 import{P,svg}from'./art.js';
 import{mix,lang}from'./quiz.js';
 const T=(id,en)=>lang()?id:en,R=(a,b)=>a+(Math.random()*(b-a+1)|0),some=(a,n)=>mix(a).slice(0,n),any=a=>a[R(0,a.length-1)];
