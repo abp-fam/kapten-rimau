@@ -365,3 +365,29 @@ h1{font:400 clamp(32px,9.500vw,46px)/1.05 Lilita,"Baloo 2",sans-serif}.go,.next0
 .onward{position:sticky;bottom:12px;z-index:3;align-self:center;font-size:30px;min-width:110px}
 /* The invitation does not cover the buttons at the top. */
 body:has(#ring) #app{padding-top:126px}
+/* Sharing onto plates */
+.rulebar .sum{font-size:32px}
+.tray7{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;min-height:118px;width:min(100%,360px);margin:0 auto;padding:8px;border-radius:22px;background:#fffdf7;border:3px dashed #1f74b4}
+.it7{width:44px;height:44px;padding:3px;border:0;background:none;border-radius:14px;touch-action:none;cursor:grab;position:relative}
+.it7 svg{width:100%;height:100%;display:block;pointer-events:none}
+.it7.glow{background:var(--sun);outline:0;animation:none;box-shadow:0 0 0 4px #e8452c}
+.it7.held{background:var(--sun);transform:translateY(-6px) scale(1.12)}
+.it7.drag{z-index:9;cursor:grabbing}
+.plates7{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:10px;width:min(100%,380px);margin:0 auto}
+.plates7.n2,.plates7.n4{--c:2}
+.pl7{position:relative;min-height:112px;display:grid;place-items:center}
+.pl7>button{position:absolute;inset:0;border:7px solid #1f74b4;border-radius:50%/50%;background:radial-gradient(closest-side,#e9f6ff 66%,#a9d8f7 68%);box-shadow:0 5px 0 var(--deep)}
+.pl7.glow{background:none;outline:0;animation:none;box-shadow:none}
+.pl7.glow>button{outline:5px solid #ffd23e;animation:glow7 .7s infinite alternate}
+@keyframes glow7{to{outline-color:#e8452c}}
+.pl7.even>button{border-color:#2f9e5b}
+.on7{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;width:78%;pointer-events:none}
+.on7 .it7{width:34px;height:34px;padding:1px;pointer-events:auto}
+.plates7.n2 .on7 .it7{width:42px;height:42px}
+.plates7 .many7 .it7{width:23px;height:23px}
+.tray7+#msg,.tray7+#msg:empty{display:grid;place-items:center;min-height:50px;line-height:1.25}
+#op7{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sum7{border-style:solid;font-size:40px;flex-direction:column;align-items:center}
+.left7{display:flex;align-items:center;gap:4px;font-size:20px}
+.left7 .it7{width:36px;height:36px}
+@media(max-height:680px){.tray7{min-height:96px;padding:5px}.it7{width:40px;height:40px}.pl7{min-height:92px}.n4 .pl7,.n5 .pl7{min-height:70px}.plates7{gap:8px}.plates7.n4 .on7 .it7{width:26px;height:26px}}

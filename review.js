@@ -23,6 +23,7 @@ if(q.t==='pick'||q.t==='hear'||q.t==='pop'||q.t==='find')return{h:`<div class="r
 if(q.t==='trace')return{h:`<p>${q.word||q.c}</p>`,say};
 if(q.t==='say')return{h:`${pic(q.p)}${q.ask?`<p>${q.ask}</p>`:''}${right(q.w)}`,say:[q.w]};
 if(q.t==='beads')return{h:q.steps.map(s=>`<p>${s.text}</p>${right(s.goal)}`).join(''),say:[L+q.steps[0].say]};
+if(q.t==='share')return{h:`<p><b>${q.sum}</b></p><p>${q.say}</p>${right(q.after)}`,say:[L+q.say],lesson:!!q.guide};
 const c=explain(q,all).filter(x=>x.t==='teach')[0];if(c)return{...look(c,all),lesson:0};
 return{h:`<p>${q.rule||q.title||q.text||(q.seq||[]).join(' ')||g('Ini teka-teki yang bergerak. Mainkan untuk melihatnya.','This one is a moving puzzle. Play it to see it.')}</p>`,say}};
 export const review=(back,show)=>{hush();const subs=SUBS;if(!subs.some(s=>s.id===sub))sub=subs[0].id;const cats=catsOf(sub);if(!cats.some(c=>c.id===top))top=cats[0].id;const c=cats.find(x=>x.id===top);
