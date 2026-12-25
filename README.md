@@ -62,7 +62,7 @@ Many pictures are from Fluent Emoji by Microsoft (MIT). Fonts: Andika, Baloo 2 a
 - English, Maths (with sempoa), Informatics, Pancasila (`civic.js`, `CIVIC`) seni budaya (`seni.js`, `ARTS`) and Bahasa Arab (`arab.js`, `ARAB`). `SUBS`, `TECH` and `MATHS` in `lessons.js` list them; the questions for sempoa and informatics are in `skills2.js`, their boards in `lab.js`.
 - `teach.js` puts a short lesson before every new skill. `SAY` holds the lessons written by hand; the rest are made from the skill's own questions.
 - `turn.js` decides which subject a child gets now: one picked for today, then the timetable, then taking turns by day or by hour. The grown-ups page writes this into `kid.open`.
-- Avatars are in `FUR` in `art.js`. Add new ones at the end, because a child's choice is saved by its number.
+- Avatars are in `FUR` in `art.js`. Add new ones at the end, because a child's choice is saved by its number. `FREE` in `loot.js` are free; the others have a price in `AVATARS` there and also come from chests and from the first 1st place of a day in a family game.
 - The saved-data names still start with `tiger-cub`, the first name of the game. Do not rename them: progress hangs on them.
 
 `review.js` is the grown-ups' page to read all lessons and answers.
@@ -73,7 +73,7 @@ Many pictures are from Fluent Emoji by Microsoft (MIT). Fonts: Andika, Baloo 2 a
 
 `loot.js` holds the rules (a chest after every 3 new levels, things to wear, the treasure book, the island, boats and trophies) and `isle.js` the pages. Every boat in `BOATS` has its own island in `ISLES` at the same place in the list; the last number of a thing in `ISLE` says which island it is for. Things to wear are in `WEAR` in `art.js`. Add new ones at the end and never rename an id, because children own them by id.
 
-`shop.js` is the star shop. Its shelves are in `loot.js`: `PETS`, `FLAGS`, `GOODS` (things for the island, names in `facts.js`), and everything in `WEAR` that has a price; chests never hold these. `kid.stars` is every star ever earned and never goes down, because the boats depend on it. What was paid is in `kid.loot.buy`, and `purse(k)` is what is left to spend.
+`shop.js` is the star shop. Its shelves are in `loot.js`: `PETS`, `FLAGS`, `GOODS` (things for the island, names in `facts.js`), and everything in `WEAR` that has a price. What has the mark `islam` stands on its own shelf of Muslim-friendly things; chests never hold these. `kid.stars` is every star ever earned and never goes down, because the boats depend on it. What was paid is in `kid.loot.buy`, and `purse(k)` is what is left to spend. `kid.loot.fresh` lists new things until the child has seen them: the treasures page goes to the newest one and marks it.
 
 ## Languages
 

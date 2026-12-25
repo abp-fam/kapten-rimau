@@ -152,5 +152,21 @@ singer|Singer|A singer makes music with their voice.|Penyanyi|Penyanyi membuat m
 hospital|Hospital|Doctors and nurses help sick people here.|Rumah sakit|Dokter dan perawat menolong orang sakit di sini.
 factory|Factory|Many things are made here with machines.|Pabrik|Banyak barang dibuat di sini dengan mesin.
 pilot|Pilot|A pilot flies a plane.|Pilot|Pilot menerbangkan pesawat.
-bank|Bank|People keep their money safely here.|Bank|Orang menyimpan uang dengan aman di sini.`;
+bank|Bank|People keep their money safely here.|Bank|Orang menyimpan uang dengan aman di sini.
+datesT|Dates|Many Muslims break their fast with dates.|Kurma|Banyak umat Islam berbuka puasa dengan kurma.
+ketupatT|Ketupat|It is rice cooked in woven coconut leaves, often eaten at Eid.|Ketupat|Ketupat adalah nasi dalam anyaman daun kelapa, sering dimakan saat Lebaran.
+rugT|Prayer mat|Muslims pray on a clean place, often on a mat.|Sajadah|Umat Islam salat di tempat yang bersih, sering di atas sajadah.
+fanousT|Ramadan lantern|In Egypt, lanterns like this light up Ramadan.|Lentera Ramadan|Di Mesir, lentera seperti ini menerangi bulan Ramadan.
+amalT|Charity box|People put money in it to help others.|Kotak amal|Orang memasukkan uang ke dalamnya untuk menolong sesama.
+moonlampT|Moon lamp|The new moon tells when Ramadan begins.|Lampu bulan|Bulan sabit baru menandai awal Ramadan.
+kurmaT|Date palm|Dates grow on this tree.|Pohon kurma|Buah kurma tumbuh di pohon ini.
+bedugT|Bedug|This big drum is beaten at mosques in Indonesia when it is time to pray.|Bedug|Bedug ditabuh di masjid saat waktu salat tiba.
+camelT|Camel|It can walk in the desert for days without drinking.|Unta|Unta bisa berjalan berhari-hari di gurun tanpa minum.
+wuduT|Wudu place|Muslims wash here before they pray.|Tempat wudu|Umat Islam berwudu di sini sebelum salat.
+gateT|Mosque gate|Say salam when you meet people here.|Gerbang masjid|Ucapkan salam saat bertemu orang di sini.
+minaretT|Minaret|The call to prayer sounds from this tower.|Menara masjid|Azan terdengar dari menara ini.
+madrasahT|Madrasah|Children learn about Islam and other lessons here.|Madrasah|Anak-anak belajar agama Islam dan pelajaran lain di sini.
+javaT|Javanese mosque|Its roof has three layers, like the Great Mosque of Demak.|Masjid Jawa|Atapnya bersusun tiga, seperti Masjid Agung Demak.
+greenmT|Green mosque|Muslims pray together here.|Masjid hijau|Umat Islam salat berjamaah di sini.
+grandmT|Grand mosque|A big mosque has room for many people.|Masjid agung|Masjid yang besar bisa menampung banyak orang.`;
 export const FACT=Object.fromEntries(TEXT.split('\n').map(l=>{const[p,...x]=l.split('|');return[p,x]}));
