@@ -409,3 +409,22 @@ body:has(#ring) #app{padding-top:126px}
 /* What a sum means, under the numbers after a mistake */
 .aid{display:block;width:100%}.aid .grp{max-width:46%;padding:4px}.aid .many svg{width:22px;height:22px}
 @media(max-height:680px){.tray7{min-height:96px;padding:5px}.it7{width:40px;height:40px}.pl7{min-height:92px}.basket7,.tiger7{min-height:112px}.cub7{width:92px}.n4 .pl7,.n5 .pl7{min-height:70px}.plates7{gap:8px}.plates7.n4 .on7 .it7{width:26px;height:26px}#op7.k2 .tile,#op7.k3 .tile{height:68px}}
+/* Tens and ones (boards8.js): a bar is ten beads */
+.tb{display:inline-block;width:12px;height:100px;border-radius:6px;background:radial-gradient(circle at 50% 45%,#ffd45e 0 2px,#e59a00 3px 4.6px,transparent 5px) 0 0/12px 10px;flex:none}
+.ob{display:inline-block;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffe08a 0 15%,#eda813 55%,#c97f00);flex:none}
+.ob.no8{background:none;border:2.5px dashed #d9730f}
+.ts{display:flex;justify-content:center;gap:3px}.os{display:grid;grid-template-columns:repeat(5,auto);gap:4px;justify-content:center;align-content:center}
+.src8{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:66px;width:min(100%,380px);margin:0 auto;padding:6px;border-radius:20px;background:#fff1c2;border:3px dashed #d9730f}
+.src8>button{background:none;border:0;padding:5px;display:grid;place-items:center;min-width:34px;min-height:44px;cursor:pointer}.src8>button .ob{width:26px;height:26px}
+.src8>.card8{display:flex;gap:5px;align-items:center;background:#fff;border-radius:12px;padding:5px 7px;box-shadow:0 3px 0 var(--deep)}.card8 .tb{height:60px;width:8px;background-size:8px 6px;background-image:radial-gradient(circle at 50% 50%,#e59a00 0 2.7px,transparent 3px)}.src8 .card8 .ob{width:10px;height:10px}.card8 .os{grid-template-columns:repeat(3,auto);gap:2px}
+.cub8{width:56px}.cub8 svg{width:100%;display:block}
+.mat8{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,380px);margin:0 auto}
+.mat8>button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:140px;padding:6px 4px 10px;border-radius:20px;background:#fffdf7;border:4px solid #1f74b4;color:var(--ink);cursor:pointer}
+.mat8 small{font-size:16px;font-weight:700}.mat8 small b{margin-left:6px;font-size:20px;color:#c2203c}.mat8 .os{flex:1}
+.mat8>.go8,.src8.go8{border-color:#e8452c;border-style:solid;animation:glow8 .7s infinite alternate}@keyframes glow8{to{box-shadow:0 0 0 5px #ffd23e}}
+.share8{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px;width:min(100%,380px);margin:0 auto}
+.p8b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;padding:8px 4px;border-radius:26px;border:5px solid #1f74b4;background:#e9f6ff}
+.p8b .tb{height:50px;width:8px;background-size:8px 5px;background-image:radial-gradient(circle at 50% 50%,#e59a00 0 2.4px,transparent 2.8px)}.p8b .ob{width:11px;height:11px}.p8b .os{gap:2px}.p8b small{font-size:15px;font-weight:700;color:#c2203c}.p8b small:empty{display:none}
+.msg8,.msg8:empty{display:grid;place-items:center;min-height:50px;line-height:1.25}
+@media(max-height:680px){.mat8>button{min-height:128px;padding-bottom:6px;gap:3px}.src8{min-height:58px}.p8b{min-height:84px;padding:4px}}
+@media(prefers-reduced-motion:reduce){.mat8>.go8,.src8.go8{animation:none;box-shadow:0 0 0 5px #ffd23e}}
