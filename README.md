@@ -50,6 +50,7 @@ The speaking game uses the browser's speech recognition (`speak.js`). Chrome sen
 - `tens.js` and `boards8.js` explain a two-digit number with a one-digit number, with bars of ten and single beads: ten ones are tied into a bar, and a bar opens into ten ones. One skill each in Plus and Minus (Basic) and in Times and Divide (Medium).
 - `columns.js` and `boards9.js` are the one written method for sums with two digits and more, as schools teach it: cara bersusun for plus, minus and times, with carrying and borrowing, and bagi kurung (porogapit) for divide. The child fills one digit at a time. The bars and beads of `tens.js` stand beside it in the guided example and after a mistake. `plus_c1`, `plus6`, `minus_c1`, `minus6`, `times_2x1` and `divide_2` are played this way; `plus7`, `times_3x1` and `divide_3` open with one guided example.
 - `methods.js` and `boards10.js` hold five more ways schools teach sums (method only, from the national maths books of Grade 1 and 2): make 10 first and take from the 10 (`ten`), times tables that grow by one group (`grow`), times cards in two piles (`card`, `recard`), checking a minus sum by adding back (`check`, played on the column board) and story sums that ask what we know and what is asked before counting (`story`). The times cards a child missed are kept in `kid.cards`, on that phone only, and come back in the next round.
+- The Arabic voice comes with the game, because many phones have none. `sounds/arab.mp3s` holds every clip and `sounds/arab.json` says which text is where. After adding Arabic words, run `tools/arabic-texts.js` and `tools/arabic-voice.py` (how is written at the top of each), then raise `ARAB` in `sw.js`. A text without a clip falls back to the phone's own Arabic voice. Prayers have no clip.
 - `mean.js` holds what the English means in Indonesian: words, whole sentences and rules for sentences the game makes itself. Arabic meanings come from the word lists in `arab.js`. A new English text without a meaning simply shows no flag button.
 - `signs.js` holds the sign and the spoken instruction for each kind of question, for children who cannot read yet.
 - `facts.js` holds the name and one sentence about each treasure, in English and Indonesian. The timed boards in `play.js` give a minute to think (`THINK`).
@@ -61,7 +62,7 @@ The speaking game uses the browser's speech recognition (`speak.js`). Chrome sen
 
 ## Credits
 
-Many pictures are from Fluent Emoji by Microsoft (MIT). Fonts: Andika, Baloo 2 and Lilita One, licences in `fonts/`. Arabic letters use Noto Naskh Arabic and Javanese letters use Noto Sans Javanese. Built-in letter sounds were generated with eSpeak NG. Sign-in uses the Firebase JavaScript SDK in `vendor/` (Apache 2.0).
+Many pictures are from Fluent Emoji by Microsoft (MIT). Fonts: Andika, Baloo 2 and Lilita One, licences in `fonts/`. Arabic letters use Noto Naskh Arabic and Javanese letters use Noto Sans Javanese. Built-in letter sounds were generated with eSpeak NG. The Arabic voice is Kareem (`ar_JO-kareem-medium`), made with Piper. Sign-in uses the Firebase JavaScript SDK in `vendor/` (Apache 2.0).
 
 ## Subjects and the timetable
 
