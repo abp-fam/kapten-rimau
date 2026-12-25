@@ -170,16 +170,30 @@ const famOn=()=>{if(Cloud.role==='child'||Cloud.role==='parent'&&Cloud.state==='
 setInterval(()=>{if(!document.hidden)famOn()},5e3);
 // One question with a few answers to choose from. It comes from what the child has already learned; a new child gets the first skills of the level where they start.
 const START=[[['count',0,1,2],['plus',0,1],['letters',0,1],['words',1,2]],[['plus',5,6,7],['minus',4,5,6],['times',1,2,3]],[['times',4,5,6,7],['divide',2,3,4]]],pools={};
-export const quick=(k,old)=>{const from=k.open.from||0,subs=old?['math','eng']:shown(k).map(s=>s.id),id=k.id+subs+from+Object.keys(k.best).length;let pool=pools[id];
+// Topics without short questions.
+const LONG=/^(sempoa|kilat|jig|cross|maze|story|kapten|paint)$/;
+// reads: a grown-up also gets questions to read, but no long passages.
+const textOf=q=>q.ask.replace(/<svg[^]*<\/svg>/g,'').replace(/<[^>]+>/g,''),short=(c,s,reads)=>noTeach(quizOf(c,s)).map(q=>q.flat||q).filter(q=>/^(num|find|pick)$/.test(q.t)&&(q.t!=='num'||q.o.length>1&&q.o.length<5&&(reads?!/psg|textp/.test(q.ask)&&textOf(q).length<130:!/class="read/.test(q.ask))));
+const oneOf=q=>{const o=mix(q.o);if(q.t==='find')return{t:'find',ask:ear,o,a:q.w,say:[q.w],hear:1};if(q.t==='pick')return{t:'pick',ask:svg(P[WORD[q.c]]),o,a:q.c,say:['/'+q.c,say2(WORD[q.c]),'/'+q.c],hear:1};
+return{...q,o,say:Array.isArray(q.say)?q.say:[lang()+q.say],hear:/^\s*$|EAR/.test(q.ask)||q.ask===ear}};
+// A grown-up gets Medium and Hard questions from every subject that at least one child of the family can see. The subjects take turns in a mixed order, and a question does not come back soon.
+let turnG=[],lastG='';const askedG=[],emptyG=new Set;
+const grownQuick=()=>{const kids=S.kids,subs=SUBS.filter(s=>kids.length?kids.some(k=>shown(k).includes(s)):!s.wait).map(s=>s.id);
+for(let t=0;t<200;t++){turnG=turnG.filter(s=>subs.includes(s));if(!turnG.length){turnG=mix(subs);if(turnG.length>1&&turnG[0]===lastG)turnG.push(turnG.shift())}
+const sub=turnG[0],all=catsOf(sub).filter(c=>!LONG.test(c.id)&&(kids.length?kids.some(k=>shown(k).some(s=>s.id===sub)&&seen(k,c)):!c.wait)).map(c=>{const l=c.skills.map((_,s)=>[c,s]).filter(([c,s])=>!emptyG.has(c.id+s)),h=l.filter(([c,s])=>tierOf(c,s)>0);return h.length||/^(math|eng)$/.test(sub)?h:l}).filter(l=>l.length);
+if(!all.length){turnG.shift();continue}
+// First the topic, then the skill, so that topics with few hard skills come as often as the others.
+const[c,s]=mix(mix(all)[0])[0];speakEn(voiceOf(c));const qs=short(c,s,true);if(!qs.length){emptyG.add(c.id+s);continue}
+const q=mix(qs).find(q=>!askedG.includes(q.ask+q.say+(q.w||q.c||q.a)));if(!q)continue;
+askedG.push(q.ask+q.say+(q.w||q.c||q.a));if(askedG.length>60)askedG.shift();lastG=turnG.shift();return{...oneOf(q),sub}}};
+export const quick=(k,old)=>{const adult=old&&grownQuick();if(adult)return adult;const from=k.open.from||0,subs=shown(k).map(s=>s.id),id=k.id+subs+from+Object.keys(k.best).length;let pool=pools[id];
 // A child who starts with Early gets Early questions.
 if(from<0&&!old){const E=subs.flatMap(catsOf).filter(c=>seen(k,c)).map(earlyOf).filter(Boolean);for(let t=0;t<40&&E.length;t++){const c=mix(E)[0],l=mix(c.levels)[0];speakEn(voiceOf(c));const q=mix(l.make(3).map(q=>q.flat||q).filter(q=>q.t==='num'))[0];if(q)return{...q,say:Array.isArray(q.say)?q.say:[lang()+q.say],hear:1}}}
-if(!pool){const all=subs.flatMap(catsOf).filter(c=>seen(k,c)&&!/^(sempoa|kilat|jig|cross|maze|story|kapten|paint)$/.test(c.id)),l=all.flatMap(c=>c.skills.map((_,s)=>[c,s,tierOf(c,s)]));
-pool=old?l.filter(x=>x[2]>0):l.filter(([c,s,d])=>d>=Math.min(from,1)&&k.best[c.skills[s].k||c.id+s]);
+if(!pool){const all=subs.flatMap(catsOf).filter(c=>seen(k,c)&&!LONG.test(c.id)),l=all.flatMap(c=>c.skills.map((_,s)=>[c,s,tierOf(c,s)]));
+pool=l.filter(([c,s,d])=>d>=Math.min(from,1)&&k.best[c.skills[s].k||c.id+s]);
 // Too few skills learned so far: first steps for a beginner, quick sums for the others.
 if(pool.length<6)pool=[...pool,...START[Math.max(0,from)].flatMap(([id,...ss])=>{const c=catsOf('math').find(c=>c.id===id)||ENG.find(c=>c.id===id);return ss.filter(s=>c&&c.skills[s]).map(s=>[c,s,0])})];if(!pool.length)pool=[[catsOf('math')[0],0,0]];pools[id]=pool}
-for(let t=0;t<60;t++){const[c,s]=pool[Math.random()*pool.length|0];speakEn(voiceOf(c));const l=noTeach(quizOf(c,s)).map(q=>q.flat||q).filter(q=>/^(num|find|pick)$/.test(q.t)&&(q.t!=='num'||q.o.length>1&&q.o.length<5&&!/class="read/.test(q.ask)));if(!l.length)continue;const q=mix(l)[0],o=mix(q.o);
-if(q.t==='find')return{t:'find',ask:ear,o,a:q.w,say:[q.w],hear:1};if(q.t==='pick')return{t:'pick',ask:svg(P[WORD[q.c]]),o,a:q.c,say:['/'+q.c,say2(WORD[q.c]),'/'+q.c],hear:1};
-return{...q,o,say:Array.isArray(q.say)?q.say:[lang()+q.say],hear:/^\s*$|EAR/.test(q.ask)||q.ask===ear}}
+for(let t=0;t<60;t++){const[c,s]=pool[Math.random()*pool.length|0];speakEn(voiceOf(c));const l=short(c,s);if(l.length)return oneOf(mix(l)[0])}
 const a=1+(Math.random()*5|0),b=1+(Math.random()*4|0);return{t:'num',ask:`<span class="sum">${a} + ${b}</span>`,a:String(a+b),o:mix([a+b,a+b+1,a+b+2,Math.max(0,a+b-1)].map(String)),say:[uiLang()+U(`${a} tambah ${b}`,`${a} plus ${b}`)]}};
 const twoPage=()=>{draw(`<div class="top"><button class="ib" id="back" aria-label="${U('Kembali','Back')}">${BACK}</button><h2 style="flex:1">${U('2 pemain','2 players')}</h2><span style="width:52px"></span></div>${twoMenu()}`);$('#back').onclick=()=>{tab='eng';map()};twoBind();const t=U('Dua pemain. Pilih permainannya, lalu ketuk tombol merah.','Two players. Choose the game, then tap the red button.');if(said!==t)play(uiLang()+t);said=t};
 const done=(k,c)=>c.levels.filter((l,i)=>k.best[key(c,i)]||l.e&&past(k,l)).length;
