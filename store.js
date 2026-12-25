@@ -4,6 +4,9 @@ export const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).
 export const S={pin:'',set:{hearts:5,wait:10,lang:'id',menu:'id'},kids:[]};
 export const keep={on:true};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.kids)&&o.set)Object.assign(S,o)}catch(e){}
+// Nobody has more than MOST hearts: not by the grown-up's setting, and not by winning them. A heart won above that turns into SWAP stars.
+export const MOST=9,SWAP=5;
+export const capSet=()=>{S.set.hearts=Math.min(MOST,S.set.hearts)};capSet();
 export const save=()=>{if(keep.on)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 export const reset=()=>{Object.assign(S,{pin:'',set:Object.assign(S.set,{hearts:5,wait:10,lang:'id',menu:'id',looks:true,local:false})});S.kids.length=0;save()};
 // The language of the menus. A child's phone follows the family's choice (S.set.menu). A grown-up's phone keeps its own choice.
@@ -20,12 +23,14 @@ export const ownLook=k=>{const l=k.look;if(l&&l.name&&l.at>(k.lookAt||0)){k.name
 export const settled=k=>{k.lookAt=Math.max(Date.now(),((k.look||{}).at||0)+1)};
 export const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tiger-cub:'+t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Hearts: one comes back every S.set.wait minutes.
-// Hearts won as a prize may go a little above the limit. They do not come back by waiting.
-const EXTRA=3;
-export const winHeart=(k,over)=>{const h=hearts(k),max=S.set.hearts+(over?EXTRA:0);if(h>=max)return false;k.hearts=h+1;if(k.hearts>=S.set.hearts)k.at=0;save();return true};
+// Hearts won as a prize may go above the family's setting, up to MOST. Those do not come back by waiting. Returns 'heart', or 'stars' when the heart became stars.
+export const winHeart=k=>{const h=hearts(k);if(h>=MOST){k.stars+=SWAP;save();return'stars'}k.hearts=h+1;if(k.hearts>=S.set.hearts)k.at=0;save();return'heart'};
+// Fill the hearts, without taking away any that were won.
+export const fillHearts=k=>{k.hearts=Math.max(hearts(k),S.set.hearts);k.at=0};
 export const hearts=k=>{const max=S.set.hearts,step=S.set.wait*6e4,now=Date.now();
 if(k.at>now)k.at=now;
-if(k.hearts>=max){k.hearts=Math.min(max+EXTRA,k.hearts);k.at=0}else{if(!k.at)k.at=now;const n=Math.floor((now-k.at)/step);if(n>0){k.hearts=Math.min(max,k.hearts+n);k.at=k.hearts>=max?0:k.at+n*step;save()}}return k.hearts};
+if(k.hearts>MOST){k.stars+=(k.hearts-MOST)*SWAP;k.hearts=MOST;save()}
+if(k.hearts>=max)k.at=0;else{if(!k.at)k.at=now;const n=Math.floor((now-k.at)/step);if(n>0){k.hearts=Math.min(max,k.hearts+n);k.at=k.hearts>=max?0:k.at+n*step;save()}}return k.hearts};
 export const heartWait=k=>Math.max(0,k.at+S.set.wait*6e4-Date.now());
 export const loseHeart=k=>{hearts(k);k.hearts=Math.max(0,k.hearts-1);if(!k.at&&k.hearts<S.set.hearts)k.at=Date.now();save()};
 // Play time per day, in seconds, for the grown-ups page.

@@ -10,7 +10,8 @@ English and maths games for young children. It runs in the browser on an Android
 - **The game picks the topic:** the child taps English or Maths, and the topic changes every three levels. A parent can let a child choose, and can set where each child starts.
 - **Two players:** two children sit face to face with one phone, against each other or as a team.
 - **Playing together:** up to six phones of one family race for 1st, 2nd and 3rd place, or bring one boat to the island as a team. When somebody else has won a race, a grown-up who is still sailing can go on for the next place or stop; stopping counts the answers so far. They can also tickle an octopus together, collect coins against the clock, or pull a rope in two teams. Everyone gets questions at their own level. A parent can start a game, and play too. A leaderboard keeps the points by week, by month and in all. Every right answer fills the family's chest, which brings new things to the family's island. Medals go to each child's own page.
-- **Hearts:** a wrong answer costs a heart, and hearts come back after a wait.
+- **Hearts:** a wrong answer costs a heart, and hearts come back after a wait. Nobody has more than 9 (`MOST` in `store.js`); a heart won above that becomes 5 stars (`SWAP`).
+- **Star shop:** children spend stars on things to wear, pets, boat flags and things for their island, and can save up for a favourite. Spending never moves a boat back.
 - **Parent and child phones:** the parent signs in with Google. Each child's phone joins with a code that works for 15 minutes.
 - **Second parent:** the first parent makes an invitation code. The other parent signs in with their own Google account and types it. They can do everything except remove a child or invite another parent. This needs the current `firestore.rules`; with older rules the invite button stays hidden and the rest works.
 
@@ -71,6 +72,8 @@ Many pictures are from Fluent Emoji by Microsoft (MIT). Fonts: Andika, Baloo 2 a
 `families.js` holds the pages of the main admin (who is playing, all families, letting parents in, stopping access, subjects of a child) and the pages a parent sees while waiting. `firestore.rules` decides who may do what: `admins/{user id}` marks the main admin and is made by hand in the Firebase console, `access/{user id}` holds the main admin's decision, `people/{user id}` holds the parent's email address. A new parent waits until the main admin lets them in; a family from before these rules stays in.
 
 `loot.js` holds the rules (a chest after every 3 new levels, things to wear, the treasure book, the island, boats and trophies) and `isle.js` the pages. Every boat in `BOATS` has its own island in `ISLES` at the same place in the list; the last number of a thing in `ISLE` says which island it is for. Things to wear are in `WEAR` in `art.js`. Add new ones at the end and never rename an id, because children own them by id.
+
+`shop.js` is the star shop. Its shelves are in `loot.js`: `PETS`, `FLAGS`, `GOODS` (things for the island, names in `facts.js`), and everything in `WEAR` that has a price; chests never hold these. `kid.stars` is every star ever earned and never goes down, because the boats depend on it. What was paid is in `kid.loot.buy`, and `purse(k)` is what is left to spend.
 
 ## Languages
 

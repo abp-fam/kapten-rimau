@@ -63,7 +63,7 @@ export const removeParent=id=>F.deleteDoc(ref('families',me(),'parents',id));
 export const loadFamily=async()=>{await standing();if(state==='ok'){await findHome();if(guard)try{await F.getDoc(ref('families',fam()))}catch(e){if(!gone(e))throw e;state=home?'stop':'wait'}}
 if(state!=='ok'){S.kids.splice(0);return}const f=fam(),[top,kids,prog,ln]=await Promise.all([F.getDoc(ref('families',f)),F.getDocs(col('families',f,'kids')),F.getDocs(col('families',f,'progress')),F.getDocs(col('families',f,'links'))]);
 parents=team?(await F.getDocs(col('families',f,'parents'))).docs.map(d=>({id:d.id,email:d.data().email})):[];
-if(top.exists())Object.assign(S.set,top.data().set);else await F.setDoc(ref('families',f),{set:S.set});
+if(top.exists()){Object.assign(S.set,top.data().set);D.capSet()}else await F.setDoc(ref('families',f),{set:S.set});
 const pr=Object.fromEntries(prog.docs.map(d=>[d.id,d.data()]));
 S.kids.splice(0,S.kids.length,...listOf(kids,pr,ln))};
 const listOf=(kids,pr,ln)=>kids.docs.map(d=>D.ownLook({...D.newKid('',0),...pr[d.id],...pick(d.data(),MINE),id:d.id,born:d.data().born||0,phones:ln.docs.filter(l=>l.data().kid===d.id).length})).sort((a,b)=>a.born-b.born);
@@ -97,7 +97,7 @@ let voices=null;
 export const pull=async()=>{for(const{f,k}of links()){try{const[a,p]=await Promise.all([F.getDoc(ref('families',f,'kids',k)),F.getDoc(ref('families',f,'progress',k))]);if(!a.exists())throw{code:'permission-denied'};
 let kid=S.kids.find(x=>x.id===k),fresh=!kid;if(fresh){kid=D.newKid('',0);kid.id=k;S.kids.push(kid)}
 const r=p.exists()?p.data():{},was=kid.voiceGot||0;if(fresh)Object.assign(kid,pick(r,THEIRS));else{kid.stars=Math.max(kid.stars,r.stars||0);if(r.look&&r.look.at>((kid.look||{}).at||0))kid.look=r.look;if(r.loot)kid.loot=joinLoot(kid.loot,r.loot);kid.own=joinOwn(kid.own,r.own);kid.log=joinLog(kid.log,r.log);kid.weak=joinWeak(kid.weak,r.weak);if(!kid.weak)delete kid.weak;for(const m of['best','miss','days','medal'])kid[m]=max(kid[m],r[m])}
-Object.assign(kid,pick(a.data(),MINE));D.ownLook(kid);Object.assign(S.set,a.data().set);if((kid.gift||0)>(kid.seen||0)){kid.seen=kid.gift;kid.hearts=S.set.hearts;kid.at=0}
+Object.assign(kid,pick(a.data(),MINE));D.ownLook(kid);Object.assign(S.set,a.data().set);D.capSet();if((kid.gift||0)>(kid.seen||0)){kid.seen=kid.gift;D.fillHearts(kid)}
 if((kid.voiceAt||0)>was&&!voices){voices=F.getDocs(col('families',f,'kids',k,'voice')).then(async q=>{const got={};for(const d of q.docs)got[d.id]=await(await fetch(d.data().data)).blob();await D.setVoices(got);kid.voiceGot=kid.voiceAt;D.save()}).catch(()=>{}).finally(()=>{voices=null})}
 }catch(e){if(gone(e)){
 // The main admin stopped this family: the phone still has its link. The game pauses and keeps everything, so that it can go on later.
