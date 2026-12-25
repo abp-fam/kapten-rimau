@@ -499,5 +499,13 @@ main:has(.room11) .msg8,main:has(.draw11) .msg8,main:has(.dots11) .msg8,main:has
 /* The board next to the question on a laptop or tablet, instead of it on a phone */
 .side6{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}.side6>.tq{flex:none}.side6.asking>#bd{display:none}.side6.asking>.tq{flex:1}
 @media(min-width:900px){#app.tgame:has(.side6){max-width:1180px}.side6,.side6.asking{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:28px}.side6.asking>#bd{display:block}.side6 .snl{width:min(100%,calc((100dvh - 150px)*.89))}.side6>.tq{max-height:100%}#app.tgame:has(.side6) .purse{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+
+/* The grown-ups' pages with the leaderboard, everybody's rewards and one person's collection (awards.js). */
+.big0{font-style:normal;font-size:34px;line-height:48px;text-align:center}.wide1{grid-column:1/-1}.rank .none1{grid-column:1/-1;text-align:center;white-space:normal;font-size:17px;padding:8px 0}
+#aw1 .rank{margin:12px 0}#aw1 .rank li{background:#f1f8f6}#aw1 .rank .me{background:#ffe58a}#aw2 .famb{margin:10px 0}
+.haves{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.haves>span{background:#dff3f6;border-radius:14px;padding:8px 4px 6px;text-align:center;min-width:0}.haves .dark{background:#f1f5f5}.haves .use{background:#fff3c4}.haves svg{display:block;height:48px;width:100%}.haves small{display:block;font-size:13px;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}.panel h4 small{font-weight:400;color:#49635b}
+.isle.still{touch-action:auto;max-width:420px;margin:10px auto 0;max-height:none}.still .thing{cursor:auto;touch-action:auto}
+#aw4~#aw1.mykids{margin-top:0}.wonz{margin-top:6px}.wonz i svg{width:36px;height:36px;vertical-align:middle}.wonz .st{width:20px;height:20px}
+.go.auto{position:relative;overflow:hidden}.go.auto::after{content:'';position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--deep);transform-origin:left;animation:autogo var(--rest) linear both}@keyframes autogo{from{transform:scaleX(0)}}
 /* Longer questions in the family games keep clear of the speaker */
 .tgame button.ask .read,.tgame button.ask .qask{padding:0 54px}

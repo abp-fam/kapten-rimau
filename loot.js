@@ -82,6 +82,9 @@ const KINDS={av:()=>AVATARS.map(([i,p])=>({id:'av_'+i,en:avName(i)[0],ind:avName
 const wares=()=>Object.keys(KINDS).flatMap(t=>KINDS[t]().map(x=>({...x,t})));
 export const shelf=s=>s==='islam'?wares().filter(x=>x.tag==='islam'):KINDS[s]().filter(x=>!x.tag).map(x=>({...x,t:s}));
 export const ware=id=>wares().find(x=>x.id===id);
+// Everything a child has, by kind, for the grown-ups: {kind: {l: the things, of: how many there are}}. Chests and the shop together.
+export const owned=k=>{const l=bag(k).own,has=(all,id=x=>x.id)=>({l:all.filter(x=>l[id(x)]),of:all.length}),one=(t,x)=>({id:x[0],en:nameOf(t,x[0],0),ind:nameOf(t,x[0],1),art:picOf(t,x[0])});
+return{av:has(KINDS.av()),wear:has(WEAR.map(w=>one('wear',w))),pet:has(KINDS.pet()),flag:has(KINDS.flag()),isle:has([...ISLE.map(x=>({...one('isle',x),own:'i_'+x[0]})),...KINDS.isle()],x=>x.own||x.id)}};
 // What the child can still spend. kid.stars itself never goes down.
 export const purse=k=>Math.max(0,k.stars-Object.values(bag(k).buy||{}).reduce((a,b)=>a+b,0));
 // Buy a thing and use it at once. Returns false when it is owned already or costs too much.
