@@ -108,11 +108,20 @@ service cloud.firestore {
       match /room/now {
         allow get: if parent(f) || member();
         allow create, update: if (parent(f) || member())
-          && request.resource.data.keys().hasOnly(['id', 'g', 'by', 'who', 'fur', 'at', 'state', 'p'])
-          && request.resource.data.g in ['race', 'team']
+          && request.resource.data.keys().hasOnly(['id', 'g', 'by', 'who', 'fur', 'at', 'state', 'p', 'win'])
+          && request.resource.data.g is string && request.resource.data.g.size() <= 12
           && request.resource.data.state in ['open', 'go', 'done']
           && request.resource.data.at is timestamp
           && request.resource.data.p is map && request.resource.data.p.size() <= 8;
+        allow delete: if owner(f);
+      }
+      // The leaderboard and the family's coins. It stays when a game is over. Every phone that may play may add to it.
+      match /room/board {
+        allow get: if parent(f) || member();
+        allow create, update: if (parent(f) || member())
+          && request.resource.data.keys().hasOnly(['p', 'fam'])
+          && request.resource.data.get('p', {}) is map && request.resource.data.get('p', {}).size() <= 40
+          && request.resource.data.get('fam', {}) is map;
         allow delete: if owner(f);
       }
       // The other parents. Joining needs a parent code that the owner made. The owner can remove a parent, and a parent can leave.

@@ -11,7 +11,7 @@ export let role='local';
 export const links=()=>{try{return JSON.parse(localStorage.getItem(ROLE))||[]}catch(e){return[]}};
 const setLinks=l=>localStorage.setItem(ROLE,JSON.stringify(l));
 const ref=(...p)=>F.doc(db,...p),col=(...p)=>F.collection(db,...p);
-const MINE=['name','fur','extra','open','gift','voiceAt','lookAt'],THEIRS=['stars','hearts','at','best','miss','days','wore','seen','plan','loot','own','log','redo','on','pace','look','want'];
+const MINE=['name','fur','extra','open','gift','voiceAt','lookAt'],THEIRS=['stars','hearts','at','best','miss','days','wore','seen','plan','loot','own','log','redo','on','pace','look','want','medal'];
 const pick=(o,ks)=>Object.fromEntries(ks.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 export const boot=async()=>{if(!CONFIG)return role='local';
 const[a,b,c]=await Promise.all([import('./vendor/firebase-app.js'),import('./vendor/firebase-auth.js'),import('./vendor/firebase-firestore-lite.js')]);A=b;F=c;
@@ -95,7 +95,7 @@ const gone=e=>e&&e.code==='permission-denied';
 let voices=null;
 export const pull=async()=>{for(const{f,k}of links()){try{const[a,p]=await Promise.all([F.getDoc(ref('families',f,'kids',k)),F.getDoc(ref('families',f,'progress',k))]);if(!a.exists())throw{code:'permission-denied'};
 let kid=S.kids.find(x=>x.id===k),fresh=!kid;if(fresh){kid=D.newKid('',0);kid.id=k;S.kids.push(kid)}
-const r=p.exists()?p.data():{},was=kid.voiceGot||0;if(fresh)Object.assign(kid,pick(r,THEIRS));else{kid.stars=Math.max(kid.stars,r.stars||0);if(r.look&&r.look.at>((kid.look||{}).at||0))kid.look=r.look;if(r.loot)kid.loot=joinLoot(kid.loot,r.loot);kid.own=joinOwn(kid.own,r.own);kid.log=joinLog(kid.log,r.log);for(const m of['best','miss','days'])kid[m]=max(kid[m],r[m])}
+const r=p.exists()?p.data():{},was=kid.voiceGot||0;if(fresh)Object.assign(kid,pick(r,THEIRS));else{kid.stars=Math.max(kid.stars,r.stars||0);if(r.look&&r.look.at>((kid.look||{}).at||0))kid.look=r.look;if(r.loot)kid.loot=joinLoot(kid.loot,r.loot);kid.own=joinOwn(kid.own,r.own);kid.log=joinLog(kid.log,r.log);for(const m of['best','miss','days','medal'])kid[m]=max(kid[m],r[m])}
 Object.assign(kid,pick(a.data(),MINE));D.ownLook(kid);Object.assign(S.set,a.data().set);if((kid.gift||0)>(kid.seen||0)){kid.seen=kid.gift;kid.hearts=S.set.hearts;kid.at=0}
 if((kid.voiceAt||0)>was&&!voices){voices=F.getDocs(col('families',f,'kids',k,'voice')).then(async q=>{const got={};for(const d of q.docs)got[d.id]=await(await fetch(d.data().data)).blob();await D.setVoices(got);kid.voiceGot=kid.voiceAt;D.save()}).catch(()=>{}).finally(()=>{voices=null})}
 }catch(e){if(gone(e)){
