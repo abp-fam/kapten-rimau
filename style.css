@@ -509,3 +509,14 @@ main:has(.room11) .msg8,main:has(.draw11) .msg8,main:has(.dots11) .msg8,main:has
 .go.auto{position:relative;overflow:hidden}.go.auto::after{content:'';position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--deep);transform-origin:left;animation:autogo var(--rest) linear both}@keyframes autogo{from{transform:scaleX(0)}}
 /* Longer questions in the family games keep clear of the speaker */
 .tgame button.ask .read,.tgame button.ask .qask{padding:0 54px}
+
+/* The long family games (tables.js, tableui.js) */
+.tab7{width:min(100%,calc((100dvh - 300px)*var(--ar)))}.tab7.wide7{width:min(100%,calc((100dvh - 300px)*var(--ar)),760px)}.evt7{margin:4px 0 0;min-height:26px;text-align:center;font-weight:700;font-size:16px;line-height:1.25}.throw .big1{margin:0;text-align:center}.top7{margin:0 0 4px;text-align:center;font:700 18px/1.2 "Baloo 2",sans-serif}.zz7{opacity:.5}
+.tiny7{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}.tiny7>div{grid-template-columns:24px minmax(0,1fr)}.tiny7 strong:empty{display:none}
+.mk7{fill:#ffd23e66;stroke:#e8452c;stroke-width:2.500;cursor:pointer;animation:glow7 .6s infinite alternate}.mk7.hint7{fill:#ffd23ecc;stroke-width:4}@keyframes glow7{to{fill-opacity:.25}}
+.pick7{flex:none;gap:10px}.pick7:empty{display:none}.pick7 .go{padding:10px 20px;font-size:22px}.pnum{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;border:3px solid #fff;font:400 24px/1 Lilita,"Baloo 2",sans-serif}
+.pop2.slow7{white-space:normal;width:max-content;max-width:86vw;text-align:center;font-size:24px;animation-duration:2.600s}.lopt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;flex-basis:100%}.lopt .sm{min-height:48px}.lopt [aria-pressed=true]{background:var(--sun);color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+@media(min-width:900px){.side6 .tab7{width:min(100%,calc((100dvh - 190px)*var(--ar)))}}
+@media(prefers-reduced-motion:reduce){.mk7{animation:none}}
+.emj7{font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif}
+@media(min-width:900px){.dockp:has(>:nth-child(4)){grid-template-columns:repeat(6,minmax(0,1fr))}}
