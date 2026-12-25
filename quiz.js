@@ -11,6 +11,8 @@ import{rislam,syahadat,bersuci,istinja,wudu,tayamum,hikmah,iman,tasbih,adam}from
 import{warna,rupa,nadaS,irama,musik,tari,adat}from'./seni.js';
 import{kata}from'./kata.js';
 import{kapten,lipat}from'./kapten.js';
+import{huruf as hurufID,kosa,tanda,imbuhan}from'./indo.js';
+import{kalimatku,cerita,sastra,teks}from'./indo2.js';
 import{rasa}from'./rasa.js';
 import{lagu}from'./lagu.js';
 import{nabi,basmalah}from'./nabi.js';
@@ -241,7 +243,7 @@ get arh(){return huruf},get arb(){return harakat},get ars(){return salam},get ar
 get warna(){return warna},get rupa(){return rupa},get solmi(){return nadaS},get irama(){return irama},get musik(){return musik},get tari(){return tari},get adat(){return adat},
 get sila(){return sila},get garuda(){return garuda},get nilai(){return nilai},get aturan(){return aturan},get beda(){return beda},get negeri(){return negeri},get lahir(){return lahir},get gotong(){return gotong},
 baca,tikus,bola,klas,nada,dapur,roket,menara,
-get kata(){return kata},get kapten(){return kapten},get lipat(){return lipat},get rasa(){return rasa},get lagu(){return lagu},get pnb(){return nabi},get pbh(){return basmalah},get benda(){return benda},get kom(){return kom},get inet(){return inet},get catat(){return catat},get alir(){return alir},get gerbang(){return gerbang},get lompat(){return lompat},get sepuluh(){return sepuluh},get timbang(){return timbang},get rangka(){return rangka},
+get kata(){return kata},get ihr(){return hurufID},get iko(){return kosa},get itb(){return tanda},get iim(){return imbuhan},get ika(){return kalimatku},get ice(){return cerita},get isa(){return sastra},get ite(){return teks},get kapten(){return kapten},get lipat(){return lipat},get rasa(){return rasa},get lagu(){return lagu},get pnb(){return nabi},get pbh(){return basmalah},get benda(){return benda},get kom(){return kom},get inet(){return inet},get catat(){return catat},get alir(){return alir},get gerbang(){return gerbang},get lompat(){return lompat},get sepuluh(){return sepuluh},get timbang(){return timbang},get rangka(){return rangka},
 count:[L(0,'Hitung 1–5','Count 1–5',()=>count(1,5),'count0'),L(0,'Hitung 1–10','Count 1–10',()=>count(1,10),'count1'),L(0,'Besar dan kecil','Bigger, smaller',()=>more(1,10),'count2'),L(0,'Angka berikutnya','What comes next',()=>after(2,19),'count3'),L(0,'Hitung 11–20','Count 11–20',()=>count(11,20),'count4'),
 L(1,'Angka sampai 100','Numbers to 100',()=>R(0,1)?more(10,100):after(20,98),'count6'),L(1,'Ganjil dan genap','Odd and even',odd,'count_odd'),L(1,'Lompat 2, 5 dan 10','Count in 2s, 5s, 10s',()=>skip([2,5,10],100),'count_skip'),L(1,'Lebih besar, lebih kecil','More than, less than',()=>sign(10,999),'count_sign'),L(1,'Angka sampai 1.000','Numbers to 1,000',()=>R(0,1)?more(100,1000):after(100,998),'count7'),L(1,'Urutkan','Put in order',()=>order(10,999),'count_order'),
 L(2,'Angka sampai 100.000','Numbers to 100,000',()=>R(0,1)?more(10000,100000):sign(10000,99999),'count_big'),L(2,'Lompat 100 dan 1.000','Count in 100s, 1,000s',()=>skip([25,50,100,250,1000],8000),'count_skip2'),L(2,'Pembulatan','Rounding',()=>any([()=>roundTo(10,11,999),()=>roundTo(100,101,9999),()=>roundTo(1000,1001,99999)])(),'count_round'),L(2,'Faktor','Factors',factor,'count_factor'),L(2,'Bilangan prima','Prime numbers',prime,'count_prime'),
