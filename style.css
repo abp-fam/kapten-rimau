@@ -365,29 +365,47 @@ h1{font:400 clamp(32px,9.500vw,46px)/1.05 Lilita,"Baloo 2",sans-serif}.go,.next0
 .onward{position:sticky;bottom:12px;z-index:3;align-self:center;font-size:30px;min-width:110px}
 /* The invitation does not cover the buttons at the top. */
 body:has(#ring) #app{padding-top:126px}
-/* Sharing onto plates */
+/* Sums by moving things (boards7.js) */
 .rulebar .sum{font-size:32px}
-.tray7{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;min-height:118px;width:min(100%,360px);margin:0 auto;padding:8px;border-radius:22px;background:#fffdf7;border:3px dashed #1f74b4}
+.tray7{display:grid;place-items:center;min-height:118px;width:min(100%,360px);margin:0 auto;padding:8px;border-radius:22px;background:#fffdf7;border:3px dashed #1f74b4}
+.pile7{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;min-width:0}
+.two7{display:flex;gap:4px;padding:6px}.two7 .pile7{flex:1;gap:3px;align-self:stretch;border-radius:16px;background:#e9f6ff;padding:4px 2px}.two7 .it7{width:38px;height:38px}
+.plus7{font-size:34px}
 .it7{width:44px;height:44px;padding:3px;border:0;background:none;border-radius:14px;touch-action:none;cursor:grab;position:relative}
 .it7 svg{width:100%;height:100%;display:block;pointer-events:none}
 .it7.glow{background:var(--sun);outline:0;animation:none;box-shadow:0 0 0 4px #e8452c}
 .it7.held{background:var(--sun);transform:translateY(-6px) scale(1.12)}
 .it7.drag{z-index:9;cursor:grabbing}
 .plates7{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:10px;width:min(100%,380px);margin:0 auto}
+.plates7.n1{--c:1;width:min(100%,320px)}
 .plates7.n2,.plates7.n4{--c:2}
 .pl7{position:relative;min-height:112px;display:grid;place-items:center}
 .pl7>button{position:absolute;inset:0;border:7px solid #1f74b4;border-radius:50%/50%;background:radial-gradient(closest-side,#e9f6ff 66%,#a9d8f7 68%);box-shadow:0 5px 0 var(--deep)}
 .pl7.glow{background:none;outline:0;animation:none;box-shadow:none}
 .pl7.glow>button{outline:5px solid #ffd23e;animation:glow7 .7s infinite alternate}
 @keyframes glow7{to{outline-color:#e8452c}}
-.pl7.even>button{border-color:#2f9e5b}
+.pl7.even>button,.pl7.full7>button{border-color:#2f9e5b}
+.basket7{min-height:130px}
+.basket7>button{border-color:#9a5b1e!important;border-radius:16px 16px 56px 56px;background:repeating-linear-gradient(45deg,#f0c281 0 10px,#e8b46c 10px 20px)}
+.tiger7{min-height:130px;grid-template-columns:120px 1fr;padding:8px 14px}
+.tiger7>button{border-color:#d9730f!important;border-radius:28px;background:#fff1c2}
+.cub7{position:relative;pointer-events:none;width:112px}.cub7 svg{width:100%;height:auto;display:block}
 .on7{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;width:78%;pointer-events:none}
 .on7 .it7{width:34px;height:34px;padding:1px;pointer-events:auto}
+.basket7 .on7,.tiger7 .on7{width:92%}
+.basket7 .on7 .it7{width:42px;height:42px}
+.tiger7 .on7 .it7{opacity:.4;width:30px;height:30px}
 .plates7.n2 .on7 .it7{width:42px;height:42px}
-.plates7 .many7 .it7{width:23px;height:23px}
+.plates7 .many7 .it7{width:23px!important;height:23px!important}
+.basket7 .many7 .it7{width:34px!important;height:34px!important}
+.gap7{position:absolute;bottom:14%;left:0;right:0;pointer-events:none;display:flex;gap:4px;justify-content:center}.gap7 i{width:12px;height:12px;border-radius:50%;border:2.5px solid #1f74b4;background:#fff}
+.numd{counter-reset:n7}.numd .it7{counter-increment:n7}.numd .it7:after{content:counter(n7);position:absolute;right:-3px;bottom:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:13px;line-height:18px;font-weight:700;text-align:center}
 .tray7+#msg,.tray7+#msg:empty{display:grid;place-items:center;min-height:50px;line-height:1.25}
-#op7{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sum7{border-style:solid;font-size:40px;flex-direction:column;align-items:center}
+#op7{grid-template-columns:repeat(4,minmax(0,1fr));visibility:hidden}#op7.on{visibility:visible}
+#op7.k2,#op7.k3{grid-template-columns:repeat(var(--k7,3),minmax(0,1fr))}#op7.k2{--k7:2}#op7.k2 .tile,#op7.k3 .tile{height:84px;font-size:50px}
+.sum7{border-style:solid;font-size:40px}
 .left7{display:flex;align-items:center;gap:4px;font-size:20px}
 .left7 .it7{width:36px;height:36px}
-@media(max-height:680px){.tray7{min-height:96px;padding:5px}.it7{width:40px;height:40px}.pl7{min-height:92px}.n4 .pl7,.n5 .pl7{min-height:70px}.plates7{gap:8px}.plates7.n4 .on7 .it7{width:26px;height:26px}}
+/* What a sum means, under the numbers after a mistake */
+.aid{display:block;width:100%}.aid .grp{max-width:46%;padding:4px}.aid .many svg{width:22px;height:22px}
+@media(max-height:680px){.tray7{min-height:96px;padding:5px}.it7{width:40px;height:40px}.pl7{min-height:92px}.basket7,.tiger7{min-height:112px}.cub7{width:92px}.n4 .pl7,.n5 .pl7{min-height:70px}.plates7{gap:8px}.plates7.n4 .on7 .it7{width:26px;height:26px}#op7.k2 .tile,#op7.k3 .tile{height:68px}}

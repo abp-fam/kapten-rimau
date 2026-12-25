@@ -3,7 +3,7 @@
 // Every answer is a picture, a number or one letter, and every question is spoken. A level counts only when 80% is right alone (see finish in app.js).
 // EARLY holds, for each topic that suits this age, a list of [Indonesian name, English name, maker]. Results are saved as <topic>_e<place>, so add new ones at the END.
 import{P,svg,ear}from'./art.js';
-import{T,mix,R}from'./quiz.js';
+import{T,mix,R,handsOf,tryIt,plates}from'./quiz.js';
 import{WORD}from'./lessons.js';
 import{J}from'./jawa.js';
 const N=6,EAR=`<span class="earp">${ear}</span>`,read=x=>`<p class="read">${x}</p>`;
@@ -30,8 +30,8 @@ const many=(n,p=thing())=>`<span class="many" style="--n:${n<5?n:3}">${svg(P[p])
 const WORDS=[['satu','one'],['dua','two'],['tiga','three'],['empat','four'],['lima','five']],word=n=>T(...WORDS[n-1]),aloud=n=>from(1,n).map(word).join(', ');
 const count=(a,b)=>(k,first)=>{const l=from(a,b);return[...(first?l.slice(-3).map(n=>learn(many(n),n,aloud(n)+'.')):[]),...each(l,n=>num(many(n),T('Ada berapa?','How many?'),n,but(l,n,k-1),{after:String(n)}))]};
 const digits=(a,b)=>(k,first)=>{const l=from(a,b);return[...(first?l.map(n=>learn(many(n),n,word(n))):[]),...each(l,n=>num(EAR,T(`Mana angka ${word(n)}?`,`Where is number ${word(n)}?`),n,but(l,n,k-1),{after:String(n)}))]};
-const oneMore=(k,first)=>{const row=(n,p=thing())=>`<span class="sumrow"><span class="grp">${many(n,p)}</span><b>+</b><span class="grp">${many(1,p)}</span></span>`,tell=n=>T(`${n} tambah 1`,`${n} plus 1`),l=[1,2,3,4];
-return[...(first?[1,2].map(n=>learn(row(n),n+1,tell(n)+T(` sama dengan ${n+1}`,` equals ${n+1}`))):[]),...each(l,n=>num(row(n),tell(n)+T('. Jadi berapa?','. How many?'),n+1,but([2,3,4,5],n+1,k-1),{after:T(`${n} tambah 1 sama dengan ${n+1}`,`${n} plus 1 equals ${n+1}`)}))]};
+// Sums by moving things: one together with help, then five with k answers to choose from.
+const moving=(op,[x,y],l)=>(k,first)=>[...(first?[op==='÷'?plates(x*y,x,1,2):tryIt(op,x,y,2)]:[]),...handsOf(op,l.length<5?[...l,...but(l,0,5-l.length)]:l,5,{few:k})];
 // ---- Look and compare ----
 const YES=()=>T('Betul!','Yes, that one!'),small=(p,s,x=(100-100*s)/2,y=x)=>`<g transform="translate(${x} ${y}) scale(${s})">${P[p]}</g>`;
 const same=(k,first)=>{const t=T('Mana yang sama?','Which one is the same?'),l=['cat','ball','apple','car','star','fish','hat','flower'];return[...(first?mix(l).slice(0,2).map(p=>learn(svg(P[p])+svg(P[p]),T('sama','the same'),T('Dua gambar ini sama.','These two pictures are the same.'))):[]),...each(l,p=>num(svg(P[p]),t,p,but(l,p,k-1),{pics:true,after:YES()}))]};
@@ -57,7 +57,10 @@ ecount:[['Satu sampai tiga','One to three',digits(1,3)],['Ada berapa? 1 sampai 3
 verb:[['Lari, renang, tidur','Run, swim, sleep',english('run,swim,sleep')],['Duduk, menulis, menari','Sit, write, dance',english('sit,write,dance')]],
 count:[['Hitung 1 sampai 3','Count 1 to 3',count(1,3)],['Angka 1, 2, 3','Numbers 1, 2, 3',digits(1,3)],['Hitung 1 sampai 5','Count 1 to 5',count(1,5)],['Angka 3, 4, 5','Numbers 3, 4, 5',digits(3,5)]],
 baca:[['Huruf a dan i','Letters a and i',vowels('ai')],['Huruf a, i, u','Letters a, i, u',vowels('aiu')],['Huruf u, e, o','Letters u, e, o',vowels('ueo')]],
-plus:[['Tambah satu','One more',oneMore]],
+plus:[['Tambah satu','One more',moving('+',[2,1],[[1,1],[2,1],[3,1],[4,1]])],['Gabungkan ke keranjang','Put them together',moving('+',[2,2],[[1,2],[2,2],[1,3],[2,3],[3,2],[1,4]])]],
+minus:[['Harimau makan satu','The tiger eats one',moving('−',[3,1],[[2,1],[3,1],[4,1],[5,1]])],['Harimau makan lagi','The tiger eats more',moving('−',[4,2],[[3,2],[4,2],[5,2],[4,3],[5,3],[3,1]])]],
+times:[['Isi setiap piring','Fill every plate',moving('×',[2,2],[[2,1],[2,2],[3,1],[2,3],[3,2]])]],
+divide:[['Bagi sama banyak','Share them equally',moving('÷',[2,2],[[2,1],[2,2],[2,3],[3,1],[3,2]])]],
 shape:[['Lingkaran, persegi, segitiga','Circle, square, triangle',deck('lingkaran/circle:circle,persegi/square:square,segitiga/triangle:triangle')]],
 pattern:[['Mana yang sama?','Which is the same?',same],['Mana yang berbeda?','Which is different?',odd],['Bergantian','Taking turns',pattern]],
 measure:[['Besar dan kecil','Big and small',compare(['besar','big'],['kecil','small'],sizes)],['Banyak dan sedikit','Many and few',compare(['banyak','more'],['sedikit','fewer'],heaps)],['Panjang dan pendek','Long and short',compare(['panjang','long'],['pendek','short'],bars)]],

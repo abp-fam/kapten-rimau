@@ -5,7 +5,7 @@ import{P,svg,spk,ear}from'./art.js';
 import{play}from'./sound.js';
 import{$,$$}from'./app.js';
 import{abacus,PARTS,partOf}from'./skills2.js';
-import{lang,guide as U,plates}from'./quiz.js';
+import{lang,guide as U,plates,tryIt}from'./quiz.js';
 import{em}from'./signs.js';
 import{lessons5}from'./newmath.js';
 const T=(id,en)=>lang()==='id:'?id:en;
@@ -22,6 +22,9 @@ const then=(text,id,en,goal)=>({text,say:T(id,en),goal,tip:''});
 const guide=(rods,...steps)=>({t:'beads',L:lang(),rods,start:0,steps,guide:1,live:1,miss:'Sempoa'});
 const pairs=k=>`<div class="pairs">${Array.from({length:k/2|0},(_,i)=>`<b>${i+1} + ${k-i-1}</b>`).join('')}</div>`;
 const SAY={
+plus0:()=>[tryIt('+',2,2)],plus1:()=>[tryIt('+',4,3)],plus2:()=>[tryIt('+',5,3)],plus_ten:()=>[tryIt('+',7,3)],plus3:()=>[tryIt('+',9,3)],
+minus0:()=>[tryIt('−',4,1)],minus1:()=>[tryIt('−',7,3)],minus2:()=>[tryIt('−',8,3)],minus3:()=>[tryIt('−',12,4)],
+times0:()=>[tryIt('×',3,2)],times_rep:()=>[tryIt('×',3,4)],times1:()=>[tryIt('×',2,5)],times2:()=>[tryIt('×',5,2)],
 divide0:()=>[plates(6,3,1)],divide1:()=>[plates(8,2,1)],divide2:()=>[plates(10,5,1)],divide3:()=>[plates(12,4,1)],divide_rest:()=>[plates(7,2,1)],
 sempoa_1:()=>[bead([0],1,'Ini sempoa. Manik yang menempel di palang tengah dihitung. Sekarang belum ada, jadi nol.','This is a sempoa. Beads that touch the middle bar count. None do now, so it is zero.'),bead([1,2,3,4],1,'Setiap manik merah bernilai 1. Dorong ke atas: satu, dua, tiga, empat.','Each red bead is worth 1. Push them up: one, two, three, four.'),guide(1,put(3))],
 sempoa_2:()=>[bead([0,5],1,'Manik biru di atas bernilai 5. Turunkan ke palang, jadi lima.','The blue bead on top is worth 5. Pull it down to the bar and you have five.'),bead([5,6,7,8,9],1,'Lima ditambah manik merah: enam, tujuh, delapan, sembilan.','Five and some red beads: six, seven, eight, nine.'),guide(1,put(7))],
