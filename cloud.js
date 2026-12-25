@@ -12,7 +12,7 @@ export let role='local';
 export const links=()=>{try{return JSON.parse(localStorage.getItem(ROLE))||[]}catch(e){return[]}};
 const setLinks=l=>localStorage.setItem(ROLE,JSON.stringify(l));
 const ref=(...p)=>F.doc(db,...p),col=(...p)=>F.collection(db,...p);
-const MINE=['name','fur','extra','open','gift','voiceAt','lookAt'],THEIRS=['stars','hearts','at','best','miss','days','wore','seen','plan','loot','own','log','redo','on','pace','look','want','medal','weak'];
+const MINE=['name','fur','extra','open','gift','voiceAt','lookAt'],THEIRS=['stars','hearts','at','best','miss','days','wore','seen','plan','loot','own','log','redo','on','pace','look','want','medal','weak','ver'];
 const pick=(o,ks)=>Object.fromEntries(ks.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 export const boot=async()=>{if(!CONFIG)return role='local';
 const[a,b,c]=await Promise.all([import('./vendor/firebase-app.js'),import('./vendor/firebase-auth.js'),import('./vendor/firebase-firestore-lite.js')]);A=b;F=c;
@@ -106,6 +106,8 @@ if(held){const kid=S.kids.find(x=>x.id===k);if(kid)kid.open={...kid.open,pause:t
 setLinks(links().filter(x=>x.k!==k));const i=S.kids.findIndex(x=>x.id===k);if(i>=0)S.kids.splice(i,1)}else{D.save();return false}}}
 D.save();setRole();return true};
 // The child whose page is open, given by app.js: `on` tells the grown-ups who is playing now.
+// The release this phone runs, for the grown-ups page. 0 when it is not known.
+export let ver=0;export const release=v=>{ver=isFinite(v)?v:0};
 let now='';export const playing=id=>{now=id};
-export const push=async()=>{for(const{f,k}of links()){const kid=S.kids.find(x=>x.id===k);if(!kid)continue;if(k===now&&!document.hidden)kid.on=Date.now();await F.setDoc(ref('families',f,'progress',k),pick(kid,THEIRS)).catch(()=>{})}};
+export const push=async()=>{for(const{f,k}of links()){const kid=S.kids.find(x=>x.id===k);if(!kid)continue;if(k===now&&!document.hidden)kid.on=Date.now();if(ver)kid.ver=ver;await F.setDoc(ref('families',f,'progress',k),pick(kid,THEIRS)).catch(()=>{})}};
 export const sync=async()=>{if(role!=='child')return true;const ok=await pull();if(ok)await push();return ok};

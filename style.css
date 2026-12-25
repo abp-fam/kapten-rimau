@@ -357,3 +357,8 @@ h1{font:400 clamp(32px,9.500vw,46px)/1.05 Lilita,"Baloo 2",sans-serif}.go,.next0
 .withpet{display:flex;align-items:flex-end;justify-content:center;width:min(76vw,34vh,300px)}.withpet svg{height:auto}.withpet svg:first-child{width:66%}.withpet svg+svg{width:42%;margin-left:-8%}
 .wishb{width:100%;text-align:left;color:inherit;font-size:inherit}.wishb.can{background:var(--sun)}.wpic{width:56px;flex:none}.wpic svg{display:block;width:56px;height:56px}.wtxt{flex:1;display:grid;gap:4px}.wishb small{font-weight:400}
 @media (prefers-reduced-motion:reduce){.pet.hop{animation:none}}
+/* A thing the child has just won. */
+.newit{outline:5px solid var(--sun);outline-offset:-2px;animation:newit .6s 6}@keyframes newit{50%{scale:1.14}}.newit:not(.thing)::before{content:"✨";position:absolute;right:2px;top:0;font-size:20px}.closet .newit,.pagex .newit{position:relative}.thing.newit{outline:0;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 8px #ffd23e)}
+@media (prefers-reduced-motion:reduce){.newit{animation:none}}
+.tiers.shelves button{padding:6px 2px;font-size:15px;line-height:1.2}.tiers.shelves{grid-template-columns:repeat(3,minmax(0,1fr))}#moreav{align-self:center}.tav svg{height:64px;width:auto}
+#tprize:has(.tav){flex-wrap:wrap}#tprize .tav+b{font-size:20px}

@@ -10,7 +10,7 @@ import*as Board3 from'./lab.js';
 import*as Board4 from'./teach.js';
 import*as Board5 from'./boards5.js';
 import*as Board6 from'./boards6.js';
-import{ISLES,isNew,wearOf,chests,toChest,boat,boatNo,BOATS,PER,cupOf,purse,wishOf}from'./loot.js';
+import{ISLES,isNew,wearOf,chests,toChest,boat,boatNo,BOATS,PER,cupOf,purse,wishOf,keepAvatar}from'./loot.js';
 import{openChest,treasures,island,sea,arrive,isleName,boatGoal,confetti,fanfare,newCup,smallChest,wonHeart,wishBar}from'./isle.js';
 import{shop as starShop}from'./shop.js';
 import{shown,nowSubs,nextChange,free}from'./turn.js';
@@ -121,7 +121,7 @@ const top0=()=>`<div class="top"><button class="ib" id="back" aria-label="${U('G
 const icon=c=>c.sign?`<b class="sign" style="--n:${Math.max(1,[...c.sign].length)}">${c.sign}</b>`:pic(c.pic);
 // English and Maths have many topics, so these stand in groups that open with a tap. A group with one topic shows the topic itself. What is open stays open until the game is closed or another child plays.
 const unfolded=new Set,groupsOf=(sub,cats)=>(sub==='eng'?GROUPS.map(g=>[g,cats.filter(c=>c.group===g)]):sub==='math'?Object.entries(MATHGROUPS).map(([g,ids])=>[g,cats.filter(c=>ids.split(' ').includes(c.id.replace(/_.*/,'')))]):[]).filter(x=>x[1].length);
-const map=()=>{stop();if(!kid.weak)oldMisses();speakEn(false);G=null;if(!allowed())return;if(tab==='two')return twoPage();if(!kid.open.pick)return home();const at=nowSubs(kid),subs=at.length?at.map(id=>shown(kid).find(s=>s.id===id)):shown(kid);if(!subs.some(s=>s.id===tab))tab=subs[0].id;const ALL=catsOf(tab),CATS=little(kid)&&!free(kid).hard?ALL.filter(c=>earlyOf(c)||basicOpen(kid,c,ALL)):ALL,part=c=>little(kid)&&!earlyDone(kid,c)?earlyOf(c):c,gs=groupsOf(tab,CATS);const item=c=>`<button class="cat" id="c${CATS.indexOf(c)}" data-c="${CATS.indexOf(c)}">${icon(c)}<span><b>${c.name}</b>${c.note}</span>${done(kid,part(c))}/${part(c).levels.length}</button>`;
+const map=()=>{stop();if(!kid.weak)oldMisses();speakEn(false);G=null;keepAvatar(kid);if(!allowed())return;if(tab==='two')return twoPage();if(!kid.open.pick)return home();const at=nowSubs(kid),subs=at.length?at.map(id=>shown(kid).find(s=>s.id===id)):shown(kid);if(!subs.some(s=>s.id===tab))tab=subs[0].id;const ALL=catsOf(tab),CATS=little(kid)&&!free(kid).hard?ALL.filter(c=>earlyOf(c)||basicOpen(kid,c,ALL)):ALL,part=c=>little(kid)&&!earlyDone(kid,c)?earlyOf(c):c,gs=groupsOf(tab,CATS);const item=c=>`<button class="cat" id="c${CATS.indexOf(c)}" data-c="${CATS.indexOf(c)}">${icon(c)}<span><b>${c.name}</b>${c.note}</span>${done(kid,part(c))}/${part(c).levels.length}</button>`;
 draw(`${top0()}${chests(kid)?chestBtn():''}${fixBtn(subs.map(s=>s.id))}
 <div class="tabs" role="group" aria-label="${U('Pilih pelajaran','Choose a subject')}">${[...subs.map(s=>[s.id,subName(s.id),`<b>${s.sign}</b>`])].map(([k,n,i])=>`<button id="tab-${k}" data-tab="${k}" aria-pressed="${k===tab}"><span aria-hidden="true">${i}</span>${n}</button>`).join('')}</div>
 ${gs.map(([id,l],n)=>l.length>1?`<section class="tgrp"><h2><button class="grpb" id="grp${n}" data-g="${id}" aria-expanded="${unfolded.has(tab+id)}" aria-controls="in${n}">${icon(l[0])}<span>${groupName(id)}<small>${l.length} ${U('topik','topics')}</small></span></button></h2><div class="grpin" id="in${n}" ${unfolded.has(tab+id)?'':'hidden'}>${l.map(item).join('')}</div></section>`:item(l[0])).join('')}${CATS.filter(c=>!gs.some(x=>x[1].includes(c))).map(item).join('')}
@@ -149,8 +149,8 @@ const fixBtn=subs=>{const l=fixes(subs);return l.length?`<button class="fixb" id
 const bindFix=subs=>{if($('#fix'))$('#fix').onclick=()=>{const x=fixes(subs)[0];if(!x)return map();const n=revision(x);start(n.c,n.i,n.redo,n.fix)}};
 const chestBtn=()=>`<button class="go chestb" id="chest"><span class="cx1" aria-hidden="true">${smallChest}</span> ${U('Buka peti harta','Open the treasure chest')}${chests(kid)>1?` (${chests(kid)})`:''}</button>`;
 // The places a child can always go to stay at the bottom of the screen, on the home page, the topics and the levels.
-const dock0=()=>`<nav class="nav0" aria-label="${U('Tempat lain','Other places')}">${[['mine','👑',U('Hartaku','Treasures')],['myisle','🏝️',U('Pulauku','My island'),ISLES.some((_,i)=>isNew(kid,i))],['toko','🛒',U('Toko','Shop')],['tab-two','👫',U('2 pemain','2 players')],...(Fam.ready()?[['fam','👨‍👩‍👧‍👦',U('Keluarga','Family')]]:[])].map(([id,e,t,fresh])=>`<button id="${id}" ${fresh?'data-new':''}>${em(e,'')}<span>${t}</span></button>`).join('')}</nav>`;
-const bindPrizes=()=>{if($('#fam'))$('#fam').onclick=Fam.menu;$('#tab-two').onclick=()=>{tab='two';map()};if($('#me0'))$('#me0').onclick=()=>ownPage(kid,BACK,saved=>{map();if(saved)Cloud.sync()});if($('#wish'))$('#wish').onclick=()=>{const w=wishOf(kid);starShop(rewards(),w.t,w.id)};$('#toko').onclick=()=>starShop(rewards());$('#purse').onclick=()=>starShop(rewards());$('#mine').onclick=()=>treasures(rewards());$('#myisle').onclick=()=>island(rewards());if($('#chest'))$('#chest').onclick=()=>openChest(rewards())};
+const dock0=()=>`<nav class="nav0" aria-label="${U('Tempat lain','Other places')}">${[['mine','👑',U('Hartaku','Treasures'),(kid.loot&&kid.loot.fresh||[]).some(x=>!x.startsWith('isle'))],['myisle','🏝️',U('Pulauku','My island'),ISLES.some((_,i)=>isNew(kid,i))||(kid.loot&&kid.loot.fresh||[]).some(x=>x.startsWith('isle'))],['toko','🛒',U('Toko','Shop')],['tab-two','👫',U('2 pemain','2 players')],...(Fam.ready()?[['fam','👨‍👩‍👧‍👦',U('Keluarga','Family')]]:[])].map(([id,e,t,fresh])=>`<button id="${id}" ${fresh?'data-new':''}>${em(e,'')}<span>${t}</span></button>`).join('')}</nav>`;
+const bindPrizes=()=>{if($('#fam'))$('#fam').onclick=Fam.menu;$('#tab-two').onclick=()=>{tab='two';map()};if($('#me0'))$('#me0').onclick=()=>ownPage(kid,BACK,saved=>{map();if(saved)Cloud.sync()},()=>starShop(rewards(),'av'));if($('#wish'))$('#wish').onclick=()=>{const w=wishOf(kid);starShop(rewards(),kid.loot.wish[0],w.id)};$('#toko').onclick=()=>starShop(rewards());$('#purse').onclick=()=>starShop(rewards());$('#mine').onclick=()=>treasures(rewards());$('#myisle').onclick=()=>island(rewards());if($('#chest'))$('#chest').onclick=()=>openChest(rewards())};
 const homeKey=()=>JSON.stringify([Fam.ready(),kid.id,kid.name,kid.fur,S.set.looks,nowSubs(kid),kid.open,D.hearts(kid)]);
 // Keep up with the clock and with what the grown-up changed. A level that has started may be finished first, except when the game is paused.
 const keepUp=()=>{if(!kid)return;if(kid.open.pause){if(!$('#pausedp'))paused()}else if($('#pausedp')||!G&&($('.next0,.tabs')&&app.dataset.home!==homeKey()))map()};
@@ -373,10 +373,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();if(
 D.loadVoices();
 draw(`<h1>Kapten Rimau</h1><div class="big">${captain()}</div><p id="load">${U('Sebentar, ya…','Loading…')}</p>`);
 steady(()=>kid);
+// Which release this phone runs: the name of its saved files (V in sw.js). The grown-ups page shows it.
+if(window.caches)caches.keys().then(k=>{Cloud.release(Math.min(...k.map(x=>+(/^tiger-(\d+)$/.exec(x)||[])[1]).filter(Boolean)))}).catch(()=>{});
 // A new release: the phone or computer fetches it by itself, and the page opens again as soon as nobody is in a level or typing.
 const keepNew=()=>{const sw=navigator.serviceWorker,had=sw.controller;let fresh=false;const swapIn=()=>{if(fresh&&!$('.ghead')&&!G&&!mate&&!busy&&!$('form,.chest,select:focus,textarea,#tg'))location.reload()};
 sw.addEventListener('controllerchange',()=>{if(had)fresh=true;swapIn()});setInterval(swapIn,5e3);
-sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const look=()=>{if(!document.hidden&&r)r.update().catch(()=>{})};document.addEventListener('visibilitychange',look);setInterval(look,36e5)}).catch(()=>{})};
+sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const look=()=>{if(!document.hidden&&r)r.update().catch(()=>{})};document.addEventListener('visibilitychange',look);setInterval(look,9e5)}).catch(()=>{})};
 Cloud.boot().then(r=>{D.keep.on=r!=='parent';who();if(r==='child')swap();famOn()}).catch(()=>{if(S.kids.length&&Cloud.links().length){who()}else $('#load').textContent=U('Permainan belum bisa dibuka. Periksa internet, lalu buka lagi.','The game could not start. Check the internet and open it again.')});
 if('serviceWorker'in navigator&&window.isSecureContext&&!/claude/.test(location.hostname))keepNew();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
