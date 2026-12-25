@@ -10,6 +10,7 @@ import{em}from'./signs.js';
 import{lessons5}from'./newmath.js';
 import{bundle}from'./tens.js';
 import{column}from'./columns.js';
+import{ten,grow,card as times,check,story}from'./methods.js';
 const T=(id,en)=>lang()==='id:'?id:en;
 const plain=x=>String(x).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]*>/g,' ').replace(/&\w+;/g,' ').replace(/\s+/g,' ').trim();
 const esc=x=>String(x).replace(/"/g,'&quot;');
@@ -24,10 +25,11 @@ const then=(text,id,en,goal)=>({text,say:T(id,en),goal,tip:''});
 const guide=(rods,...steps)=>({t:'beads',L:lang(),rods,start:0,steps,guide:1,live:1,miss:'Sempoa'});
 const pairs=k=>`<div class="pairs">${Array.from({length:k/2|0},(_,i)=>`<b>${i+1} + ${k-i-1}</b>`).join('')}</div>`;
 const SAY={
+plus_mt:()=>[ten('+',9,4,1)],minus_mt:()=>[ten('−',13,8,1)],minus_ck:()=>[check(36,17,19,1)],times_g1:()=>[grow(2,1,3,1)],times_g2:()=>[grow(3,1,3,1)],times_g3:()=>[grow(6,1,3,1)],times_d1:()=>[times(3,2,0,1)],times_d2:()=>[times(3,6,0,1)],word_s0:()=>[story('join',5,3,0,['+','−'],1)],word_s1:()=>[story('each',3,4,1,['+','−','×','÷'],1)],
 plus_t1:()=>[bundle('+',27,5,1)],plus_c1:()=>[column('+',27,5,1)],plus6:()=>[column('+',38,24,1)],plus7:()=>[column('+',256,178,1)],minus_t1:()=>[bundle('−',32,5,1)],minus_c1:()=>[column('−',32,5,1)],minus6:()=>[column('−',53,27,1)],
 times_t1:()=>[bundle('×',3,14,1)],times_2x1:()=>[column('×',14,3,1)],times_3x1:()=>[column('×',126,3,1)],divide_t1:()=>[bundle('÷',42,3,1)],divide_2:()=>[column('÷',42,3,1)],divide_3:()=>[column('÷',435,3,1)],
-plus0:()=>[tryIt('+',2,2)],plus1:()=>[tryIt('+',4,3)],plus2:()=>[tryIt('+',5,3)],plus_ten:()=>[tryIt('+',7,3)],plus3:()=>[tryIt('+',9,3)],
-minus0:()=>[tryIt('−',4,1)],minus1:()=>[tryIt('−',7,3)],minus2:()=>[tryIt('−',8,3)],minus3:()=>[tryIt('−',12,4)],
+plus0:()=>[tryIt('+',2,2)],plus1:()=>[tryIt('+',4,3)],plus2:()=>[tryIt('+',5,3)],plus_ten:()=>[tryIt('+',7,3)],plus3:()=>[ten('+',9,3,1)],
+minus0:()=>[tryIt('−',4,1)],minus1:()=>[tryIt('−',7,3)],minus2:()=>[tryIt('−',8,3)],minus3:()=>[ten('−',12,4,1)],
 times0:()=>[tryIt('×',3,2)],times_rep:()=>[tryIt('×',3,4)],times1:()=>[tryIt('×',2,5)],times2:()=>[tryIt('×',5,2)],
 divide0:()=>[plates(6,3,1)],divide1:()=>[plates(8,2,1)],divide2:()=>[plates(10,5,1)],divide3:()=>[plates(12,4,1)],divide_rest:()=>[plates(7,2,1)],
 sempoa_1:()=>[bead([0],1,'Ini sempoa. Manik yang menempel di palang tengah dihitung. Sekarang belum ada, jadi nol.','This is a sempoa. Beads that touch the middle bar count. None do now, so it is zero.'),bead([1,2,3,4],1,'Setiap manik merah bernilai 1. Dorong ke atas: satu, dua, tiga, empat.','Each red bead is worth 1. Push them up: one, two, three, four.'),guide(1,put(3))],
@@ -123,7 +125,7 @@ const first=qs.find(q=>q.t!=='num'&&FROM[q.t]),num=qs.filter(q=>q.t==='num');
 if(num.length&&num.every(q=>q.fact)){const out=[...own];for(let i=0;i<num.length;i+=3){const p=num.slice(i,i+3);out.push(...p.map(example),...[...p].sort(()=>Math.random()-.5))}return out}
 if(num.length&&num[0].two){const g=num[0].two;return[...own,{t:'teach',text:g.ask,art:groups(g.names.map(n=>[n,some(num.filter(q=>q.a===n),2).map(q=>tag(plain(q.item),plain(q.item),'wide')).join('')])),say:g.names.flatMap(n=>[n,...some(num.filter(q=>q.a===n),2).map(q=>plain(q.item))])},...qs]}
 if(first)return[...own,...FROM[first.t](first,qs),...qs];
-if(own.some(x=>x.t==='beads')||!num.length)return[...own,...qs];
+if(own.some(x=>/beads|grow/.test(x.t))||!num.length)return[...own,...qs];
 const seen=new Set(num.map(q=>q.ask+q.a)),ex=[];for(let i=0;i<6&&ex.length<2;i++)for(const q of again())if(q.t==='num'&&ex.length<2&&!seen.has(q.ask+q.a)&&!ex.some(x=>x.ask===q.ask)){ex.push(q);seen.add(q.ask+q.a)}
 if(!ex.length)ex.push(num[0]);return[...own,...(/^sempoa/.test(k)?[]:ex.map(example)),...qs]};
 // ---- The card on the screen ----
