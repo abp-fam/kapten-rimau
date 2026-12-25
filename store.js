@@ -5,7 +5,7 @@ export const S={pin:'',set:{hearts:5,wait:10,lang:'id',menu:'id'},kids:[]};
 export const keep={on:true};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.kids)&&o.set)Object.assign(S,o)}catch(e){}
 // Nobody has more than MOST hearts: not by the grown-up's setting, and not by winning them. A heart won above that turns into SWAP stars.
-export const MOST=9,SWAP=5;
+export const MOST=5,SWAP=5;
 export const capSet=()=>{S.set.hearts=Math.min(MOST,S.set.hearts)};capSet();
 export const save=()=>{if(keep.on)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 export const reset=()=>{Object.assign(S,{pin:'',set:Object.assign(S.set,{hearts:5,wait:10,lang:'id',menu:'id',looks:true,local:false})});S.kids.length=0;save()};

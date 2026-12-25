@@ -61,11 +61,15 @@ const card=m=>({name:m.k.name,fur:m.k.fur,wear:wearOf(m.k),boat:m.old?6:boatNo(m
 const ship=(p,up)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${boat(Math.max(0,Math.min(6,p.boat|0)),{fur:+p.fur||0,loot:{wear:p.wear||{}}},up)}</svg>`;
 // ---- Open or join ----
 let joining=false,pend=null;
+// Without internet the database keeps trying for a long time. After 12 seconds the child gets an answer.
+const soon=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('slow')),12e3))]);
 const enter=async(g,only)=>{paint=null;if(joining||!ref)return;me=only?null:player();if(!only&&!me)return;joining=true;ringOff();const id=crypto.randomUUID();
-try{const at=await F.runTransaction(db,async t=>{const s=await t.get(ref),r=s.exists()?s.data():null;if(r&&fresh(r)){if(r.state==='go'&&!(me&&r.p[me.id]&&!r.p[me.id].out))return'busy';if(r.state==='open'&&me){if(!r.p[me.id]&&Object.keys(r.p).length>=MAXP)return'full';t.update(ref,{[`p.${me.id}`]:card(me)})}return'in:'+r.id}
-t.set(ref,{id,g,by:me?me.id:'h'+uid,who:me?me.k.name:'',fur:me?me.k.fur:0,at:F.serverTimestamp(),state:'open',p:me?{[me.id]:card(me)}:{}});return'in:'+id});
+try{const at=await soon(F.runTransaction(db,async t=>{const s=await t.get(ref),r=s.exists()?s.data():null;if(r&&fresh(r)){if(r.state==='go'&&!(me&&r.p[me.id]&&!r.p[me.id].out))return'busy';if(r.state==='open'&&me){if(!r.p[me.id]&&Object.keys(r.p).length>=MAXP)return'full';t.update(ref,{[`p.${me.id}`]:card(me)})}return'in:'+r.id}
+t.set(ref,{id,g,by:me?me.id:'h'+uid,who:me?me.k.name:'',fur:me?me.k.fur:0,at:F.serverTimestamp(),state:'open',p:me?{[me.id]:card(me)}:{}});return'in:'+id}));
 joining=false;if(at.slice(0,3)!=='in:'){me=null;note(at==='full'?U('Kapalnya sudah penuh.','All boats are taken.'):U('Mereka sedang bermain. Tunggu sebentar, ya.','They are playing now. Wait a moment.'));return}
 watching=!me;pend=at.slice(3);if(room)heard()}catch(e){joining=false;note(U('Tidak ada internet. Coba lagi nanti.','No internet. Try again later.'))}};
+// Shown while the phone joins, so that nobody looks at a level that has already stopped.
+const waitPage=()=>{draw(`<h1>${U('Sebentar, ya…','One moment…')}</h1><div class="big">${cub(0,{head:'captain'})}</div><p id="tnote" class="big1" aria-live="polite"></p><div class="row"><button class="go alt" id="whome">${em('🏠',U('Beranda','Home'))}</button></div>`);$('#whome').onclick=()=>host.map()};
 const note=t=>{const n=$('#tnote');if(n)n.textContent=t;play(U('id:','')+t)};
 let watching=false,view=null;
 const inside=()=>!!room&&(watching||!!me&&!!room.p[me.id]&&!room.p[me.id].out);
@@ -85,7 +89,7 @@ if(!open&&!again||host.resting()||Cloud.role==='parent'&&!document.querySelector
 const d=document.createElement('div'),g=room.g,who=room.who||U('Ayah atau Ibu','A parent');d.id='ring';d.setAttribute('role','alertdialog');d.setAttribute('aria-label',U('Ajakan bermain','An invitation to play'));
 d.innerHTML=`<span class="rface">${cub(+room.fur||0,room.p[room.by]?.wear)}</span><span class="rtxt"><b>${esc(who)}</b>${T(g,2)}!</span><button class="go" id="rin" aria-label="${U('Ikut','Join')}">${em((TXT[g]||TXT.race)[0],U('Ikut','Join'))}</button><button class="ib" id="rno" aria-label="${U('Tidak sekarang','Not now')}">${X}</button>`;document.body.append(d);
 navigator.vibrate?.([200,100,200]);beep(659,784,659,784,1047);if(!host.level()&&!host.quiet())setTimeout(()=>{if(d.isConnected)say(`${who} ${(TXT[g]||TXT.race)[2][0]}! Ketuk tombol merah untuk ikut.`,`${who} ${(TXT[g]||TXT.race)[2][1]}! Tap the red button to join.`)},900);
-d.querySelector('#rno').onclick=ringOff;d.querySelector('#rin').onclick=()=>{if(!player()){ringOff();return askName(()=>enter(room.g))}host.leaveLevel();enter(room.g)};
+d.querySelector('#rno').onclick=ringOff;d.querySelector('#rin').onclick=()=>{if(!player()){ringOff();return askName(()=>enter(room.g))}host.leaveLevel();waitPage();enter(room.g)};
 setTimeout(()=>{if(d.isConnected)d.remove()},6e4)};
 // ---- Choose a game ----
 export const menu=w=>{w=w===true;paint=null;draw(`<div class="top"><button class="ib" id="back" aria-label="${U('Kembali','Back')}"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#12343b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 style="flex:1">${U('Main bersama keluarga','Play with the family')}</h2><button class="ib red" id="help" aria-label="${U('Dengar','Listen')}">${spk}</button></div>${pickTwo()}<p id="tnote" aria-live="polite"></p>`);
