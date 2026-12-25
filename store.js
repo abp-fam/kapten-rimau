@@ -23,7 +23,7 @@ export const ownLook=k=>{const l=k.look;if(l&&l.name&&l.at>(k.lookAt||0)){k.name
 export const settled=k=>{k.lookAt=Math.max(Date.now(),((k.look||{}).at||0)+1)};
 export const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tiger-cub:'+t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Hearts: one comes back every S.set.wait minutes.
-// Hearts won as a prize may go above the family's setting, up to MOST. Those do not come back by waiting. Returns 'heart', or 'stars' when the heart became stars.
+// The only prize with a heart is every second treasure chest (isle.js). Hearts won there may go above the family's setting, up to MOST. Those do not come back by waiting. Returns 'heart', or 'stars' when the heart became stars.
 export const winHeart=k=>{const h=hearts(k);if(h>=MOST){k.stars+=SWAP;save();return'stars'}k.hearts=h+1;if(k.hearts>=S.set.hearts)k.at=0;save();return'heart'};
 // Fill the hearts, without taking away any that were won.
 export const fillHearts=k=>{k.hearts=Math.max(hearts(k),S.set.hearts);k.at=0};
