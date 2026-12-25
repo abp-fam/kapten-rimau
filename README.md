@@ -47,6 +47,8 @@ The speaking game uses the browser's speech recognition (`speak.js`). Chrome sen
 - `facts.js` holds the name and one sentence about each treasure, in English and Indonesian. The timed boards in `play.js` give a minute to think (`THINK`).
 - Each topic is a list of skills. `build` in `app.js` spreads them over 50 levels. Results are saved by skill, so add new skills to the end of a list and never rename a saved name.
 - After any change, raise the version (`V`) in `sw.js` so installed phones fetch it.
+- Children who may choose see the English and Maths topics in groups that open with a tap: `group` of each English topic with `GROUPS`, and `MATHGROUPS` for Maths, in `lessons.js`. Indonesian names of the groups are in `names.js`.
+- The grown-ups page (`admin.js`) opens with `list`: the children, playing together, and what holds for all children. A tap on a child opens `profile`, with everything about that one child.
 - To run it on a computer: `python3 -m http.server` in this folder.
 
 ## Credits

@@ -1,5 +1,5 @@
 import{P,svg,star,spk,heart,ear,cub,captain,whole}from'./art.js';
-import{WORD,NUM,FOOD,CATS as TOPICS,MATHS,TECH,CIVIC,ARTS,ARAB,JAWA,FIKIH,PAI,SUBS,STROKES,GROUPS}from'./lessons.js';
+import{WORD,NUM,FOOD,CATS as TOPICS,MATHS,TECH,CIVIC,ARTS,ARAB,JAWA,FIKIH,PAI,SUBS,STROKES,GROUPS,MATHGROUPS}from'./lessons.js';
 import{BAND}from'./bands.js';
 import'./upper.js';
 import{guide as U,MATH,mname,lang,words,round,PACKS,speakEn,PAIR}from'./quiz.js';
@@ -74,7 +74,7 @@ const stop=()=>{first('');run++;busy=false;mate=null;app.classList.remove('duo')
 const stat=()=>`<div class="stat"><span aria-label="${D.hearts(kid)} ${U('hati','hearts')}">${Array.from({length:Math.max(S.set.hearts,kid.hearts)},(_,i)=>heart(i<kid.hearts)).join('')}</span><span>${star} ${kid.stars}</span></div>`;
 // ---- Who is playing ----
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=$('#inst');if(b)b.hidden=false});
-export const who=()=>{stop();speakEn(false);kid=G=null;if(Cloud.role==='parent')return parentHome();if(Cloud.role==='none'||Cloud.role==='child'&&!S.kids.length)return setup();if(Cloud.role==='local'&&(!S.pin||!S.kids.length))return setup();
+export const who=()=>{stop();speakEn(false);kid=G=null;unfolded.clear();if(Cloud.role==='parent')return parentHome();if(Cloud.role==='none'||Cloud.role==='child'&&!S.kids.length)return setup();if(Cloud.role==='local'&&(!S.pin||!S.kids.length))return setup();
 draw(`<h1>Kapten Rimau</h1><div class="big">${captain()}</div><h2>${em('👋',U('Siapa yang main?','Who is playing?'))}</h2>
 ${S.kids.map((k,i)=>`<button class="cat" id="k${i}" data-k="${i}">${cub(k.fur,wearOf(k))}<span><b>${esc(k.name)}</b></span>${star} ${k.stars}</button>`).join('')}
 <div class="row" style="margin-top:auto"><button class="sm" id="inst" ${ask?'':'hidden'}>${U('Pasang di HP ini','Install on this phone')}</button>${Cloud.role==='child'?'':`<button class="sm" id="adm">${U('Orang tua','Grown-ups')}</button>`}</div>`);
@@ -113,11 +113,14 @@ const rest=can.filter(x=>x!==now),pool=rest.length?rest:can,[c,i]=pool.reduce((x
 const planned=c=>{const p=subject(kid,c.sub||'eng');if(p.c!==c.id){p.c=c.id;p.n=0}p.n++;p.last[c.id]=++p.at};
 const top0=()=>`<div class="top"><button class="ib" id="back" aria-label="${U('Ganti pemain','Change player')}">${BACK}</button>${mayLook()?`<button class="mebtn" id="me0" aria-label="${U('Ubah nama dan avatar','Change name and avatar')}: ${esc(kid.name)}"><span class="mepic">${cub(kid.fur,wearOf(kid))}</span><b>${esc(kid.name)}</b><i aria-hidden="true">✏️</i></button>`:`<h2 style="flex:1;text-align:left">${esc(kid.name)}</h2>${kid.open.pick?`<div style="width:64px">${cub(kid.fur,wearOf(kid))}</div>`:''}`}<button class="ib red" id="help" aria-label="${U('Dengar','Listen')}">${spk}</button></div>${stat()}`;
 const icon=c=>c.sign?`<b class="sign" style="--n:${Math.max(1,[...c.sign].length)}">${c.sign}</b>`:pic(c.pic);
-const map=()=>{stop();speakEn(false);G=null;if(!allowed())return;if(tab==='two')return twoPage();if(!kid.open.pick)return home();const at=nowSubs(kid),subs=at.length?at.map(id=>shown(kid).find(s=>s.id===id)):shown(kid);if(!subs.some(s=>s.id===tab))tab=subs[0].id;const ALL=catsOf(tab),CATS=little(kid)&&!free(kid).hard?ALL.filter(c=>earlyOf(c)||basicOpen(kid,c,ALL)):ALL,part=c=>little(kid)&&!earlyDone(kid,c)?earlyOf(c):c; const item=(c,i)=>`<button class="cat" id="c${i}" data-c="${i}">${icon(c)}<span><b>${c.name}</b>${c.note}</span>${done(kid,part(c))}/${part(c).levels.length}</button>`;
+// English and Maths have many topics, so these stand in groups that open with a tap. A group with one topic shows the topic itself. What is open stays open until the game is closed or another child plays.
+const unfolded=new Set,groupsOf=(sub,cats)=>(sub==='eng'?GROUPS.map(g=>[g,cats.filter(c=>c.group===g)]):sub==='math'?Object.entries(MATHGROUPS).map(([g,ids])=>[g,cats.filter(c=>ids.split(' ').includes(c.id.replace(/_.*/,'')))]):[]).filter(x=>x[1].length);
+const map=()=>{stop();speakEn(false);G=null;if(!allowed())return;if(tab==='two')return twoPage();if(!kid.open.pick)return home();const at=nowSubs(kid),subs=at.length?at.map(id=>shown(kid).find(s=>s.id===id)):shown(kid);if(!subs.some(s=>s.id===tab))tab=subs[0].id;const ALL=catsOf(tab),CATS=little(kid)&&!free(kid).hard?ALL.filter(c=>earlyOf(c)||basicOpen(kid,c,ALL)):ALL,part=c=>little(kid)&&!earlyDone(kid,c)?earlyOf(c):c,gs=groupsOf(tab,CATS);const item=c=>`<button class="cat" id="c${CATS.indexOf(c)}" data-c="${CATS.indexOf(c)}">${icon(c)}<span><b>${c.name}</b>${c.note}</span>${done(kid,part(c))}/${part(c).levels.length}</button>`;
 draw(`${top0()}${chests(kid)?chestBtn():''}
 <div class="tabs" role="group" aria-label="${U('Pilih pelajaran','Choose a subject')}">${[...subs.map(s=>[s.id,subName(s.id),`<b>${s.sign}</b>`])].map(([k,n,i])=>`<button id="tab-${k}" data-tab="${k}" aria-pressed="${k===tab}"><span aria-hidden="true">${i}</span>${n}</button>`).join('')}</div>
-${tab!=='eng'?CATS.map(item).join(''):GROUPS.filter(g=>CATS.some(c=>c.group===g)).map(g=>`<h2 class="grp0">${groupName(g)}</h2>${CATS.map((c,i)=>c.group===g?item(c,i):'').join('')}`).join('')}
-${dock0()}`);bindPrizes();app.dataset.home=homeKey();greet(U('Ketuk permainan yang kamu mau.','Tap the game you want.'));
+${gs.map(([id,l],n)=>l.length>1?`<section class="tgrp"><h2><button class="grpb" id="grp${n}" data-g="${id}" aria-expanded="${unfolded.has(tab+id)}" aria-controls="in${n}">${icon(l[0])}<span>${groupName(id)}<small>${l.length} ${U('topik','topics')}</small></span></button></h2><div class="grpin" id="in${n}" ${unfolded.has(tab+id)?'':'hidden'}>${l.map(item).join('')}</div></section>`:item(l[0])).join('')}${CATS.filter(c=>!gs.some(x=>x[1].includes(c))).map(item).join('')}
+${dock0()}`);bindPrizes();app.dataset.home=homeKey();greet(gs.length?U('Ketuk satu kelompok, lalu pilih permainannya.','Tap a group, then pick a game.'):U('Ketuk permainan yang kamu mau.','Tap the game you want.'));
+$$('[data-g]').forEach(b=>b.onclick=()=>{const id=tab+b.dataset.g,on=!unfolded.has(id);if(on)unfolded.add(id);else unfolded.delete(id);b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on;if(on)play(uiLang()+groupName(b.dataset.g))});
 $('#back').onclick=who;$$('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;map();if(tab!=='two')play(uiLang()+subName(tab))});$$('[data-c]').forEach(b=>b.onclick=()=>levels(CATS[+b.dataset.c]))};
 // The child's own page: the subject of this moment, or a choice when the grown-up allows it.
 const clockT=d=>d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'});

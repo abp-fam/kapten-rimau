@@ -7,7 +7,7 @@ gram:'Tata bahasa|Pilih kata yang tepat',listen:'Menyimak|Bunyi, rima, dan petun
 shop:'Daftar belanja|Baca dan cocokkan',sent:'Kalimat|Urutkan kata-katanya',match:'Kartu ingatan|Cari pasangannya',jumble:'Kata acak|Susun hurufnya',join:'Cari pasangan|Hubungkan yang cocok',fill:'Isi yang kosong|Cari huruf dan kata yang hilang',xword:'Teka-teki silang|Gambar adalah petunjuknya',
 emaze:'Labirin huruf|Ikuti hurufnya sampai keluar',mole:'Pukul tikus|Pukul kata yang benar',basket:'Keranjang kata|Tangkap kata yang benar',sorts:'Mengelompokkan|Masukkan ke kelompoknya',piano:'Piano ajaib|Mainkan kata berurutan',kitchen:'Dapur|Baca resep, lalu memasak',rocketE:'Roket|Terbang ke jawaban yang benar',
 tower:'Menara|Susun berurutan',pop:'Pecahkan balon|Pecahkan yang benar',home:'Mingguku dan rumahku|Hari, ruangan, pakaian, dan waktu luang',canlet:'Kamu bisa? Ayo!|Yang bisa kita lakukan, dan mengajak teman'};
-const GROUP={'Learn to read':'Belajar membaca','Sounds and letters':'Bunyi dan huruf',Words:'Kata','Stories and sentences':'Cerita dan kalimat','Numbers in English':'Angka dalam bahasa Inggris',Games:'Permainan'};
+const GROUP={'Learn to read':'Belajar membaca','Sounds and letters':'Bunyi dan huruf',Words:'Kata','Stories and sentences':'Cerita dan kalimat','Numbers in English':'Angka dalam bahasa Inggris',Games:'Permainan','Reading in Indonesian':'Membaca bahasa Indonesia',Numbers:'Bilangan','Plus, minus, times, divide':'Tambah, kurang, kali, bagi','Shapes, time and measuring':'Bangun, waktu, dan ukuran','Number games':'Permainan angka'};
 // English = Indonesian, one level name on each line.
 const LEVEL=new Map(`
 Hello! How are you?=Halo! Apa kabar?

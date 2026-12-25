@@ -81,6 +81,8 @@ export const CATS=[
 {id:'home',group:'Words',name:'My week and my home',note:'Days, rooms, clothes and free time',pic:'house',levels:year2},
 {id:'canlet',group:'Stories and sentences',name:'Can you? Let’s go!',note:'What we can do, and inviting friends',pic:'kite',levels:canlet}];
 export const GROUPS=['Learn to read','Sounds and letters','Words','Stories and sentences','Numbers in English','Games'];
+// The groups of the Maths topics. A topic that is in no group shows below them.
+export const MATHGROUPS={'Reading in Indonesian':'baca kata',Numbers:'count value frac pattern','Plus, minus, times, divide':'plus minus times divide word',Sempoa:'sempoa kilat','Shapes, time and measuring':'shape time money measure data','Number games':'sepuluh lompat timbang gerbang rangka cross',Games:'tikus bola klas dapur roket menara nada jig maze'};
 for(const c of CATS)if(MORE[c.id])c.levels.push(...MORE[c.id]);
 export const MATHS=[
 {id:'count',name:'Numbers',id_name:'Bilangan',sign:'123'},{id:'baca',name:'Reading Indonesian',id_name:'Membaca',sign:'ba'},{id:'kata',name:'Indonesian words and sentences',id_name:'Kata dan kalimat',sign:'kata',only:'id'},{id:'value',name:'Place value',id_name:'Nilai tempat',sign:'10'},
