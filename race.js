@@ -1,5 +1,5 @@
 // The rules of playing together, without any screen or database, so that they can be tested by themselves.
-// A player is {name, fur, wear, boat, n: right answers, far: answers needed to arrive, ms: time since the start, end: time of arrival or 0, out, old: a grown-up, hb: a counter that shows the phone is still there, c: coins, b: extra tickles}.
+// A player is {name, fur, wear, boat, n: right answers, far: answers needed to arrive, ms: time since the start, end: time of arrival or 0, sk: when a grown-up stopped early, after somebody else had won, or 0, out, old: a grown-up, hb: a counter that shows the phone is still there, c: coins, b: extra tickles}.
 export const LIMIT=180000,AWAY=45000,MAXP=6;
 // How many right answers a player needs. Someone who is quick in earlier races sails further, so that all arrive at about the same time.
 // pace = {s: seconds per right answer, best: most right answers per minute}. adj is what the grown-up chose: -1 shorter, 1 longer.
@@ -28,7 +28,7 @@ export const rope=(id,ps)=>{const s=sides(id,ps),v=[0,1].map(t=>{const l=Object.
 // The order after collecting coins.
 export const rich=ps=>Object.entries(ps).filter(([,p])=>!p.out).sort(([a,p],[b,q])=>(q.c||0)-(p.c||0)||(a<b?-1:1)).map(x=>x[0]);
 // Is it over? gone marks players whose phone has been silent for a while. ms is the time since the start on this phone.
-export const over=(g,ps,ms,id='')=>{const here=Object.values(ps).filter(p=>!p.out&&!p.gone);if(!here.length)return true;if(g==='team')return crew(ps)>=1;if(g==='boss')return boss(ps)>=1||ms>=GAMES.boss.time;if(g==='tug')return Math.abs(rope(id,ps))>=1||ms>=GAMES.tug.time;if(g==='coins')return ms>=GAMES.coins.time+12000||ms>=GAMES.coins.time&&here.every(p=>p.end);return ms>=LIMIT||here.every(p=>p.end)};
+export const over=(g,ps,ms,id='')=>{const here=Object.values(ps).filter(p=>!p.out&&!p.gone);if(!here.length)return true;if(g==='team')return crew(ps)>=1;if(g==='boss')return boss(ps)>=1||ms>=GAMES.boss.time;if(g==='tug')return Math.abs(rope(id,ps))>=1||ms>=GAMES.tug.time;if(g==='coins')return ms>=GAMES.coins.time+12000||ms>=GAMES.coins.time&&here.every(p=>p.end);return ms>=LIMIT||here.every(p=>p.end||p.sk)};
 // ---- The leaderboard and the prizes that add up ----
 // Points for the leaderboard: by place, or the same for everybody who worked together.
 export const POINTS=[1,5,3,2],JOINT=3,WON=4;
