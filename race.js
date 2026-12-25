@@ -1,5 +1,6 @@
 // The rules of playing together, without any screen or database, so that they can be tested by themselves.
 // A player is {name, fur, wear, boat, n: right answers, far: answers needed to arrive, ms: time since the start, end: time of arrival or 0, sk: when a grown-up stopped early, after somebody else had won, or 0, out, old: a grown-up, hb: a counter that shows the phone is still there, c: coins, b: extra tickles, pos: the square in snakes and ladders}.
+import{arrived3}from'./tables.js';
 export const LIMIT=180000,AWAY=45000,MAXP=6;
 // How many right answers a player needs. Someone who is quick in earlier races sails further, so that all arrive at about the same time.
 // pace = {s: seconds per right answer, best: most right answers per minute}. adj is what the grown-up chose: -1 shorter, 1 longer.
@@ -15,7 +16,8 @@ export const STARS=[3,15,10,6],TEAM=10;
 // The team boat: every right answer brings it nearer. Players who left are not needed any more, but what they did still counts.
 export const crew=(ps,far=1)=>{const all=Object.values(ps),n=Math.max(1,all.filter(p=>!p.out&&!p.gone).length);return Math.min(1,all.reduce((s,p)=>s+(p.n+(p.b||0))/p.far,0)/n/far)};
 // ---- The games. together: everybody wins or nobody. time: the game stops by itself after this many milliseconds. ----
-export const GAMES={race:{},team:{together:true},boss:{together:true,time:150000},coins:{time:90000},tug:{time:120000},ladder:{time:600000}};
+const HOUR=3600000;
+export const GAMES={race:{},team:{together:true},boss:{together:true,time:150000},coins:{time:90000},tug:{time:120000},ladder:{time:HOUR/2},ludo:{time:HOUR},trade:{time:HOUR},goose:{time:HOUR/2},trail:{together:true,time:HOUR},congklak:{time:HOUR}};
 // Tickling the octopus takes a little more than the way of the team boat, and two answers close together count double.
 export const BOSS=1.25,PAIR=4000,boss=ps=>crew(ps,BOSS);
 // Collecting coins: who needs fewer answers in a race gets more for each one. Every fifth right answer in a row is golden and counts three times.
@@ -41,7 +43,7 @@ export const slowest=(ps,id)=>{const l=Object.entries(ps).filter(([i,p])=>i!==id
 // The order on the board: who arrived, then who stands highest.
 export const climb=ps=>Object.entries(ps).filter(([,p])=>!p.out).sort(([a,p],[b,q])=>!!q.end-!!p.end||(p.end&&q.end?p.end-q.end:(q.pos||0)-(p.pos||0))||(a<b?-1:1)).map(x=>x[0]);
 // Is it over? gone marks players whose phone has been silent for a while. ms is the time since the start on this phone.
-export const over=(g,ps,ms,id='')=>{const here=Object.values(ps).filter(p=>!p.out&&!p.gone);if(!here.length)return true;if(g==='team')return crew(ps)>=1;if(g==='boss')return boss(ps)>=1||ms>=GAMES.boss.time;if(g==='tug')return Math.abs(rope(id,ps))>=1||ms>=GAMES.tug.time;if(g==='ladder')return here.some(p=>p.end)||ms>=GAMES.ladder.time;if(g==='coins')return ms>=GAMES.coins.time+12000||ms>=GAMES.coins.time&&here.every(p=>p.end);return ms>=LIMIT||here.every(p=>p.end||p.sk)};
+export const over=(g,ps,ms,id='')=>{const here=Object.values(ps).filter(p=>!p.out&&!p.gone);if(!here.length)return true;if(g==='team')return crew(ps)>=1;if(g==='boss')return boss(ps)>=1||ms>=GAMES.boss.time;if(g==='tug')return Math.abs(rope(id,ps))>=1||ms>=GAMES.tug.time;if(g==='ladder')return arrived3(Object.values(ps).filter(p=>p.end&&!p.out).length,here.filter(p=>!p.end).length)||ms>=GAMES.ladder.time;if(g==='coins')return ms>=GAMES.coins.time+12000||ms>=GAMES.coins.time&&here.every(p=>p.end);return ms>=LIMIT||here.every(p=>p.end||p.sk)};
 // ---- The leaderboard and the prizes that add up ----
 // Points for the leaderboard: by place, or the same for everybody who worked together.
 export const POINTS=[1,5,3,2],JOINT=3,WON=4;
