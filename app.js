@@ -12,6 +12,7 @@ import*as Board4 from'./teach.js';
 import*as Board5 from'./boards5.js';
 import*as Board6 from'./boards6.js';
 import*as Board7 from'./boards7.js';
+import{grownQuestion}from'./grown.js';
 import{bundle}from'./boards8.js';
 import{column}from'./boards9.js';
 import*as Board10 from'./boards10.js';
@@ -172,23 +173,14 @@ setInterval(()=>{if(!document.hidden)famOn()},5e3);
 const START=[[['count',0,1,2],['plus',0,1],['letters',0,1],['words',1,2]],[['plus',5,6,7],['minus',4,5,6],['times',1,2,3]],[['times',4,5,6,7],['divide',2,3,4]]],pools={};
 // Topics without short questions.
 const LONG=/^(sempoa|kilat|jig|cross|maze|story|kapten|paint)$/;
-// reads: a grown-up also gets questions to read, but no long passages.
-const textOf=q=>q.ask.replace(/<svg[^]*<\/svg>/g,'').replace(/<[^>]+>/g,''),short=(c,s,reads)=>noTeach(quizOf(c,s)).map(q=>q.flat||q).filter(q=>/^(num|find|pick)$/.test(q.t)&&(q.t!=='num'||q.o.length>1&&q.o.length<5&&(reads?!/psg|textp/.test(q.ask)&&textOf(q).length<130:!/class="read/.test(q.ask))));
+const short=(c,s)=>noTeach(quizOf(c,s)).map(q=>q.flat||q).filter(q=>/^(num|find|pick)$/.test(q.t)&&(q.t!=='num'||q.o.length>1&&q.o.length<5&&!/class="read/.test(q.ask)));
 const oneOf=q=>{const o=mix(q.o);if(q.t==='find')return{t:'find',ask:ear,o,a:q.w,say:[q.w],hear:1};if(q.t==='pick')return{t:'pick',ask:svg(P[WORD[q.c]]),o,a:q.c,say:['/'+q.c,say2(WORD[q.c]),'/'+q.c],hear:1};
 return{...q,o,say:Array.isArray(q.say)?q.say:[lang()+q.say],hear:/^\s*$|EAR/.test(q.ask)||q.ask===ear}};
-// A grown-up gets Medium and Hard questions from every subject that at least one child of the family can see. The subjects take turns in a mixed order, and a question does not come back soon.
-let turnG=[],lastG='';const askedG=[],emptyG=new Set;
-const grownQuick=()=>{const kids=S.kids,subs=SUBS.filter(s=>kids.length?kids.some(k=>shown(k).includes(s)):!s.wait).map(s=>s.id);
-for(let t=0;t<200;t++){turnG=turnG.filter(s=>subs.includes(s));if(!turnG.length){turnG=mix(subs);if(turnG.length>1&&turnG[0]===lastG)turnG.push(turnG.shift())}
-const sub=turnG[0],all=catsOf(sub).filter(c=>!LONG.test(c.id)&&(kids.length?kids.some(k=>shown(k).some(s=>s.id===sub)&&seen(k,c)):!c.wait)).map(c=>{const l=c.skills.map((_,s)=>[c,s]).filter(([c,s])=>!emptyG.has(c.id+s)),h=l.filter(([c,s])=>tierOf(c,s)>0);return h.length||/^(math|eng)$/.test(sub)?h:l}).filter(l=>l.length);
-if(!all.length){turnG.shift();continue}
-// First the topic, then the skill, so that topics with few hard skills come as often as the others.
-const[c,s]=mix(mix(all)[0])[0];speakEn(voiceOf(c));const qs=short(c,s,true);if(!qs.length){emptyG.add(c.id+s);continue}
-const q=mix(qs).find(q=>!askedG.includes(q.ask+q.say+(q.w||q.c||q.a)));if(!q)continue;
-askedG.push(q.ask+q.say+(q.w||q.c||q.a));if(askedG.length>60)askedG.shift();lastG=turnG.shift();return{...oneOf(q),sub}}};
-export const quick=(k,old)=>{const adult=old&&grownQuick();if(adult)return adult;const from=k.open.from||0,subs=shown(k).map(s=>s.id),id=k.id+subs+from+Object.keys(k.best).length;let pool=pools[id];
+// A grown-up gets questions of junior high school (grown.js), from every subject that at least one child of the family can see.
+const grownQuick=()=>grownQuestion(SUBS.filter(s=>S.kids.length?S.kids.some(k=>shown(k).includes(s)):!s.wait).map(s=>s.id));
+export const quick=(k,old)=>{if(old)return grownQuick();const from=k.open.from||0,subs=shown(k).map(s=>s.id),id=k.id+subs+from+Object.keys(k.best).length;let pool=pools[id];
 // A child who starts with Early gets Early questions.
-if(from<0&&!old){const E=subs.flatMap(catsOf).filter(c=>seen(k,c)).map(earlyOf).filter(Boolean);for(let t=0;t<40&&E.length;t++){const c=mix(E)[0],l=mix(c.levels)[0];speakEn(voiceOf(c));const q=mix(l.make(3).map(q=>q.flat||q).filter(q=>q.t==='num'))[0];if(q)return{...q,say:Array.isArray(q.say)?q.say:[lang()+q.say],hear:1}}}
+if(from<0){const E=subs.flatMap(catsOf).filter(c=>seen(k,c)).map(earlyOf).filter(Boolean);for(let t=0;t<40&&E.length;t++){const c=mix(E)[0],l=mix(c.levels)[0];speakEn(voiceOf(c));const q=mix(l.make(3).map(q=>q.flat||q).filter(q=>q.t==='num'))[0];if(q)return{...q,say:Array.isArray(q.say)?q.say:[lang()+q.say],hear:1}}}
 if(!pool){const all=subs.flatMap(catsOf).filter(c=>seen(k,c)&&!LONG.test(c.id)),l=all.flatMap(c=>c.skills.map((_,s)=>[c,s,tierOf(c,s)]));
 pool=l.filter(([c,s,d])=>d>=Math.min(from,1)&&k.best[c.skills[s].k||c.id+s]);
 // Too few skills learned so far: first steps for a beginner, quick sums for the others.
