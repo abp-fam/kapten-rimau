@@ -98,3 +98,7 @@ The menus are in Indonesian unless a grown-up changes it. `ID()` and `g(id, en)`
 Avatars are in `FUR` in `art.js`; add new ones at the end. A child can change their own name and avatar (`look.js`). The change is kept in the child's progress as `look`, and the newest change, by the child or by a grown-up (`lookAt`), counts.
 
 What a child may choose is set for each child under "Who chooses?": the subject, the topic and the difficulty (`free()` in `turn.js`). Without any of them the game decides.
+
+## Sound
+
+`sound.js` speaks and plays the sound files. A new `play()` stops the sentence before it, so a game that goes on by itself must first wait with `spoken()`; in the family games use `calm()` and `sayNext()` in `together.js`. Do not guess with a timer how long a sentence takes: an iPhone and an Android phone differ. All sound files go through one player that the first tap starts, because an iPhone refuses a new player outside a tap.
