@@ -1,5 +1,5 @@
 // The rules of playing together, without any screen or database, so that they can be tested by themselves.
-// A player is {name, fur, wear, boat, n: right answers, far: answers needed to arrive, ms: time since the start, end: time of arrival or 0, sk: when a grown-up stopped early, after somebody else had won, or 0, out, old: a grown-up, hb: a counter that shows the phone is still there, c: coins, b: extra tickles, pos: the square in snakes and ladders}.
+// A player is {name, fur, wear, boat, n: right answers, far: answers needed to arrive, ms: time since the start, end: time of arrival or 0, sk: when a grown-up stopped early, after somebody else had won, or 0, out, old: a grown-up, hb: a counter that shows the phone is still there, c: coins, b: extra tickles, pos: the squares walked in snakes and ladders, 100 for every round that is finished}.
 import{arrived3}from'./tables.js';
 export const LIMIT=180000,AWAY=45000,MAXP=6;
 // How many right answers a player needs. Someone who is quick in earlier races sails further, so that all arrive at about the same time.
@@ -17,7 +17,7 @@ export const STARS=[3,15,10,6],TEAM=10;
 export const crew=(ps,far=1)=>{const all=Object.values(ps),n=Math.max(1,all.filter(p=>!p.out&&!p.gone).length);return Math.min(1,all.reduce((s,p)=>s+(p.n+(p.b||0))/p.far,0)/n/far)};
 // ---- The games. together: everybody wins or nobody. time: the game stops by itself after this many milliseconds. ----
 const HOUR=3600000;
-export const GAMES={race:{},team:{together:true},boss:{together:true,time:150000},coins:{time:90000},tug:{time:120000},ladder:{time:HOUR/2},ludo:{time:HOUR},trade:{time:HOUR},goose:{time:HOUR/2},trail:{together:true,time:HOUR},congklak:{time:HOUR}};
+export const GAMES={race:{},team:{together:true},boss:{together:true,time:150000},coins:{time:90000},tug:{time:120000},ladder:{time:HOUR*1.5},ludo:{time:HOUR},trade:{time:HOUR*2},goose:{time:HOUR/2},trail:{together:true,time:HOUR},congklak:{time:HOUR}};
 // Tickling the octopus takes a little more than the way of the team boat, and two answers close together count double.
 export const BOSS=1.25,PAIR=4000,boss=ps=>crew(ps,BOSS);
 // Collecting coins: who needs fewer answers in a race gets more for each one. Every fifth right answer in a row is golden and counts three times.
@@ -35,8 +35,10 @@ export const LADDER=[{up:[[4,25],[12,33],[29,48],[36,57],[52,73],[61,80],[70,89]
 {up:[[3,24],[9,31],[22,42],[38,58],[47,66],[63,84],[72,91]],down:[[28,11],[50,30],[69,49],[82,62],[98,79]]},
 {up:[[6,26],[15,34],[30,51],[41,62],[53,75],[67,86],[79,99]],down:[[21,2],[39,18],[59,37],[76,55],[94,73]]}];
 export const boardNo=id=>hash(id)%LADDER.length;
-// One throw: {to: the square after counting, end: the square after a ladder or a snake, up, down}.
-export const roll=(no,pos,d)=>{const to=Math.min(100,(pos||0)+d),b=LADDER[no],u=b.up.find(x=>x[0]===to),s=b.down.find(x=>x[0]===to);return{to,end:u?u[1]:s?s[1]:to,up:!!u,down:!!s}};
+// A game has one round or more: who reaches 100 starts again at the bottom. pos goes on counting (134 = square 34 of the second round), so that the highest number is always the furthest.
+export const LAPS=[1,2,3],sq=pos=>pos?(pos-1)%100+1:0,lapsDone=pos=>Math.floor((pos||0)/100);
+// One throw: {to: after counting, end: after a ladder or a snake, up, down}. Nobody walks past 100: every round stops there first.
+export const roll=(no,pos,d)=>{const from=lapsDone(pos)*100,to=Math.min(from+100,(pos||0)+d),b=LADDER[no],u=b.up.find(x=>x[0]===to-from),s=b.down.find(x=>x[0]===to-from);return{to,end:u?from+u[1]:s?from+s[1]:to,up:!!u,down:!!s}};
 // Everybody throws about as often, so that luck decides and not speed. Who is two throws ahead waits for the slowest player. Returns that player, or nothing.
 export const AHEAD=2,PATIENCE=20000;
 export const slowest=(ps,id)=>{const l=Object.entries(ps).filter(([i,p])=>i!==id&&!p.out&&!p.gone&&!p.end).sort((a,b)=>a[1].n-b[1].n);return l.length&&ps[id].n-l[0][1].n>=AHEAD?l[0][0]:''};
