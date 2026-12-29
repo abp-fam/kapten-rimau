@@ -1,18 +1,18 @@
 // The rules of the long family games: Ludo, island traders, the trail of surprises, the treasure trail and congklak. No screen and no database, so that they can be tested by themselves. tableui.js draws them.
 // The state S of a game is one plain object that all phones share (together.js keeps it in the room under `win` and changes it in transactions). Firestore allows no list inside a list.
 // S = {v: counts the changes, seat: [player ids], tk: {id: number of the player's last action}, fin: [who has arrived, in order], ev: [the last things that happened, {n, k: kind, w: who, ...}], ...}
-const base=ids=>({v:0,seat:[...ids],tk:{},fin:[],ev:[],en:0});
-const rnd=n=>Math.floor(Math.random()*n);
-const tell=(S,e)=>{S.ev=[...S.ev,{...e,n:++S.en}].slice(-8)};
-const arrive=(S,w)=>{if(!S.fin.includes(w))S.fin.push(w)};
+export const base=ids=>({v:0,seat:[...ids],tk:{},fin:[],ev:[],en:0});
+export const rnd=n=>Math.floor(Math.random()*n);
+export const tell=(S,e)=>{S.ev=[...S.ev,{...e,n:++S.en}].slice(-8)};
+export const arrive=(S,w)=>{if(!S.fin.includes(w))S.fin.push(w)};
 // Changes the state once for each number tk, so that an action that is sent twice counts once. f returns something for the screen.
 export const once=(S,w,tk,f)=>{if((S.tk[w]||0)>=tk)return{old:true};const out=f(S);S.tk[w]=tk;S.v++;return out||{}};
 // Who still plays: not left and not silent. ps are the players of the room, with gone.
-const here=(S,ps)=>S.seat.filter(i=>ps[i]&&!ps[i].out&&!ps[i].gone);
+export const here=(S,ps)=>S.seat.filter(i=>ps[i]&&!ps[i].out&&!ps[i].gone);
 // A game with arrivals goes on until three have arrived, or until only one is still on the way.
 export const arrived3=(fin,rest)=>!rest||fin>=3||fin>=1&&rest<=1;
-const racing=(S,ps)=>arrived3(S.fin.length,here(S,ps).filter(i=>!S.fin.includes(i)).length);
-const byScore=(S,ps,f)=>{const l=S.seat.filter(i=>ps[i]&&(!ps[i].out||S.fin.includes(i)));return l.sort((a,b)=>{const x=S.fin.indexOf(a),y=S.fin.indexOf(b);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:f(S,b)-f(S,a)||S.seat.indexOf(a)-S.seat.indexOf(b)})};
+export const racing=(S,ps)=>arrived3(S.fin.length,here(S,ps).filter(i=>!S.fin.includes(i)).length);
+export const byScore=(S,ps,f)=>{const l=S.seat.filter(i=>ps[i]&&(!ps[i].out||S.fin.includes(i)));return l.sort((a,b)=>{const x=S.fin.indexOf(a),y=S.fin.indexOf(b);return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:f(S,b)-f(S,a)||S.seat.indexOf(a)-S.seat.indexOf(b)})};
 
 // ---- Ludo ----
 // A piece is at -1 (in its house), 0 to 50 (on the way around, counted from its own start), 51 to 55 (the coloured way home) or 56 (home). The first piece starts on the way. Unlike on paper, a piece may throw more than it needs to get home.

@@ -17,7 +17,7 @@ export const STARS=[3,15,10,6],TEAM=10;
 export const crew=(ps,far=1)=>{const all=Object.values(ps),n=Math.max(1,all.filter(p=>!p.out&&!p.gone).length);return Math.min(1,all.reduce((s,p)=>s+(p.n+(p.b||0))/p.far,0)/n/far)};
 // ---- The games. together: everybody wins or nobody. time: the game stops by itself after this many milliseconds. ----
 const HOUR=3600000;
-export const GAMES={race:{},team:{together:true},boss:{together:true,time:150000},coins:{time:90000},tug:{time:120000},ladder:{time:HOUR*1.5},ludo:{time:HOUR},trade:{time:HOUR*2},goose:{time:HOUR/2},trail:{together:true,time:HOUR},congklak:{time:HOUR}};
+export const GAMES={race:{},team:{together:true},boss:{together:true,time:150000},coins:{time:90000},tug:{time:120000},ladder:{time:HOUR*1.5},ludo:{time:HOUR},trade:{time:HOUR*2},goose:{time:HOUR/2},trail:{together:true,time:HOUR},congklak:{time:HOUR},cards:{time:HOUR*1.5},bingo:{time:HOUR*1.5},fox:{together:true,time:HOUR*1.5},route:{time:HOUR*2},pirate:{time:HOUR*2}};
 // Tickling the octopus takes a little more than the way of the team boat, and two answers close together count double.
 export const BOSS=1.25,PAIR=4000,boss=ps=>crew(ps,BOSS);
 // Collecting coins: who needs fewer answers in a race gets more for each one. Every fifth right answer in a row is golden and counts three times.

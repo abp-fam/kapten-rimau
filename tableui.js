@@ -7,14 +7,13 @@ import{smallChest}from'./isle.js';
 import{die}from'./ladder.js';
 import*as T from'./tables.js';
 export const COLS=['#e8452c','#2f7fe0','#2fa84f','#eba900','#8e4ec6','#e0559a'],PALE=['#ffd3c9','#cfe2ff','#cdf0d5','#ffecb0','#e6d4f7','#ffd6e8'];
-const say=(id,en)=>play(U('id:','')+U(id,en));
-const pic=(p,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${P[p]}</svg>`;
-const sign=(t,x,y,s)=>`<text x="${x}" y="${y+s*.36}" font-size="${s}" text-anchor="middle" class="emj7">${t}</text>`;
-const word=(t,x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="#12343b" text-anchor="middle" ${o}>${t}</text>`;
-const head=(p,x,y,w)=>`<svg x="${x-w/2}" y="${y-w*.68}" width="${w}" height="${w*1.23}" viewBox="-2 -24 104 128">${cub(+p.fur||0,p.wear||{}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+export const pic=(p,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${P[p]}</svg>`;
+export const sign=(t,x,y,s)=>`<text x="${x}" y="${y+s*.36}" font-size="${s}" text-anchor="middle" class="emj7">${t}</text>`;
+export const word=(t,x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="#12343b" text-anchor="middle" ${o}>${t}</text>`;
+export const head=(p,x,y,w)=>`<svg x="${x-w/2}" y="${y-w*.68}" width="${w}" height="${w*1.23}" viewBox="-2 -24 104 128">${cub(+p.fur||0,p.wear||{}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
 // A player on the board: the avatar on a disc in the player's colour. Several on one square stand a little apart.
-const disc=(p,c,r,me)=>`<circle r="${r}" fill="${PALE[c]}" stroke="${COLS[c]}" stroke-width="${me?3.500:2.500}"/>${me?`<circle r="${r+3}" fill="none" stroke="#ffd23e" stroke-width="3"/>`:''}${head(p,0,0,r*1.7)}`;
-const apart=(l,d)=>l.map(x=>{const s=l.filter(y=>y.sq===x.sq),i=s.indexOf(x);return s.length<2?x:{...x,x:x.x+Math.cos(i/s.length*6.283)*d,y:x.y+Math.sin(i/s.length*6.283)*d}});
+export const disc=(p,c,r,me)=>`<circle r="${r}" fill="${PALE[c]}" stroke="${COLS[c]}" stroke-width="${me?3.500:2.500}"/>${me?`<circle r="${r+3}" fill="none" stroke="#ffd23e" stroke-width="3"/>`:''}${head(p,0,0,r*1.7)}`;
+export const apart=(l,d)=>l.map(x=>{const s=l.filter(y=>y.sq===x.sq),i=s.indexOf(x);return s.length<2?x:{...x,x:x.x+Math.cos(i/s.length*6.283)*d,y:x.y+Math.sin(i/s.length*6.283)*d}});
 const col=(S,i)=>S.col?S.col[i]:S.seat.indexOf(i);
 const sum=(a,s,b)=>`${a} ${s} ${b} = ${s==='+'?a+b:a-b}`,sumSay=(a,s,b)=>U(`${a} ${s==='+'?'tambah':'kurang'} ${b} sama dengan ${s==='+'?a+b:a-b}`,`${a} ${s==='+'?'plus':'minus'} ${b} equals ${s==='+'?a+b:a-b}`);
 
@@ -105,11 +104,12 @@ async turn(c){for(;;){const S=c.S(),bot=S.seat.indexOf(c.me),l=T.holes(S,c.me);i
 export const UI={ludo,goose,trade,trail,congklak};
 
 // ---- A board on the screen. It plays what has happened since the last picture, one thing after the other. ----
+// rest: the height in pixels that everything else on a phone needs, for a number of rows with players.
 // on: {me, ps(): the players, line(sign, text, own), hit(sign, text)}
-export const makeBoard=(g,root,on)=>{const G=UI[g],[W,H]=G.box;root.innerHTML=`<svg class="snl tab7 ${G.wide?'wide7':''}" style="--ar:${W/H}" viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true"><g class="st7"></g><g class="pw7"></g><g class="ov7"></g></svg><p class="evt7" aria-live="polite"></p>`;
+export const makeBoard=(g,root,on)=>{const G=UI[g],[W,H]=G.box;root.innerHTML=`<svg class="snl tab7 ${G.wide?'wide7':''}" style="--ar:${W/H}${G.rest?`;--rest:${G.rest(Math.ceil(Object.values(on.ps()).filter(p=>!p.out).length/2))}px`:''}" viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true"><g class="st7"></g><g class="pw7"></g><g class="ov7"></g></svg><p class="evt7" aria-live="polite"></p>`;
 const svg=root.firstChild,st=svg.querySelector('.st7'),pw=svg.querySelector('.pw7'),ov=svg.querySelector('.ov7');let seen=-1,ver=-1,run=Promise.resolve(),was='',queue=0;
 const name=i=>esc((on.ps()[i]||{}).name||'?');
-const b={D:null,at:-1,wait:ms=>new Promise((ok,no)=>setTimeout(()=>svg.isConnected?ok():no(Error('gone')),b.hidden()?0:ms)),hidden:()=>document.hidden||!svg.getClientRects().length,
+const b={D:null,at:-1,me:on.me,wait:ms=>new Promise((ok,no)=>setTimeout(()=>svg.isConnected?ok():no(Error('gone')),b.hidden()?0:ms)),hidden:()=>document.hidden||!svg.getClientRects().length,
 paint(){if(!b.D)return;const ps=on.ps(),s=G.still(b.D,ps,on.me,b);if(s!==was)st.innerHTML=was=s;const l=G.pieces(b.D,ps,on.me),keep=new Set;for(const p of l){keep.add(p.key);let e=[...pw.children].find(x=>x.dataset.w===p.key);if(!e){e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','pawn');e.dataset.w=p.key;pw.append(e)}if(e.dataset.h!==p.html){e.innerHTML=p.html;e.dataset.h=p.html}e.style.transform=`translate(${p.x}px,${p.y}px)`}for(const e of[...pw.children])if(!keep.has(e.dataset.w))e.remove()},
 settle:()=>run,
 // New state from the room.
@@ -117,10 +117,10 @@ update(S){if(!S||S.v===ver&&b.D)return;ver=S.v;const copy=()=>structuredClone(S)
 if(b.hidden()){for(const e of ev){const h=G.hits(e,on.me);if(h&&e.w!==on.me)on.hit(...h)}}
 queue++;run=run.then(async()=>{for(const e of ev){if(queue<4)await G.show(e,b);const t=G.line(e,name);if(t){on.line(t[0],U(t[1],t[2]),e.w===on.me||!e.w);await b.wait(e.w===on.me?300:900)}}}).catch(()=>{}).then(()=>{queue--;b.at=-1;b.D=copy();b.paint()})},
 // Lets the player tap one of the marked places. Returns a function that takes the marks away.
-marks(l,then){ov.innerHTML=l.map((p,i)=>p.s?`<rect data-k="${i}" class="mk7 ${p.hint?'hint7':''}" x="${p.x-p.s/2}" y="${p.y-p.s/2}" width="${p.s}" height="${p.s}" rx="8"/>`:`<ellipse data-k="${i}" class="mk7" cx="${p.x}" cy="${p.y}" rx="${p.r}" ry="${p.ry||p.r}"/>`).join('');ov.onclick=e=>{const k=e.target.dataset.k;if(k!==undefined)then(l[+k].v)};return()=>{ov.innerHTML='';ov.onclick=null}}};return b};
+marks(l,then){ov.innerHTML=l.map((p,i)=>p.s?`<rect data-k="${i}" class="mk7 ${p.hint?'hint7':''}" x="${p.x-p.s/2}" y="${p.y-(p.h||p.s)/2}" width="${p.s}" height="${p.h||p.s}" rx="8"/>`:`<ellipse data-k="${i}" class="mk7 ${p.hint?'hint7':''}" cx="${p.x}" cy="${p.y}" rx="${p.r}" ry="${p.ry||p.r}"/>`).join('');ov.onclick=e=>{const k=e.target.dataset.k;if(k!==undefined)then(l[+k].v)};return()=>{ov.innerHTML='';ov.onclick=null}}};return b};
 
 // ---- The pictures on the buttons in the menu, 320 by 170 ----
-const at=(p,x,y,c,r=22)=>`<g transform="translate(${x} ${y})">${disc(p,c,r)}</g>`;
+export const at=(p,x,y,c,r=22)=>`<g transform="translate(${x} ${y})">${disc(p,c,r)}</g>`;
 export const tiles={ludo:(a,b)=>`<path d="M0 0h320v170H0z" fill="#fff"/><path d="M0 0h110v64H0z" fill="${COLS[0]}"/><path d="M210 0h110v64H210z" fill="${COLS[1]}"/><path d="M0 106h110v64H0z" fill="${COLS[3]}"/><path d="M210 106h110v64H210z" fill="${COLS[2]}"/><g stroke="#9fb4b8"><path d="M0 85h320M160 0v170M36 64v42M73 64v42M247 64v42M284 64v42M110 32h100M110 138h100" fill="none"/></g><path d="M36 85h74v21H36z" fill="${COLS[0]}"/><path d="M110 64h100v42H110z" fill="#ffd23e"/>${at(a,55,34,0)}${at(b,265,34,1)}<svg x="134" y="58" width="54" height="54" viewBox="0 0 100 100">${die(6).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`,
 trade:(a,b)=>`<path d="M0 0h320v170H0z" fill="#19b2c9"/>${[['coconut',14,40],['turtle',118,8],['dragon',222,44]].map(([p,x,y],i)=>`<ellipse cx="${x+42}" cy="${y+72}" rx="50" ry="18" fill="#ffe2a0"/><ellipse cx="${x+42}" cy="${y+66}" rx="40" ry="11" fill="#74c95a"/>${pic(p,x+14,y+8,58)}`).join('')}${at(a,128,138,0,19)}${at(b,190,138,1,19)}${sign('🪙',34,24,28)}${sign('🪙',290,24,28)}`,
 goose:(a,b)=>`<path d="M0 0h320v170H0z" fill="#19b2c9"/>${[...'🌬️|1|🎁|😴|2|🌈|🔄|3|🪣|🌊'.split('|')].map((t,i)=>{const x=(i%5)*62+7,y=i>4?92:20;return`<rect x="${x}" y="${y}" width="58" height="58" rx="12" fill="${['#d3f1fb','#fffdf7','#ffe0ec','#e5dcf7','#fff3c4'][i%5]}"/>${/\d/.test(t)?'':sign(t,x+29,y+29,34)}`}).join('')}${at(a,98,48,0,20)}${at(b,160,120,1,20)}`,
